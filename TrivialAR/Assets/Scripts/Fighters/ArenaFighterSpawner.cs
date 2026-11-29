@@ -57,6 +57,9 @@ namespace Fighters
         [Range(0f, 1f)] public float normalSmartChance = 0.15f;
         [Tooltip("Boss fights: the boss uses the Boss AI (Smart + phases).")]
         public bool bossUsesBossAi = true;
+        [Header("Bosses")]
+        [Tooltip("Bosses are this much bigger than the same model normally is (1.05 = 5% bigger). The boss intro film and the name plate measure the boss, so they follow.")]
+        [Range(1f, 1.5f)] public float bossSizeMultiplier = 1.05f;
         [Tooltip("The AI of your own hero and of your allies. Keep Basic unless you want your side smarter too.")]
         public Combat.AiTier heroAi = Combat.AiTier.Basic;
         public Combat.AiTier allyAi = Combat.AiTier.Basic;
@@ -289,6 +292,8 @@ namespace Fighters
         {
             Quaternion rot = dir.sqrMagnitude > 1e-6f ? Quaternion.LookRotation(dir.normalized, Vector3.up) : transform.rotation;
             var go = Instantiate(prefab, pos, rot, transform);
+            if (side == FighterSide.Enemy && FighterSession.Mode == FightMode.Boss && d.displayName != null && d.displayName.StartsWith("Boss ") && bossSizeMultiplier > 0f)
+                go.transform.localScale *= bossSizeMultiplier;   // before the brain exists, so it measures the bigger body
 
             if (freeForAll)
             {

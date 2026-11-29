@@ -1,21 +1,48 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
 namespace Fighters
 {
     /// <summary>
-    /// The list of all archetypes, in the order they appear in the Codex. The FighterCatalog points at it, so both the fights
-    /// (modifiers) and the Book (pages) find the same data.
+    /// The numbers behind the Codex discovery system. Nothing is hard-coded elsewhere: change them on the ArchetypeLibrary asset.
+    /// </summary>
+    [Serializable]
+    public sealed class CodexSettings
+    {
+        [Tooltip("Chance that defeating an opponent gives a knowledge fragment about its archetype (0.4 = 40%). One roll per defeated opponent.")]
+        [Range(0f, 1f)] public float fragmentChanceOnVictory = 0.40f;
+
+        [Tooltip("Chance that winning a battle gives a fragment about the archetype you are PLAYING as (practical experience). One roll per won battle.")]
+        [Range(0f, 1f)] public float fragmentChanceAsHero = 0.25f;
+
+        [Tooltip("How many fragments complete the lore text. Each one reveals about 1/N of the words still hidden, so the last one reveals the rest.")]
+        [Min(1)] public int fragmentsForLore = 4;
+    }
+
+    /// <summary>
+    /// The list of all archetypes, in the order they appear in the Codex, and the discovery settings. The FighterCatalog points at
+    /// it, so the fights (modifiers), the rewards (discovery) and the Book (pages) all find the same data.
     /// </summary>
     [CreateAssetMenu(fileName = "ArchetypeLibrary", menuName = "Kaiju/Archetype Library")]
     public sealed class ArchetypeLibrary : ScriptableObject
     {
         public List<ArchetypeDefinition> entries = new List<ArchetypeDefinition>();
 
+        [Header("Codex discovery")]
+        public CodexSettings codex = new CodexSettings();
+
         public ArchetypeDefinition Find(string modelId)
         {
             if (string.IsNullOrEmpty(modelId)) return null;
             foreach (var a in entries) if (a != null && a.AppliesTo(modelId)) return a;
+            return null;
+        }
+
+        public ArchetypeDefinition FindById(string archetypeId)
+        {
+            if (string.IsNullOrEmpty(archetypeId)) return null;
+            foreach (var a in entries) if (a != null && a.Id == archetypeId) return a;
             return null;
         }
     }

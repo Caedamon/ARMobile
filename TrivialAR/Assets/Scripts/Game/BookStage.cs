@@ -46,7 +46,12 @@ namespace Game
         [SerializeField] string howToName = "Arena Rules";
         [Tooltip("Names shown in the Index (and on the tabs under the book, see GameUI > Book Tab Names). Memento Mori = remember that you will die.")]
         [SerializeField] string graveyardTitle = "Memento Mori";
+        [Tooltip("Name of the Hero pages (the level-up pages): on their bookmark and in the Index.")]
+        [SerializeField] string heroName = "Hero";
+        [Tooltip("Name of the section that explains what each stat means (the Stats text pages): on its bookmark and in the Index.")]
         [SerializeField] string statsName = "Stats";
+        [Tooltip("Colour of the Hero bookmark.")]
+        [SerializeField] Color heroTabColor = new Color(0.72f, 0.60f, 0.14f, 1f);
         [SerializeField] string armouryName = "Armoury";
         [SerializeField] string codexName = "Codex";
 
@@ -67,6 +72,32 @@ namespace Game
         [SerializeField, Range(2, 16)] int codexPagesAhead = 6;
         [Tooltip("...and this many behind it. Pages further away are thrown away again to save memory.")]
         [SerializeField, Range(0, 16)] int codexPagesBehind = 4;
+
+        [Header("Hero pages (pages 1 and 2 of the book, before the Index; set by Tools > Kaiju > Book > Set Up Hero Pages)")]
+        [Tooltip("The combat balance asset, so the numbers on the Hero pages match the fights (dodge, speed, poise). Empty = the built-in defaults.")]
+        [SerializeField] Combat.CombatTuning combatTuning;
+        [Tooltip("How much of the hero's height the portrait on the Hero page shows. 1 = the whole body, 0.55 = head and chest.")]
+        [SerializeField, Range(0.3f, 1f)] float heroFrameHeight = 0.55f;
+
+        [Header("Touch: drag a page to turn it, buttons on the pages")]
+        [Tooltip("Press on a page and drag sideways: the page follows your finger (or the mouse). Let go past the middle, or flick, and it turns; otherwise it falls back.")]
+        [SerializeField] bool dragToTurn = true;
+        [Tooltip("How far (as a fraction of the screen height) the finger must move before a press becomes a drag. Below this a press on a button on the page is a tap.")]
+        [SerializeField, Range(0.005f, 0.06f)] float dragStartFraction = 0.018f;
+        [Tooltip("Tick: the page tip follows the finger along its arc (feels like a real page). Untick: the page turns in proportion to how far across the book the finger is.")]
+        [SerializeField] bool dragFollowsArc = true;
+        [Tooltip("Speed of the page after you let go (1 = the normal turn speed).")]
+        [SerializeField, Range(0.5f, 4f)] float dragSettleSpeed = 1.6f;
+        [Tooltip("A flick faster than this (screen widths per second) turns the page even if you let go before the middle.")]
+        [SerializeField, Range(0.3f, 4f)] float flickScreenWidthsPerSecond = 1.1f;
+        [Tooltip("CALIBRATION (this and the four below). Where the page area is inside the measured open book. If a tap on a button on the page lands beside it, change these (turn on Debug Logs: every press prints which page spot it hit). Tick: the page is as wide as it is tall times the page shape (0.805), measured from the spine. Untick: it ends 'Page Inset Outer' short of the book's outer edge.")]
+        [SerializeField] bool autoPageWidth = true;
+        [SerializeField, Range(0f, 0.2f)] float pageInsetOuter = 0.035f;
+        [SerializeField, Range(-0.05f, 0.2f)] float pageInsetSpine = 0.0f;
+        [SerializeField, Range(0f, 0.3f)] float pageInsetTop = 0.045f;
+        [SerializeField, Range(0f, 0.3f)] float pageInsetBottom = 0.045f;
+        [Tooltip("Height of the page surface in the book's thickness: 0 = bottom of the book, 1 = top.")]
+        [SerializeField, Range(0f, 1f)] float pagePlaneLevel = 0.75f;
 
         [Header("Weapon pictures")]
         [Tooltip("A material with an Unlit shader (URP/Unlit). The weapon pictures are drawn flat with it. Made by the setup tool; keeping it here also makes sure the shader is in the build.")]
@@ -144,12 +175,12 @@ namespace Game
         [SerializeField] float pageTurnSoundDelay = 0f;
 
         [Header("Side tabs (bookmarks)")]
-        [Tooltip("Bookmarks on the edge of the open book, one under the other: Index, Arena Rules, Stats, Armoury, Codex, Memento Mori. Each belongs to the first page of its section: on the left edge once you have turned to or past that page, on the right edge before. They turn over with the page. Tap one to go there. Untick to use the buttons under the book instead.")]
+        [Tooltip("Bookmarks on the edge of the open book, one under the other: Hero, Index, Arena Rules, Stats, Armoury, Codex, Memento Mori. Each belongs to the first page of its section: on the left edge once you have turned to or past that page, on the right edge before. They turn over with the page. Tap one to go there. Untick to use the buttons under the book instead.")]
         [SerializeField] bool worldTabs = true;
-        [Tooltip("Tab colours, in book order: Index, Arena Rules, Stats, Armoury, Codex, Memento Mori. Fewer than six colours: the defaults are used.")]
+        [Tooltip("Tab colours, in this order: Index, Arena Rules, Stats, Armoury, Codex, Memento Mori (each stays with its name). The Hero tab has its own colour above. Fewer than six colours: the defaults are used.")]
         [SerializeField] Color[] tabColors = DefaultTabColors();
 
-        const int SectionCount = 6;
+        const int SectionCount = 7;
         static Color[] DefaultTabColors()
         {
             return new[]
@@ -181,7 +212,7 @@ namespace Game
         public event Action Failed;
 
         public bool IsOpen { get; private set; }
-        public bool IsBusy { get { return _closing || _jumping || (book != null && (book.IsTurningPages || book.CurrentState != BookComponent.StateEnum.OpenMiddle)); } }
+        public bool IsBusy { get { return _closing || _jumping || (book != null && (book.IsTurningPages || book.IsDraggingPage || book.CurrentState != BookComponent.StateEnum.OpenMiddle)); } }
         public bool CanTurnBack { get { return IsOpen && !IsBusy && !book.IsFirstPageGroup; } }
         public bool CanTurnForward { get { return IsOpen && !IsBusy && !book.IsLastPageGroup; } }
 
@@ -227,7 +258,8 @@ namespace Game
             Raise(PageChanged);
         }
 
-        public enum Section { Index, HowToPlay, Stats, Armoury, Codex, Graveyard }
+        // the same order as the pages of the book (and so the bookmarks, top to bottom)
+        public enum Section { Hero, Index, HowToPlay, Stats, Armoury, Codex, Graveyard }
 
         readonly int[] _sectionPage = new int[SectionCount];
 
@@ -322,13 +354,14 @@ namespace Game
             while (!done && Time.unscaledTime < timeout) yield return null;
 
             IsOpen = true;
+            _haveBounds = MeasureOpenBounds(out _openBounds);
             BuildTabs();
             if (debugLogs) Debug.Log("[Book] Open. state=" + book.CurrentState + " page=" + book.CurrentPageNumber);
             Raise(Opened);
             Raise(PageChanged);
         }
 
-        enum Kind { Fighter, Grave, Empty, Blank, Index, Text, WeaponPicture, WeaponInfo, GraveLeft, GraveRight, CodexLeft, CodexRight }
+        enum Kind { Fighter, Grave, Empty, Blank, Index, Text, WeaponPicture, WeaponInfo, GraveLeft, GraveRight, CodexLeft, CodexRight, HeroLeft, HeroRight }
 
         struct Spec
         {
@@ -340,14 +373,27 @@ namespace Game
             public ArchetypeDefinition archetype;
         }
 
-        // Page 1 (left): your fighter.  Page 2 (right): the Index.  Then: Arena Rules (how to play), Stats, Armoury, Memento Mori (the graveyard, last, because it only grows).
+        // The Hero pages come first and are the ONLY thing in their section (pages 1-2 now; the talent pages join them later). Then your fighter (left) with the
+        // Index (right), Arena Rules, the Stats text pages (what each stat means), Armoury, Codex, and Memento Mori (the graveyard, last, because it only grows).
         // Every section starts on a left page, so each one opens as a fresh spread.
         List<Spec> BuildSpecs(FighterData current, List<FallenFighter> fallen)
         {
             var list = new List<Spec>();
+
+            _heroFirst = 0;
+            _sectionPage[(int)Section.Hero] = 0;
+            if (current != null && _heroModel != null)
+            {
+                _heroFirst = 1;
+                _sectionPage[(int)Section.Hero] = 1;
+                list.Add(new Spec { kind = Kind.HeroLeft, fighter = current });
+                list.Add(new Spec { kind = Kind.HeroRight, fighter = current });
+            }
+            Pad(list);
+
+            _sectionPage[(int)Section.Index] = list.Count + 1;
             list.Add(current != null ? new Spec { kind = Kind.Fighter, fighter = current } : new Spec { kind = Kind.Blank });
             list.Add(new Spec { kind = Kind.Index });
-            _sectionPage[(int)Section.Index] = 1;
 
             _sectionPage[(int)Section.HowToPlay] = list.Count + 1;
             if (howToPlayTexts != null)
@@ -360,6 +406,7 @@ namespace Game
             if (statsTexts != null)
                 foreach (var p in statsTexts)
                     if (p != null) list.Add(new Spec { kind = Kind.Text, text = p });
+            if (list.Count + 1 == _sectionPage[(int)Section.Stats]) list.Add(new Spec { kind = Kind.Blank });
             Pad(list);
 
             _sectionPage[(int)Section.Armoury] = list.Count + 1;
@@ -523,10 +570,13 @@ namespace Game
 
             GameObject go = null;
             bool graveSpread = (spec.kind == Kind.GraveLeft || spec.kind == Kind.GraveRight) && spec.fallen != null;
-            if (prefab != null || graveSpread)
+            bool heroSpread = (spec.kind == Kind.HeroLeft || spec.kind == Kind.HeroRight) && _heroModel != null;
+            if (heroSpread && _heroPortrait == null) _heroPortrait = TakeHeroPortrait(spec.fighter);
+            if (prefab != null || graveSpread || heroSpread)
             {
-                // the two grave pages of a hero are built in code (no prefab); everything else is a prefab
-                go = graveSpread ? GraveSpreadView.Create(_sheet, spec.kind == Kind.GraveRight, spec.fallen) : Instantiate(prefab, _sheet);
+                // the grave pages and the Hero pages are built in code (no prefab); everything else is a prefab
+                if (heroSpread) go = HeroSpreadView.Create(_sheet, spec.kind == Kind.HeroRight, _heroModel, _heroPortrait, pageContentWidth);
+                else go = graveSpread ? GraveSpreadView.Create(_sheet, spec.kind == Kind.GraveRight, spec.fallen) : Instantiate(prefab, _sheet);
                 go.name = "PageDraw_" + pageNumber;
 
                 // The page prefab has its own Canvas + scaler so you can edit it on its own; here it is just a panel
@@ -557,8 +607,8 @@ namespace Game
                 var ip = go.GetComponent<IndexPageView>();
                 if (ip != null)
                 {
-                    var names = new List<string> { howToName, statsName, armouryName, codexName, graveyardTitle };
-                    var pages = new List<int> { _sectionPage[(int)Section.HowToPlay], _sectionPage[(int)Section.Stats], _sectionPage[(int)Section.Armoury], _sectionPage[(int)Section.Codex], _sectionPage[(int)Section.Graveyard] };
+                    var names = new List<string> { heroName, howToName, statsName, armouryName, codexName, graveyardTitle };
+                    var pages = new List<int> { _sectionPage[(int)Section.Hero], _sectionPage[(int)Section.HowToPlay], _sectionPage[(int)Section.Stats], _sectionPage[(int)Section.Armoury], _sectionPage[(int)Section.Codex], _sectionPage[(int)Section.Graveyard] };
                     ip.Fill(names, pages);
                 }
                 var tp = go.GetComponent<TextPageView>();
@@ -642,6 +692,126 @@ namespace Game
             return m;
         }
 
+        // ------------------------------------------------------------------ Hero pages (redrawn when the points you are trying out change)
+        HeroPageModel _heroModel;
+        Texture2D _heroPortrait;
+        int _heroFirst;                       // page number (1-based) of the left Hero page; 0 = none
+        bool _heroRedrawing, _heroDirty;
+
+        /// <summary>What the Hero pages show. Call before Open, and again (UpdateHero) whenever it changes.</summary>
+        public void SetHero(HeroPageModel model) { _heroModel = model; }
+
+        /// <summary>The buttons drawn on the left Hero page. HeroAdjusted(stat 0-3, +1 or -1); the stats are Might, Ego, Education, Insight.</summary>
+        public event Action<int, int> HeroAdjusted;
+        public event Action HeroConfirmed;
+        public event Action HeroReset;
+
+        /// <summary>True while the open spread is the Hero spread (the + / - / Confirm buttons belong to it).</summary>
+        public bool OnHeroSpread
+        {
+            get { return IsOpen && !_closing && _heroFirst > 0 && book != null && book.CurrentLeftPageNumber == _heroFirst; }
+        }
+
+        /// <summary>Draws the two Hero pages again with a new model (a point was added, taken back or confirmed).</summary>
+        public void UpdateHero(HeroPageModel model)
+        {
+            _heroModel = model;
+            if (!IsOpen || _heroFirst <= 0 || _specs == null) return;
+            _heroDirty = true;
+            if (!_heroRedrawing) StartCoroutine(RedrawHero());
+        }
+
+        IEnumerator RedrawHero()
+        {
+            _heroRedrawing = true;
+            while (_codexRendering) yield return null;      // one page camera at a time
+            while (_heroDirty && IsOpen && !_closing && _specs != null && _heroModel != null)
+            {
+                _heroDirty = false;
+                MakeCamera();
+                for (int k = 0; k < 2; k++)
+                {
+                    if (_closing) break;
+                    yield return RedrawHeroPage(_heroFirst + k, k == 1);
+                }
+                DisposeCamera();
+                if (!_closing && !IsBusy && book != null) book.SetPageNumber(book.CurrentLeftPageNumber);   // make sure the spread on show picks up the new pictures
+            }
+            _heroRedrawing = false;
+        }
+
+        IEnumerator RedrawHeroPage(int pageNumber, bool right)
+        {
+            if (_cam == null || _sheet == null || pageNumber < 1 || pageNumber > _materials.Count) yield break;
+            EnsureRenderTexture(pageTextureSize);
+
+            var go = HeroSpreadView.Create(_sheet, right, _heroModel, _heroPortrait, pageContentWidth);
+            go.name = "HeroDraw_" + pageNumber;
+            var pageRt = (RectTransform)go.transform;
+            pageRt.anchorMin = Vector2.zero;
+            pageRt.anchorMax = new Vector2(pageContentWidth, 1f);
+            pageRt.offsetMin = Vector2.zero;
+            pageRt.offsetMax = Vector2.zero;
+            pageRt.localScale = Vector3.one;
+
+            foreach (var t in go.GetComponentsInChildren<TMP_Text>(true)) t.ForceMeshUpdate();
+            for (int i = 0; i < Mathf.Max(1, settleFrames); i++) yield return null;
+            foreach (var t in go.GetComponentsInChildren<TMP_Text>(true)) t.ForceMeshUpdate();
+            Canvas.ForceUpdateCanvases();
+
+            _cam.targetTexture = _rt;
+            _cam.Render();
+
+            int size = pageTextureSize;
+            var tex = new Texture2D(size, size, TextureFormat.RGBA32, true);
+            var prev = RenderTexture.active;
+            RenderTexture.active = _rt;
+            tex.ReadPixels(new Rect(0, 0, size, size), 0, 0);
+            tex.Apply(true, true);
+            RenderTexture.active = prev;
+            _cam.targetTexture = null;
+            tex.wrapMode = TextureWrapMode.Clamp;
+            tex.filterMode = FilterMode.Bilinear;
+            tex.anisoLevel = 4;
+            Destroy(go);
+            _textures.Add(tex);
+
+            // the page keeps its material: only the picture on it changes (and the book is told, in case it wants to look again)
+            var mat = _materials[pageNumber - 1];
+            Texture old = mat.HasProperty("_BaseMap") ? mat.GetTexture("_BaseMap") : mat.mainTexture;
+            SetMaterialPicture(mat, tex);
+            if (old != null && old != tex)
+            {
+                var oldTex = old as Texture2D;
+                if (oldTex != null) _textures.Remove(oldTex);
+                Destroy(old);
+            }
+            if (book != null && pageNumber <= book.LastPageNumber) book.SetPageData(pageNumber, new PageData { material = mat });
+        }
+
+        static void SetMaterialPicture(Material m, Texture2D tex)
+        {
+            if (m.HasProperty("_BaseMap")) m.SetTexture("_BaseMap", tex);
+            if (m.HasProperty("_MainTex")) m.SetTexture("_MainTex", tex);
+            if (m.HasProperty("_EmissionMap")) m.SetTexture("_EmissionMap", tex);
+        }
+
+        Texture2D TakeHeroPortrait(FighterData f)
+        {
+            if (f == null || codexCatalog == null) return null;
+            var model = codexCatalog.Find(f.modelId);
+            GameObject prefab = model != null ? (model.playerPrefab != null ? model.playerPrefab : model.enemyPrefab) : null;
+            if (prefab == null) return null;
+            string problem;
+            int ph = Mathf.Max(64, codexPortraitSize);
+            int pw = Mathf.Max(48, Mathf.RoundToInt(ph * HeroSpreadView.PortraitAspect));
+            var tex = FighterBust.Take(transform, prefab, weaponFlatMaterial, pw, ph, heroFrameHeight, codexPose, codexPoseTime, out problem);
+            if (tex == null) Debug.LogWarning("[Book] No portrait for the hero '" + f.displayName + "': " + problem, this);
+            return tex;
+        }
+
+        public Combat.CombatTuning CombatTuningAsset { get { return combatTuning; } }
+
         // ------------------------------------------------------------------ Codex pages (drawn on demand)
         // Every other page is drawn when the book opens and kept. The Codex has two pages for every archetype, so those are drawn only
         // when the book gets near them: a window of pages around the open spread is kept ready, pages further away are thrown away,
@@ -653,6 +823,14 @@ namespace Game
         readonly Dictionary<int, Material> _codexMat = new Dictionary<int, Material>();
         bool _codexRendering, _jumping;
         float _codexNextCheck;
+
+        CodexProgress _codexProgress;
+
+        /// <summary>What the player has discovered. Call before Open. Pages read it when they are drawn.</summary>
+        public void SetCodex(CodexProgress progress)
+        {
+            _codexProgress = progress;
+        }
 
         bool IsCodexPage(int page)
         {
@@ -677,7 +855,7 @@ namespace Game
         // Called every frame (cheap: it only looks every fifth of a second).
         void CodexTick()
         {
-            if (_codexLast <= 0 || !IsOpen || _closing || _codexRendering || _jumping || book == null) return;
+            if (_codexLast <= 0 || !IsOpen || _closing || _codexRendering || _heroRedrawing || _jumping || book == null) return;
             if (Time.unscaledTime < _codexNextCheck) return;
             _codexNextCheck = Time.unscaledTime + 0.2f;
 
@@ -716,7 +894,7 @@ namespace Game
         IEnumerator JumpAfterCodexRoutine(Section section, int page)
         {
             _jumping = true;
-            while (_codexRendering) yield return null;
+            while (_codexRendering || _heroRedrawing) yield return null;
             var need = new List<int>();
             if (!_codexTex.ContainsKey(page)) need.Add(page);
             if (!_codexTex.ContainsKey(page + 1)) need.Add(page + 1);
@@ -747,9 +925,13 @@ namespace Game
             bool right = spec.kind == Kind.CodexRight;
 
             EnsureRenderTexture(pageTextureSize);
-            Texture2D portrait = right ? null : TakePortrait(spec.archetype);
 
-            var go = CodexSpreadView.Create(_sheet, right, spec.archetype, portrait, SeenAs(spec.archetype), pageContentWidth);
+            // what the player knows decides what the page shows (read now, so a page drawn later is up to date)
+            var know = _codexProgress != null ? _codexProgress.Get(spec.archetype.Id) : null;
+            var model = CodexPresenter.Build(spec.archetype, know, codexLibrary != null ? codexLibrary.codex : null);
+            Texture2D portrait = (right || !model.discovered) ? null : TakePortrait(spec.archetype);   // no portrait for what is not discovered
+
+            var go = CodexSpreadView.Create(_sheet, right, model, portrait, model.discovered ? SeenAs(spec.archetype) : "", pageContentWidth);
             go.name = "CodexDraw_" + pageNumber;
             var pageRt = (RectTransform)go.transform;
             pageRt.anchorMin = Vector2.zero;
@@ -934,15 +1116,25 @@ namespace Game
         public bool WantsWorldTabs { get { return worldTabs; } }
         public bool HasWorldTabs { get { return _tabRoot != null; } }
 
+        // The saved tab colours are the six old ones, in the order Index, Arena Rules, Stats, Armoury, Codex, Memento Mori; the Hero tab has its own colour.
+        static readonly int[] ColorOf = { -1, 0, 1, 2, 3, 4, 5 };   // bookmark (page order) -> place in the saved list
+        Color TabColor(int i)
+        {
+            if (i == (int)Section.Hero) return heroTabColor;
+            var list = tabColors != null && tabColors.Length >= 6 ? tabColors : DefaultTabColors();
+            return list[ColorOf[i]];
+        }
+
         string TabLabel(int i)
         {
             switch (i)
             {
-                case 0: return "Index";
-                case 1: return howToName;
-                case 2: return statsName;
-                case 3: return armouryName;
-                case 4: return codexName;
+                case 0: return heroName;
+                case 1: return "Index";
+                case 2: return howToName;
+                case 3: return statsName;
+                case 4: return armouryName;
+                case 5: return codexName;
                 default: return graveyardTitle;
             }
         }
@@ -1043,7 +1235,7 @@ namespace Game
                 if (rend != null)
                 {
                     rend.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-                    var mat = StageMaterials.Make(tabColors != null && tabColors.Length >= SectionCount ? tabColors[i] : DefaultTabColors()[i]);
+                    var mat = StageMaterials.Make(TabColor(i));
                     if (mat != null) rend.sharedMaterial = mat;
                 }
 
@@ -1107,14 +1299,16 @@ namespace Game
         int CurrentSection()
         {
             int left = book.CurrentLeftPageNumber;
-            int cur = 0;
-            for (int s = 0; s < SectionCount; s++) if (_sectionPage[s] > 0 && left >= _sectionPage[s]) cur = s;
+            int cur = 0, bestPage = -1;
+            for (int s = 0; s < SectionCount; s++)
+                if (_sectionPage[s] > 0 && left >= _sectionPage[s] && _sectionPage[s] > bestPage) { cur = s; bestPage = _sectionPage[s]; }   // the section whose first page is the latest one passed
             return cur;
         }
 
         void Update()
         {
             CodexTick();
+            HandlePointer();
             if (_tabRoot == null || book == null) return;
 
             bool show = IsOpen && !_closing && book.CurrentState == BookComponent.StateEnum.OpenMiddle;
@@ -1122,12 +1316,17 @@ namespace Game
             if (!show) return;
 
             // bookmarks: turn over with their page, then sit on the side their page is on
-            bool turning = book.IsTurningPages;
+            bool turning = book.IsTurningPages || book.IsDraggingPage;
             int cur = CurrentSection();
             for (int i = 0; i < SectionCount; i++)
             {
                 if (_tabs[i] == null) continue;
-                if (_flip[i])
+                if (_dragActive && !_flip[i] && (_sectionPage[i] == _dragFront || _sectionPage[i] == _dragBack))
+                {
+                    float st = Mathf.Clamp01(book.TurnPageDragNormalizedTime);   // 0 = the page is still flat on its starting side, 1 = all the way over
+                    _angle[i] = _dragForward ? 180f * st : 180f * (1f - st);
+                }
+                else if (_flip[i])
                 {
                     _flipT[i] += Time.deltaTime / _flipDur[i];
                     float u = Mathf.Clamp01(_flipT[i]);
@@ -1149,20 +1348,255 @@ namespace Game
                 body.localPosition = lp;
             }
 
-            // tap on a tab
-            if (IsBusy) return;
-            Vector2 pos;
-            if (!PointerPressed(out pos)) return;
-            var cam = Camera.main;
-            if (cam == null) return;
-            var hits = Physics.RaycastAll(cam.ScreenPointToRay(pos), 50f, ~0, QueryTriggerInteraction.Ignore);
-            float best = float.MaxValue;
-            int hit = -1;
-            foreach (var h in hits)
-                for (int i = 0; i < SectionCount; i++)
-                    if (_tabColliders[i] != null && h.collider == _tabColliders[i] && h.distance < best) { best = h.distance; hit = i; }
-            if (hit >= 0) JumpTo((Section)hit);
         }
+
+
+        // ------------------------------------------------------------------ touching the book: tabs, buttons on the pages, drag a page to turn it
+        bool _haveBounds;
+        Bounds _openBounds;                    // the open book in the book's own units, measured once it has opened
+
+        enum Press { None, Candidate, Dragging }
+        Press _press = Press.None;
+        Vector2 _pressPos, _lastPos;
+        bool _pressRight;                      // the press started on the right page (a drag turns forward) or the left page (backward)
+        int _pressWidget = -1;                 // a button on the Hero page under the press, -1 = none
+        float _velX, _lastTime;                // finger speed along the screen, pixels per second
+        bool _dragActive, _dragForward;
+        int _dragFront, _dragBack;             // the page numbers on the two sides of the sheet being dragged (the bookmarks on them go with it)
+
+        static bool ReadPointer(out Vector2 pos, out bool held, out bool down, out bool up)
+        {
+            pos = default(Vector2); held = down = up = false;
+            var touch = Touchscreen.current;
+            if (touch != null)
+            {
+                var press = touch.primaryTouch.press;
+                if (press.isPressed || press.wasPressedThisFrame || press.wasReleasedThisFrame)
+                {
+                    pos = touch.primaryTouch.position.ReadValue();
+                    held = press.isPressed; down = press.wasPressedThisFrame; up = press.wasReleasedThisFrame;
+                    return true;
+                }
+            }
+            var mouse = Mouse.current;
+            if (mouse != null)
+            {
+                var b = mouse.leftButton;
+                if (b.isPressed || b.wasPressedThisFrame || b.wasReleasedThisFrame)
+                {
+                    pos = mouse.position.ReadValue();
+                    held = b.isPressed; down = b.wasPressedThisFrame; up = b.wasReleasedThisFrame;
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        // The page area: from the spine outwards, in the book's units.
+        void PageArea(out float spine, out float pageW, out float zMin, out float zMax)
+        {
+            var b = _openBounds;
+            spine = b.center.x;
+            zMin = b.min.z + pageInsetBottom * b.size.z;
+            zMax = b.max.z - pageInsetTop * b.size.z;
+            float half = Mathf.Min(b.max.x - spine, spine - b.min.x);
+            pageW = autoPageWidth ? (zMax - zMin) * pageContentWidth : half * (1f - pageInsetOuter);
+            pageW = Mathf.Clamp(pageW, 0.01f, half);
+        }
+
+        // Where a screen point lands on the open book: the x along the book (book units, from the plane of the pages) and the fraction of the page.
+        bool PagePoint(Vector2 screen, out float localX, out bool right, out float fx, out float fy, out bool onPage)
+        {
+            localX = 0f; right = true; fx = fy = 0f; onPage = false;
+            var cam = Camera.main;
+            if (cam == null || !_haveBounds || book == null) return false;
+            var tr = book.transform;
+            var ray = cam.ScreenPointToRay(screen);
+            Vector3 o = tr.InverseTransformPoint(ray.origin);
+            Vector3 d = tr.InverseTransformDirection(ray.direction);
+            if (Mathf.Abs(d.y) < 1e-5f) return false;
+            float y = Mathf.Lerp(_openBounds.min.y, _openBounds.max.y, pagePlaneLevel);
+            float t = (y - o.y) / d.y;
+            if (t <= 0f) return false;
+            Vector3 hit = o + d * t;
+
+            float spine, pageW, zMin, zMax;
+            PageArea(out spine, out pageW, out zMin, out zMax);
+            localX = hit.x;
+            right = hit.x >= spine;
+            float x0 = right ? spine + pageInsetSpine * pageW : spine - pageW;
+            float x1 = right ? spine + pageW : spine - pageInsetSpine * pageW;
+            fx = (hit.x - x0) / Mathf.Max(1e-5f, x1 - x0);
+            fy = (hit.z - zMin) / Mathf.Max(1e-5f, zMax - zMin);
+            onPage = fx >= 0f && fx <= 1f && fy >= 0f && fy <= 1f;
+            return true;
+        }
+
+        // 0 = the finger is at the outer edge of the left page, 1 = at the outer edge of the right page; this is the "normalized time" the book wants.
+        float DragTime(float localX)
+        {
+            float spine, pageW, zMin, zMax;
+            PageArea(out spine, out pageW, out zMin, out zMax);
+            float u = Mathf.Clamp((localX - spine) / pageW, -1f, 1f);
+            if (dragFollowsArc) return 1f - Mathf.Acos(u) / Mathf.PI;   // the tip of the page is under the finger
+            return (u + 1f) * 0.5f;
+        }
+
+        void HandlePointer()
+        {
+            if (book == null) return;
+            Vector2 pos; bool held, down, up;
+            bool any = ReadPointer(out pos, out held, out down, out up);
+
+            if (_press == Press.None)
+            {
+                if (!any || !down) return;
+                if (!IsOpen || _closing || IsBusy) return;
+                BeginPress(pos);
+                if (up && _press == Press.Candidate)    // pressed and lifted within one frame: a quick tap
+                {
+                    int w0 = _pressWidget;
+                    _press = Press.None; _pressWidget = -1;
+                    if (w0 >= 0) FireWidget(w0, pos);
+                }
+                return;
+            }
+
+            // a press is going on
+            if (!IsOpen || _closing) { CancelPress(); return; }
+            if (!any)    // the lift was missed: treat it as a lift where the finger last was
+            {
+                if (_press == Press.Dragging) { EndDrag(); return; }
+                int w1 = _pressWidget;
+                _press = Press.None; _pressWidget = -1;
+                if (w1 >= 0) FireWidget(w1, _lastPos);
+                return;
+            }
+
+            float now = Time.unscaledTime;
+            float dt = Mathf.Max(0.0005f, now - _lastTime);
+            _velX = Mathf.Lerp(_velX, (pos.x - _lastPos.x) / dt, 0.4f);
+            _lastPos = pos; _lastTime = now;
+
+            if (_press == Press.Candidate)
+            {
+                if (up)
+                {
+                    int w = _pressWidget;
+                    _press = Press.None; _pressWidget = -1;
+                    if (w >= 0) FireWidget(w, pos);
+                    return;
+                }
+                float thresh = dragStartFraction * Screen.height;
+                Vector2 d = pos - _pressPos;
+                if (dragToTurn && d.magnitude > thresh && Mathf.Abs(d.x) > Mathf.Abs(d.y) * 0.6f)
+                {
+                    // dragging towards the other side of the book turns the page; dragging the wrong way (away from the spine) does nothing
+                    bool towardsSpine = _pressRight ? d.x < 0f : d.x > 0f;
+                    if (!towardsSpine) return;
+                    StartDrag(pos);
+                }
+                else if (d.magnitude > thresh * 2.5f) { _press = Press.None; _pressWidget = -1; }   // a long vertical swipe: ignore the rest of this press
+                return;
+            }
+
+            // dragging
+            float lx; bool r; float fx, fy; bool on;
+            if (PagePoint(pos, out lx, out r, out fx, out fy, out on)) book.TurnPageDrag(DragTime(lx));
+            if (up || !held) EndDrag();
+        }
+
+        void BeginPress(Vector2 pos)
+        {
+            // 1. a bookmark
+            var cam = Camera.main;
+            if (cam != null && _tabRoot != null)
+            {
+                var hits = Physics.RaycastAll(cam.ScreenPointToRay(pos), 50f, ~0, QueryTriggerInteraction.Ignore);
+                float best = float.MaxValue;
+                int hit = -1;
+                foreach (var h in hits)
+                    for (int i = 0; i < SectionCount; i++)
+                        if (_tabColliders[i] != null && h.collider == _tabColliders[i] && h.distance < best) { best = h.distance; hit = i; }
+                if (hit >= 0) { JumpTo((Section)hit); return; }
+            }
+
+            // 2. a page
+            float lx; bool right; float fx, fy; bool onPage;
+            bool ok = PagePoint(pos, out lx, out right, out fx, out fy, out onPage);
+            if (debugLogs) Debug.Log("[Book] press at " + pos + ": " + (ok ? (right ? "right" : "left") + " page, x=" + fx.ToString("0.00") + " y=" + fy.ToString("0.00") + (onPage ? "" : " (off the page)") : "no hit on the book plane"));
+            if (!ok || !onPage) return;
+
+            _press = Press.Candidate;
+            _pressPos = _lastPos = pos;
+            _pressRight = right;
+            _velX = 0f; _lastTime = Time.unscaledTime;
+            _pressWidget = -1;
+            if (!right && OnHeroSpread && _heroModel != null)
+            {
+                _pressWidget = HeroSpreadView.HitTest(_heroModel, fx, fy);
+                if (debugLogs && _pressWidget >= 0) Debug.Log("[Book] button " + _pressWidget + " under the press");
+            }
+        }
+
+        void FireWidget(int w, Vector2 pos)
+        {
+            // still on the same button when the finger lifts?
+            float lx; bool right; float fx, fy; bool on;
+            if (!PagePoint(pos, out lx, out right, out fx, out fy, out on) || right || !OnHeroSpread) return;
+            if (HeroSpreadView.HitTest(_heroModel, fx, fy) != w) return;
+            if (debugLogs) Debug.Log("[Book] button " + w + " pressed");
+            if (w >= HeroSpreadView.WidgetMinus && w < HeroSpreadView.WidgetMinus + 4) Raise2(HeroAdjusted, w - HeroSpreadView.WidgetMinus, -1);
+            else if (w >= HeroSpreadView.WidgetPlus && w < HeroSpreadView.WidgetPlus + 4) Raise2(HeroAdjusted, w - HeroSpreadView.WidgetPlus, 1);
+            else if (w == HeroSpreadView.WidgetReset) Raise(HeroReset);
+            else if (w == HeroSpreadView.WidgetConfirm) Raise(HeroConfirmed);
+        }
+
+        void StartDrag(Vector2 pos)
+        {
+            var dir = _pressRight ? Page.TurnDirectionEnum.TurnForward : Page.TurnDirectionEnum.TurnBackward;
+            int left = book.CurrentLeftPageNumber;
+            if (!book.TurnPageDragStart(dir)) { _press = Press.None; _pressWidget = -1; return; }   // first / last page of the book
+            _press = Press.Dragging;
+            _pressWidget = -1;
+            _dragActive = true;
+            _dragForward = _pressRight;
+            _dragFront = _dragForward ? left + 1 : left - 1;
+            _dragBack = _dragForward ? left + 2 : left;
+            if (debugLogs) Debug.Log("[Book] drag " + dir + " from page " + left);
+        }
+
+        void EndDrag()
+        {
+            _press = Press.None;
+            float t = book.TurnPageDragNormalizedTime;    // 0 = flat on the starting side, 1 = all the way over
+            float flick = flickScreenWidthsPerSecond * Screen.width;
+            bool towards = _dragForward ? _velX < 0f : _velX > 0f;
+            bool reverse = t < 0.5f;
+            if (Mathf.Abs(_velX) > flick) reverse = !towards;   // a quick flick decides, whatever the position
+            if (!reverse) PlayAt(pageTurnSound, pageTurnSoundDelay, pageTurnVolume);
+            if (debugLogs) Debug.Log("[Book] drag released at " + t.ToString("0.00") + ", speed " + _velX.ToString("0") + " px/s: " + (reverse ? "falls back" : "turns"));
+
+            // the bookmarks on the sheet go the rest of the way (or back) with it
+            for (int i = 0; i < SectionCount; i++)
+            {
+                if (_tabs[i] == null || (_sectionPage[i] != _dragFront && _sectionPage[i] != _dragBack)) continue;
+                float startAngle = _dragForward ? 0f : 180f, endAngle = _dragForward ? 180f : 0f;
+                _flip[i] = true; _flipT[i] = 0f;
+                _flipDur[i] = Mathf.Max(0.12f, turnSeconds * 0.7f / dragSettleSpeed);
+                _flipFrom[i] = _angle[i]; _flipTo[i] = reverse ? startAngle : endAngle;
+            }
+            _dragActive = false;
+            book.TurnPageDragStop(dragSettleSpeed, (l, r) => Raise(PageChanged), reverse);
+        }
+
+        void CancelPress()
+        {
+            if (_press == Press.Dragging && book != null && book.IsDraggingPage) { _dragActive = false; book.TurnPageDragStop(dragSettleSpeed, null, true); }
+            _press = Press.None; _pressWidget = -1;
+        }
+
+        static void Raise2(Action<int, int> a, int x, int y) { if (a != null) a(x, y); }
 
         static bool PointerPressed(out Vector2 pos)
         {
@@ -1201,6 +1635,8 @@ namespace Game
             foreach (var kv in _codexTex) if (kv.Value != null) Destroy(kv.Value);
             _codexMat.Clear();
             _codexTex.Clear();
+            if (_heroPortrait != null) Destroy(_heroPortrait);
+            _heroPortrait = null;
         }
 
         /// <summary>Hides the book and removes it once its last sound has finished (destroying it at once would cut the close thud off).</summary>

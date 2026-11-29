@@ -15,6 +15,16 @@ namespace Weaponary
         public string rightSocketName = "handslot.r";
         public string leftSocketName  = "handslot.l";
 
+        [Header("Large fighters")]
+        [Tooltip("Large characters (Black Knight, Golems...) have a skeleton 1.2x the size of the medium ones inside a rig that is already scaled 2x, " +
+                 "so their hands are 2.4x. A medium shield only gets the 2x, so it sat too small and too close. ON = the shield (and its offset) is " +
+                 "scaled up by how much bigger the hand socket is. Medium fighters are not touched.")]
+        public bool fitShieldsToBigHands = true;
+        [Tooltip("Distance of a medium fighter's hand socket from its hand bone (y 0.096, z -0.057). Do not change unless the medium rigs change.")]
+        public float mediumSocketDistance = 0.1116f;
+        [Tooltip("Extra size on top of the automatic fit, for fine tuning. 1 = none.")]
+        public float largeShieldExtraScale = 1f;
+
         [Header("Animation override")]
         [Tooltip("Name of the controller's original Attack_Light clip. Filled in automatically by the setup tool.")]
         public string lightAttackOriginalClip = "Melee_Unarmed_Punch";
@@ -76,7 +86,9 @@ namespace Weaponary
                 {
                     _leftVisual = Attach(def.offhandVisualPrefab, left);
                     _leftVisual.transform.localRotation = Quaternion.Euler(def.offhandEuler);
-                    _leftVisual.transform.localPosition = CreatorOffset(def.offhandVisualPrefab) + def.offhandOffset;
+                    float fit = IsShield(def.offhandVisualPrefab) ? HandFit(left, leftSocketName) : 1f;
+                    if (Mathf.Abs(fit - 1f) > 0.001f) _leftVisual.transform.localScale *= fit;
+                    _leftVisual.transform.localPosition = CreatorOffset(def.offhandVisualPrefab) * fit + def.offhandOffset;
                 }
             }
 
@@ -139,6 +151,25 @@ namespace Weaponary
             { "Orc_Club",         new Vector3(0f, 0.017f, 0f) },
         };
         static readonly Vector3 ShieldOffset = new Vector3(0f, 0.017f, 0.156f);
+
+        static bool IsShield(GameObject prefab)
+        {
+            return prefab != null && prefab.name.ToLowerInvariant().Contains("shield");
+        }
+
+        // How much bigger than a medium fighter's hand this fighter's hand is (1 for medium fighters, 1.2 for the Large ones).
+        float HandFit(Transform socket, string expectedName)
+        {
+            if (!fitShieldsToBigHands || socket == null) return 1f;
+            if (!string.Equals(socket.name, expectedName, System.StringComparison.OrdinalIgnoreCase)) return 1f;   // humanoid fallback bone: leave alone
+            Vector3 p = socket.localPosition;
+            float dist = Mathf.Sqrt(p.y * p.y + p.z * p.z);
+            float k = dist / Mathf.Max(0.0001f, mediumSocketDistance);
+            if (k < 1.1f || k > 3f) k = 1f;   // medium (or something odd): keep exactly as before
+            else k *= Mathf.Max(0.1f, largeShieldExtraScale);
+            if (k != 1f && Debug.isDebugBuild) Debug.Log("[WeaponHolder] " + name + ": big hand, shield scaled x" + k.ToString("0.00"), this);
+            return k;
+        }
 
         static Vector3 CreatorOffset(GameObject prefab)
         {

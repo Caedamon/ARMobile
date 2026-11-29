@@ -1,0 +1,291 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 683bfbf5636e34744aee9bd97deeb01e, type: 3}
+  m_Name: SkillIcons
+  m_EditorClassIdentifier: Assembly-CSharp::Fighters.SkillIconLibrary
+  entries:
+  - skillId: Sacred Conviction
+    icon: {fileID: 21300000, guid: 065bdd399c65f1a4a83eb753210bc2fc, type: 3}
+    source: Paladin 25
+  - skillId: Divine Protection
+    icon: {fileID: 21300000, guid: 4003f179e3bd9814382b58306502e653, type: 3}
+    source: Paladin 29
+  - skillId: Last Stand
+    icon: {fileID: 21300000, guid: e30b3043bfa6f954da2e575fb698981d, type: 3}
+    source: Paladin 43
+  - skillId: Guardian's Oath
+    icon: {fileID: 21300000, guid: 0864ab54cc3234b418a3fa79a97c802e, type: 3}
+    source: Paladin 22
+  - skillId: Purifying Strike
+    icon: {fileID: 21300000, guid: c26ff194a35019041acd4047ee6d57c2, type: 3}
+    source: Paladin 9
+  - skillId: Holy Retribution
+    icon: {fileID: 21300000, guid: 1f79d10f933602341bc14d28f594e656, type: 3}
+    source: Paladin 47
+  - skillId: Blood Rage
+    icon: {fileID: 21300000, guid: 8da372f07e9be644a9046418f6564a7c, type: 3}
+    source: Berserker 32
+  - skillId: Frenzy
+    icon: {fileID: 21300000, guid: f46084c4b342b5f429a37e6b2a7b8548, type: 3}
+    source: Berserker 47
+  - skillId: Unyielding
+    icon: {fileID: 21300000, guid: ec3aea4cb950a87408fe7afa3a0acd27, type: 3}
+    source: Berserker 23
+  - skillId: Brutal Strike
+    icon: {fileID: 21300000, guid: 780b394896f011043b026787e537963e, type: 3}
+    source: Berserker 33
+  - skillId: Battle Hunger
+    icon: {fileID: 21300000, guid: 196fd5e6444e2824d95bc113fe64fe78, type: 3}
+    source: Berserker 34
+  - skillId: Shadow Step
+    icon: {fileID: 21300000, guid: bdf32fbc1dfaefc4faa390cd359d7b5e, type: 3}
+    source: Illusionist 43
+  - skillId: Counterstrike
+    icon: {fileID: 21300000, guid: ea3ecc065a077de44ad257ad915b1fca, type: 3}
+    source: Swordsman 14
+  - skillId: First Blood
+    icon: {fileID: 21300000, guid: da8e0ec131d40a24182f87cad287d574, type: 3}
+    source: Pirate 34
+  - skillId: Elusive Presence
+    icon: {fileID: 21300000, guid: 8bf4426f6368c0549b510402660c5583, type: 3}
+    source: Illusionist 40
+  - skillId: Fatal Precision
+    icon: {fileID: 21300000, guid: b52948ce2085cb64ca8f4e6dbd397fa7, type: 3}
+    source: Pirate 15
+  - skillId: Orcish Constitution
+    icon: {fileID: 21300000, guid: 2f3c748060a5275409b7ace893efd817, type: 3}
+    source: Berserker 27
+  - skillId: Warrior's Momentum
+    icon: {fileID: 21300000, guid: b9f488f6ed6de19468b82bebfe9b2ac3, type: 3}
+    source: Berserker 39
+  - skillId: Thick Skin
+    icon: {fileID: 21300000, guid: 7146aff1140da7f4681daa820d65aaa1, type: 3}
+    source: Summoner 30
+  - skillId: War Cry
+    icon: {fileID: 21300000, guid: 3aef7ed3668b2ec448792af5fe6f8420, type: 3}
+    source: Pirate 41
+  - skillId: Relentless Assault
+    icon: {fileID: 21300000, guid: b941cb60194968645b0faebcc187972b, type: 3}
+    source: Berserker 5
+  - skillId: Mechanical Body
+    icon: {fileID: 21300000, guid: 0c6c8d4eb24c5004992dc50c9c6e0e34, type: 3}
+    source: Buff 34
+  - skillId: Emergency Repairs
+    icon: {fileID: 21300000, guid: f16620fc5b948db4a961c6cd433cbf7a, type: 3}
+    source: Buff 19
+  - skillId: Combat Analysis
+    icon: {fileID: 21300000, guid: e7b656d03a69e8c4bafe34a3fe3f2225, type: 3}
+    source: Buff 43
+  - skillId: Overclock
+    icon: {fileID: 21300000, guid: e09c7f60d4614e941877ca7fe47de367, type: 3}
+    source: Buff 24
+  - skillId: Reinforced Chassis
+    icon: {fileID: 21300000, guid: 273fb3f0b004d5148ad9aa1995035fba, type: 3}
+    source: Buff 13
+  - skillId: Opportunist
+    icon: {fileID: 21300000, guid: dc2368d728148be4ab8416b151a7af3f, type: 3}
+    source: Pirate 29
+  - skillId: Dirty Fighting
+    icon: {fileID: 21300000, guid: 2723f180c6dc9a941898805105199121, type: 3}
+    source: Pirate 38
+  - skillId: Backstab
+    icon: {fileID: 21300000, guid: d358b4f3d2d17804bb9c30bce45c39a7, type: 3}
+    source: Swordsman 11
+  - skillId: Resourceful
+    icon: {fileID: 21300000, guid: b4e73a6ade87a2048af13c4482a0ce5b, type: 3}
+    source: Pirate 24
+  - skillId: Cheap Shot
+    icon: {fileID: 21300000, guid: 837ced7d5010000409a224871f8815ef, type: 3}
+    source: Pirate 37
+  - skillId: Fleshless
+    icon: {fileID: 21300000, guid: c6bc66ac936b80a4293524506cbedf9f, type: 3}
+    source: Buff 32
+  - skillId: Deathless Endurance
+    icon: {fileID: 21300000, guid: b85b86394e7f6e84380a9f3d5c541816, type: 3}
+    source: DeBuff 37
+  - skillId: Forgotten Technique
+    icon: {fileID: 21300000, guid: 5ffcc50d665f78340a36cca2d143c078, type: 3}
+    source: Swordsman 42
+  - skillId: Reassemble
+    icon: {fileID: 21300000, guid: 66bc29a3083b99e4f88cde9e8974bcbe, type: 3}
+    source: Blood mage 39
+  - skillId: Tireless
+    icon: {fileID: 21300000, guid: 29523738bbc49c14293c76a88e9a591e, type: 3}
+    source: Buff 12
+  - skillId: Demonic Heritage
+    icon: {fileID: 21300000, guid: c60e8feca1b741c4794bbf328ad13f8c, type: 3}
+    source: Pyromancer 25
+  - skillId: Infernal Touch
+    icon: {fileID: 21300000, guid: e3b6b5918498e814db42700ca1162868, type: 3}
+    source: Pyromancer 1
+  - skillId: Hellish Retaliation
+    icon: {fileID: 21300000, guid: c2f65bdba66069f4f89cb6ff92ee0331, type: 3}
+    source: Pyromancer 39
+  - skillId: Inner Flame
+    icon: {fileID: 21300000, guid: d3a9681ee42add24c96efdc3b72f678d, type: 3}
+    source: Pyromancer 32
+  - skillId: Soul Resonance
+    icon: {fileID: 21300000, guid: b03b90ddaf6c09e448fd88c8bb247fe2, type: 3}
+    source: Pyromancer 33
+  - skillId: Blood Thirst
+    icon: {fileID: 21300000, guid: 22388ae7a76eeae47994626e9de87f42, type: 3}
+    source: Blood mage 3
+  - skillId: Blood Frenzy
+    icon: {fileID: 21300000, guid: a66ad50b052db6745b538fada6206d2a, type: 3}
+    source: Blood mage 8
+  - skillId: Sanguine Feast
+    icon: {fileID: 21300000, guid: 3efc8e50a8c47f5479936eb8ca44281e, type: 3}
+    source: Blood mage 28
+  - skillId: Ancient Blood
+    icon: {fileID: 21300000, guid: 161aefbf8bfb8c0458c2384f468de6f3, type: 3}
+    source: Blood mage 4
+  - skillId: Predatory Instinct
+    icon: {fileID: 21300000, guid: 5647e5c78ff42024da7dd772379bb0ef, type: 3}
+    source: Blood mage 17
+  - skillId: Profaned Conviction
+    icon: {fileID: 21300000, guid: 5647e5c78ff42024da7dd772379bb0ef, type: 3}
+    source: Blood mage 17
+  - skillId: Corrupted Protection
+    icon: {fileID: 21300000, guid: 1cc836450ef22a24b826b6439b009f20, type: 3}
+    source: Blood mage 27
+  - skillId: Blackened Blade
+    icon: {fileID: 21300000, guid: 0a4bdeda31141ac499b8594ee87c121e, type: 3}
+    source: Blood mage 9
+  - skillId: Oathbreaker
+    icon: {fileID: 21300000, guid: 22381f06c21e6cc4e90609853c23116a, type: 3}
+    source: DeBuff 36
+  - skillId: Defiance of Death
+    icon: {fileID: 21300000, guid: 66bc29a3083b99e4f88cde9e8974bcbe, type: 3}
+    source: Blood mage 39
+  - skillId: Primal Strength
+    icon: {fileID: 21300000, guid: 32f15389812f7b2478a8ddc198f285ee, type: 3}
+    source: Berserker 1
+  - skillId: Wild Swing
+    icon: {fileID: 21300000, guid: 48872270fe76b874598bf0bb77007341, type: 3}
+    source: Berserker 4
+  - skillId: Survival Instinct
+    icon: {fileID: 21300000, guid: ccae316419dbe6a479055169146bf2a8, type: 3}
+    source: Monk 27
+  - skillId: Primitive Fury
+    icon: {fileID: 21300000, guid: 1045c366af517f144b4227d79a2d3de1, type: 3}
+    source: Buff 41
+  - skillId: Natural Toughness
+    icon: {fileID: 21300000, guid: 822764a4415f49b4a8ce899fc358baa6, type: 3}
+    source: Buff 18
+  - skillId: Death Affinity
+    icon: {fileID: 21300000, guid: c75e5d1d3a79b24439cb58f646cad565, type: 3}
+    source: DeBuff 41
+  - skillId: Withering Touch
+    icon: {fileID: 21300000, guid: 7d9f414b06b2ffc47857b8a1ae300313, type: 3}
+    source: DeBuff 21
+  - skillId: Soul Harvest
+    icon: {fileID: 21300000, guid: a4d2aa2b31cff0f419df40fe1b1407a5, type: 3}
+    source: Blood mage 38
+  - skillId: Undead Communion
+    icon: {fileID: 21300000, guid: 61af39b389c24634da8a9b62ebdbe2ff, type: 3}
+    source: Summoner 42
+  - skillId: Curse of Mortality
+    icon: {fileID: 21300000, guid: 07dc0278605eafe4fa778b71bd4cfadc, type: 3}
+    source: DeBuff 17
+  - skillId: Strength in Numbers
+    icon: {fileID: 21300000, guid: 62bca7f63da764c4cab3bc4f78ead72f, type: 3}
+    source: Buff 44
+  - skillId: Mindless Obedience
+    icon: {fileID: 21300000, guid: 34707afa3c297de42bf7d2dc75388a41, type: 3}
+    source: Buff 15
+  - skillId: Lingering Death
+    icon: {fileID: 21300000, guid: 66bc29a3083b99e4f88cde9e8974bcbe, type: 3}
+    source: Blood mage 39
+  - skillId: Brittle Bones
+    icon: {fileID: 21300000, guid: 22381f06c21e6cc4e90609853c23116a, type: 3}
+    source: DeBuff 36
+  - skillId: Silent Death
+    icon: {fileID: 21300000, guid: da8e0ec131d40a24182f87cad287d574, type: 3}
+    source: Pirate 34
+  - skillId: Grave Ambush
+    icon: {fileID: 21300000, guid: c75e5d1d3a79b24439cb58f646cad565, type: 3}
+    source: DeBuff 41
+  - skillId: Unnatural Reflexes
+    icon: {fileID: 21300000, guid: 1aabbf893fc38e6459161ae40c9b7eb3, type: 3}
+    source: Buff 27
+  - skillId: Bone Counter
+    icon: {fileID: 21300000, guid: ea3ecc065a077de44ad257ad915b1fca, type: 3}
+    source: Swordsman 14
+  - skillId: Beast Regeneration
+    icon: {fileID: 21300000, guid: 18e2fd5e0051a144691a34e445cbedd9, type: 3}
+    source: Summoner 41
+  - skillId: Savage Claws
+    icon: {fileID: 21300000, guid: 62f3b1c42bfc0e34fb5418afc4f93b30, type: 3}
+    source: Summoner 36
+  - skillId: Blood Scent
+    icon: {fileID: 21300000, guid: 2017f56e22391dd4a853d27a23c443c4, type: 3}
+    source: Summoner 38
+  - skillId: Feral Rage
+    icon: {fileID: 21300000, guid: 9a8b8d3b976546842963adae249cff20, type: 3}
+    source: Summoner 45
+  - skillId: Predator's Feast
+    icon: {fileID: 21300000, guid: c02575e859ac3684e81ef98d0b4a0fb9, type: 3}
+    source: Summoner 3
+  - skillId: Heavy Armour
+    icon: {fileID: 21300000, guid: 0c6c8d4eb24c5004992dc50c9c6e0e34, type: 3}
+    source: Buff 34
+  - skillId: Crushing Blow
+    icon: {fileID: 21300000, guid: 6b7efe0c0fed2e44c91d2372a096c62c, type: 3}
+    source: Berserker 49
+  - skillId: Unstoppable
+    icon: {fileID: 21300000, guid: 759fa76e8e877de47ad2054b6a947609, type: 3}
+    source: Buff 21
+  - skillId: Martial Supremacy
+    icon: {fileID: 21300000, guid: e96019a42daf4fc499da1026300ead68, type: 3}
+    source: Swordsman 28
+  - skillId: Unbroken Resolve
+    icon: {fileID: 21300000, guid: 273fb3f0b004d5148ad9aa1995035fba, type: 3}
+    source: Buff 13
+  - skillId: Reinforced Plating
+    icon: {fileID: 21300000, guid: 273fb3f0b004d5148ad9aa1995035fba, type: 3}
+    source: Buff 13
+  - skillId: Hydraulic Strike
+    icon: {fileID: 21300000, guid: f545561e91e64bc4f8ccde94fe5a5fd9, type: 3}
+    source: Berserker 16
+  - skillId: Overheating
+    icon: {fileID: 21300000, guid: ef4b618c3051b3041a2688869c0d65e1, type: 3}
+    source: Pyromancer 50
+  - skillId: Emergency Protocol
+    icon: {fileID: 21300000, guid: 64cb5e37c506ab24e82c1d2da9fae832, type: 3}
+    source: Buff 50
+  - skillId: Frozen Core
+    icon: {fileID: 21300000, guid: 8e1bf0a14e547564ca2d12ef2cf170f5, type: 3}
+    source: Cryomancer 41
+  - skillId: Chilling Presence
+    icon: {fileID: 21300000, guid: 5d10919621fbb664fa4e65af3631dfa7, type: 3}
+    source: Cryomancer 3
+  - skillId: Freezing Strike
+    icon: {fileID: 21300000, guid: 68af1815dd731fe4689b2cbb275ed8d9, type: 3}
+    source: Cryomancer 24
+  - skillId: Ice Armour
+    icon: {fileID: 21300000, guid: 57c5429021c09434e9ebce50073785db, type: 3}
+    source: Cryomancer 17
+  - skillId: Shattering Body
+    icon: {fileID: 21300000, guid: 3c53a8e274624ce4781e0b2984b1c3e3, type: 3}
+    source: Cryomancer 40
+  - skillId: Bone Fortress
+    icon: {fileID: 21300000, guid: 0c6c8d4eb24c5004992dc50c9c6e0e34, type: 3}
+    source: Buff 34
+  - skillId: Bone Reconstruction
+    icon: {fileID: 21300000, guid: 66bc29a3083b99e4f88cde9e8974bcbe, type: 3}
+    source: Blood mage 39
+  - skillId: Harvest Remains
+    icon: {fileID: 21300000, guid: a4d2aa2b31cff0f419df40fe1b1407a5, type: 3}
+    source: Blood mage 38
+  - skillId: Deathly Presence
+    icon: {fileID: 21300000, guid: c75e5d1d3a79b24439cb58f646cad565, type: 3}
+    source: DeBuff 41

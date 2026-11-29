@@ -44,7 +44,7 @@ namespace Fighters
             }
 
             // Archetype (class) modifiers: only for models whose archetype has any. Same path for the hero, allies and opponents.
-            var fx = ArchetypeEffects.Attach(gameObject, archetype);
+            var fx = ArchetypeEffects.Attach(gameObject, archetype, d.level);
             if (fx != null && hp != null && !Mathf.Approximately(fx.HealthMul, 1f))
             {
                 hp.maxHP = hp.maxHP * fx.HealthMul;

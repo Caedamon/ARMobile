@@ -53,6 +53,8 @@ namespace Fighters
     [CreateAssetMenu(fileName = "Archetype", menuName = "Kaiju/Archetype")]
     public sealed class ArchetypeDefinition : ScriptableObject
     {
+        [Tooltip("The stable id the player's Codex progress is saved under. Never change it once the game is out (it defaults to the asset's file name). Names, genders and quality tiers are not part of it.")]
+        public string archetypeId = "";
         [Tooltip("Shown as the title of the Codex page.")]
         public string displayName = "Archetype";
         public ArchetypeClass classification = ArchetypeClass.Playable;
@@ -68,6 +70,16 @@ namespace Fighters
 
         [Tooltip("Reserved for unique abilities (not used yet).")]
         public List<ArchetypeAbility> abilities = new List<ArchetypeAbility>();
+
+        /// <summary>The stable id used for saved discovery progress.</summary>
+        public string Id { get { return !string.IsNullOrEmpty(archetypeId) ? archetypeId : name; } }
+
+#if UNITY_EDITOR
+        void OnValidate()
+        {
+            if (string.IsNullOrEmpty(archetypeId) && !string.IsNullOrEmpty(name)) archetypeId = name;
+        }
+#endif
 
         public bool HasModifiers
         {

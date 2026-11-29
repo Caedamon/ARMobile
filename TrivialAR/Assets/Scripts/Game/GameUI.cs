@@ -697,8 +697,12 @@ namespace Game
             }
         }
 
+        /// <summary>The hub's Stats button asks this first. Return true if the Book took over (then the old Stats screen stays closed).</summary>
+        public Func<bool> StatsRedirect;
+
         void OpenStats()
         {
+            if (StatsRedirect != null && StatsRedirect()) return;   // the Book's Hero pages take over
             if (_statsPanel == null || _hubFighter == null) return;
             RefreshStatsUi(_hubFighter);
             _statsPanel.transform.SetAsLastSibling();

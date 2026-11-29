@@ -15,6 +15,16 @@ namespace Fighters
         public const float AttackSpeedPerPoint = 0.04f;   // +4% swing speed per point
         public const float PoisePerPoint = 0.04f;         // +4 percentage points of poise per point
 
+        // Modifiers grow with the fighter's level: every point is worth (1 + GrowthPerLevel * (level - 1)) of its base value, smoothly, no steps.
+        // Level 1 = exactly the numbers above. Level 11 with 0.10 = double. Penalties grow too, so a Skeleton stays a glass cannon.
+        public const float GrowthPerLevel = 0.10f;
+        public const float MaxLevelFactor = 4f;   // ceiling, so very high levels cannot run away
+
+        public static float LevelFactor(int level)
+        {
+            return Mathf.Clamp(1f + GrowthPerLevel * (Mathf.Max(1, level) - 1), 1f, MaxLevelFactor);
+        }
+
         public static string Label(ArchetypeModifierKind kind)
         {
             switch (kind)

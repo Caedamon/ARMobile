@@ -49,7 +49,7 @@ namespace Fighters
             d.modelId = PickModel(catalog, side, rng);   // the model comes first: its gender decides which names fit
             var gender = catalog != null ? catalog.GenderOf(d.modelId, side) : FighterGender.NotSet;
             if (gender == FighterGender.NotSet) WarnNotSet(d.modelId);
-            d.displayName = RollName(gender, rng);
+            d.displayName = RollName(gender, rng, side == FighterSide.Player);   // heroes and allies always get a real first name
             return d;
         }
 
@@ -91,7 +91,7 @@ namespace Fighters
         /// A name that fits the model. Male / Female pick a matching first name; Either (and Not Set) any human name;
         /// Undead sometimes a human name and sometimes a grim title of its own; Robot a machine name.
         /// </summary>
-        public static string RollName(FighterGender gender, Random rng)
+        public static string RollName(FighterGender gender, Random rng, bool needsFirstName = false)
         {
             if (gender == FighterGender.Robot)
                 return RobotNames[rng.Next(RobotNames.Length)] + " " + RobotEpithets[rng.Next(RobotEpithets.Length)];
@@ -99,8 +99,8 @@ namespace Fighters
             if (gender == FighterGender.Undead)
             {
                 double r = rng.NextDouble();
-                if (r < 0.40) return UndeadTitles[rng.Next(UndeadTitles.Length)];
-                bool grim = r < 0.75;   // "Ingrid the Hollow" (otherwise a normal epithet: "Ingrid Ironjaw")
+                if (r < 0.40 && !needsFirstName) return UndeadTitles[rng.Next(UndeadTitles.Length)];   // a title on its own is for enemies only
+                bool grim = r < 0.75 || needsFirstName && r < 0.90;   // "Ingrid the Hollow" (otherwise a normal epithet: "Ingrid Ironjaw")
                 return HumanName(FighterGender.Either, rng, grim);
             }
 

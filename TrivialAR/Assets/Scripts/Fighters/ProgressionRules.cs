@@ -8,7 +8,8 @@ namespace Fighters
     {
         public int xpGained;
         public int levelsGained;
-        public int pointsGained;                              // free stat points earned (spent under Stats on the hub)
+        public int pointsGained;                              // free stat points earned (spent on the Hero pages of the Book)
+        public int talentPointsGained;                        // talent points earned (same amount as the stat points)
         public List<string> statGains = new List<string>();   // e.g. "MIGHT +1"
     }
 
@@ -34,6 +35,32 @@ namespace Fighters
         }
 
         public static int XpToNext(int level) { return 100 + 50 * (level - 1); }
+
+        /// <summary>Points for reaching a level: 1, or 2 on every fifth level (5, 10, 15 ...). Stat points and talent points both use it.</summary>
+        public const int BigLevelEvery = 5;
+        public static int PointsForReaching(int level)
+        {
+            return level >= BigLevelEvery && level % BigLevelEvery == 0 ? 2 : 1;
+        }
+
+        /// <summary>Talent points a fighter of this level should have earned in total (levels 2 and up).</summary>
+        public static int TalentPointsForLevel(int level)
+        {
+            int total = 0;
+            for (int l = 2; l <= level; l++) total += PointsForReaching(l);
+            return total;
+        }
+
+        /// <summary>Gives an older hero the talent points he never got (only what is missing, so it can be called any number of times).</summary>
+        public static void SyncTalentPoints(FighterData d)
+        {
+            if (d == null) return;
+            int should = TalentPointsForLevel(d.level);
+            if (d.talentPointsEarned >= should) return;
+            int missing = should - d.talentPointsEarned;
+            d.talentPoints += missing;
+            d.talentPointsEarned = should;
+        }
 
         static float TierMultiplier(FighterTier t)
         {
@@ -62,8 +89,12 @@ namespace Fighters
                 d.xp -= XpToNext(d.level);
                 d.level++;
                 result.levelsGained++;
-                d.statPoints++;          // the player chooses where it goes (enemies still grow at random, see ScaleToLevel)
-                result.pointsGained++;
+                int pts = PointsForReaching(d.level);
+                d.statPoints += pts;     // the player chooses where it goes (enemies still grow at random, see ScaleToLevel)
+                result.pointsGained += pts;
+                d.talentPoints += pts;
+                d.talentPointsEarned += pts;
+                result.talentPointsGained += pts;
             }
             return result;
         }

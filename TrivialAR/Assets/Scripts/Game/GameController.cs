@@ -123,6 +123,13 @@ namespace Game
 
         ArenaFighterSpawner _arena;
         bool _fightEnding;
+
+        [Header("Codex discovery")]
+        [Tooltip("ON: starting a New Game from the title screen also forgets everything discovered in the Codex (handy while testing). OFF: the Codex keeps its knowledge across new games. Dying never touches it. The numbers (drop chances, fragments needed) are on the Archetype Library asset.")]
+        [SerializeField] bool newGameResetsCodex = true;
+        CodexProgress _codex;
+        readonly List<string> _codexNews = new List<string>();       // archetypes discovered during the fight in progress
+        readonly List<string> _fightFoeModels = new List<string>();  // the model ids of the opponents of the fight in progress
         float _fightStarted;
         bool _resultToHub;
         FighterData _lastEnemy;
@@ -193,6 +200,7 @@ namespace Game
             _ui.BookNextClicked += OnBookNext;
             _ui.BookCloseClicked += OnBookClose;
             _ui.BookTabClicked += OnBookTab;
+            _ui.StatsRedirect = OnStatsRedirect;
 
             // Remove any overlay that was saved into a prefab by accident, then add a fresh one.
             var oldOverlay = GetComponent<DeviceDebugOverlay>();
@@ -225,6 +233,7 @@ namespace Game
             _ui.BookNextClicked -= OnBookNext;
             _ui.BookCloseClicked -= OnBookClose;
             _ui.BookTabClicked -= OnBookTab;
+            _ui.StatsRedirect = null;
         }
 
         void SetHud(bool on)
@@ -267,6 +276,7 @@ namespace Game
         {
             if (_state != GameState.Title) return;
             SaveSystem.Delete();
+            if (newGameResetsCodex) { _codex = new CodexProgress(); CodexStore.Save(_codex); }
             _save = new SaveData();
             FighterSession.PlayerFighter = null;
             BeginPlacing();
@@ -277,6 +287,7 @@ namespace Game
             if (_state != GameState.Title) return;
             if (_save == null || !_save.hasFighter) return;
             FighterSession.PlayerFighter = _save.fighter;
+            CodexRecruitHero();
             BeginPlacing();
         }
 
@@ -358,6 +369,7 @@ namespace Game
 
             var chosen = _candidates[_selectedCandidate];
             FighterSession.PlayerFighter = chosen;
+            CodexRecruitHero();   // a recruited archetype is a discovered one
 
             if (_save == null) _save = new SaveData();
             _save.hasFighter = true;
@@ -433,12 +445,21 @@ namespace Game
             _state = GameState.Book;
             _bookClosing = false;
             _book.Opened += RefreshBookUi;
+            _book.Opened += OnBookOpenedHero;
+            _book.HeroAdjusted += OnHeroAdjust;
+            _book.HeroConfirmed += OnHeroConfirm;
+            _book.HeroReset += OnHeroReset;
             _book.PageChanged += RefreshBookUi;
             _book.Failed += OnBookFailed;
             _ui.ShowBook("Opening the book...", false, false);
             _ui.SetBookTabButtonsVisible(!_book.WantsWorldTabs);   // the book has its own side tabs (they come back if those could not be built)
 
             if (debugLogs) Debug.Log("[Game] Book placed at " + point + ". Fallen: " + (_save != null && _save.fallen != null ? _save.fallen.Count : 0));
+            CodexRecruitHero();
+            _book.SetCodex(Codex);
+            ProgressionRules.SyncTalentPoints(fighter);   // older heroes get the talent points they never had (once)
+            System.Array.Clear(_heroPending, 0, _heroPending.Length);
+            _book.SetHero(BuildHeroModel());
             _book.Open(fighter, _save != null ? _save.fallen : null);
         }
 
@@ -461,12 +482,17 @@ namespace Game
             _book.TurnForward();
         }
 
-        // A tab under the open book: 0 Index, 1 Arena Rules, 2 Stats, 3 Armoury, 4 Codex, 5 Memento Mori (the same order as BookStage.Section).
+        // A button under the open book (GameUI order): 0 Index, 1 Arena Rules, 2 Stats, 3 Armoury, 4 Codex, 5 Memento Mori.
+        static readonly BookStage.Section[] ButtonSection =
+        {
+            BookStage.Section.Index, BookStage.Section.HowToPlay, BookStage.Section.Stats,
+            BookStage.Section.Armoury, BookStage.Section.Codex, BookStage.Section.Graveyard
+        };
         void OnBookTab(int tab)
         {
             if (_state != GameState.Book || _book == null || _bookClosing) return;
             if (tab < 0 || tab > 5) return;
-            _book.JumpTo((BookStage.Section)tab);
+            _book.JumpTo(ButtonSection[tab]);
         }
 
         void OnBookClose()
@@ -510,11 +536,17 @@ namespace Game
             if (_book != null)
             {
                 _book.Opened -= RefreshBookUi;
+                _book.Opened -= OnBookOpenedHero;
+                _book.HeroAdjusted -= OnHeroAdjust;
+                _book.HeroConfirmed -= OnHeroConfirm;
+                _book.HeroReset -= OnHeroReset;
                 _book.PageChanged -= RefreshBookUi;
                 _book.Failed -= OnBookFailed;
             }
             _book = null;
             _bookClosing = false;
+            _openOnHero = false;
+            System.Array.Clear(_heroPending, 0, _heroPending.Length);   // points you were only trying out are not spent
             // Dismiss lets the closing sound finish before the book is removed.
             if (_bookObject != null)
             {
@@ -542,6 +574,94 @@ namespace Game
             _fromSchedule = false;
             _card = null;
             EnterFight(FightMode.Duel);
+        }
+
+        // ------------------------------------------------------------------ Hero pages (stat points are placed in the Book)
+        readonly int[] _heroPending = new int[4];   // points being tried out: might, ego, education, insight (not spent until Confirm)
+        bool _openOnHero;
+
+        // The hub's Stats button opens the Book on the Hero pages instead of the old Stats screen (if there is a Book to open).
+        bool OnStatsRedirect()
+        {
+            if (_state != GameState.Hub || bookStagePrefab == null || FighterSession.PlayerFighter == null) return false;
+            _openOnHero = true;
+            PlaceBook(false, default(Vector2));
+            if (_state != GameState.Book) { _openOnHero = false; return false; }
+            return true;
+        }
+
+        void OnBookOpenedHero()
+        {
+            if (!_openOnHero || _book == null) return;
+            _openOnHero = false;
+            _book.JumpTo(BookStage.Section.Hero);
+        }
+
+        HeroPageModel BuildHeroModel()
+        {
+            var f = FighterSession.PlayerFighter;
+            if (f == null) return null;
+            var arch = catalog != null ? catalog.ArchetypeOf(f.modelId) : null;
+            var tuning = _book != null ? _book.CombatTuningAsset : null;
+            return HeroPageModel.Build(f, arch, tuning, _heroPending);
+        }
+
+        void OnHeroAdjust(int stat, int delta)
+        {
+            if (_state != GameState.Book || _book == null || _bookClosing || !_book.OnHeroSpread) return;
+            var f = FighterSession.PlayerFighter;
+            if (f == null || stat < 0 || stat > 3) return;
+
+            int used = _heroPending[0] + _heroPending[1] + _heroPending[2] + _heroPending[3];
+            int[] have = { f.might, f.ego, f.education, f.insight };
+            if (delta > 0)
+            {
+                if (used >= f.statPoints) return;                                    // nothing left to spend
+                if (have[stat] + _heroPending[stat] >= ProgressionRules.StatCap) return;   // already at the cap
+                _heroPending[stat]++;
+            }
+            else
+            {
+                if (_heroPending[stat] <= 0) return;
+                _heroPending[stat]--;
+            }
+            var m = BuildHeroModel();
+            _book.UpdateHero(m);
+        }
+
+        void OnHeroReset()
+        {
+            if (_state != GameState.Book || _book == null) return;
+            System.Array.Clear(_heroPending, 0, _heroPending.Length);
+            var m = BuildHeroModel();
+            _book.UpdateHero(m);
+        }
+
+        // Confirm: the points you tried out are spent for good, and saved at once.
+        void OnHeroConfirm()
+        {
+            if (_state != GameState.Book || _book == null || _bookClosing) return;
+            var f = FighterSession.PlayerFighter;
+            if (f == null) return;
+            int used = _heroPending[0] + _heroPending[1] + _heroPending[2] + _heroPending[3];
+            if (used <= 0 || used > f.statPoints) { System.Array.Clear(_heroPending, 0, _heroPending.Length); return; }
+
+            f.might = Mathf.Min(ProgressionRules.StatCap, f.might + _heroPending[0]);
+            f.ego = Mathf.Min(ProgressionRules.StatCap, f.ego + _heroPending[1]);
+            f.education = Mathf.Min(ProgressionRules.StatCap, f.education + _heroPending[2]);
+            f.insight = Mathf.Min(ProgressionRules.StatCap, f.insight + _heroPending[3]);
+            f.statPoints -= used;
+            System.Array.Clear(_heroPending, 0, _heroPending.Length);
+
+            if (_save == null) _save = new SaveData();
+            _save.hasFighter = true;
+            _save.fighter = f;
+            SaveSystem.Save(_save);
+            _ui.RefreshStatsUi(f);   // the hub's own Stats screen (and its button) stay in step
+
+            var m = BuildHeroModel();
+            _book.UpdateHero(m);
+            if (debugLogs) Debug.Log("[Game] Confirmed " + used + " stat points on the Hero pages. Left: " + f.statPoints);
         }
 
         // A "+" on the Stats screen: one free level-up point goes into the chosen stat. Saved at once.
@@ -714,6 +834,7 @@ namespace Game
             foreach (var f in _arena.Foes)
                 if (f != null && f.Data != null && (toughest == null || toughest.Data == null || f.Data.level * 2 + f.Data.VisibleTotal > toughest.Data.level * 2 + toughest.Data.VisibleTotal)) toughest = f;
             _lastEnemy = toughest != null ? toughest.Data : null;
+            CodexOnFightStart();
 
             if (mode == FightMode.Boss && bossIntro && _arena.Foes[0] != null)
                 StartBossIntro(_arena.Foes[0]);
@@ -876,7 +997,7 @@ namespace Game
                 ShowFighterStage(fighter);
                 _resultToHub = true;
                 _ui.ShowResult("DEFEATED", new Color(1f, 0.6f, 0.25f),
-                               fighter.displayName + " fell in battle,\nbut the team won the day!\n\nThe schedule starts over from fight 1.\n" + fighter.displayName + " keeps everything earned so far.",
+                               fighter.displayName + " fell in battle,\nbut the team won the day!\n\nThe schedule starts over from fight 1.\n" + fighter.displayName + " keeps everything earned so far." + CodexNewsSuffix(),
                                "Continue");
             }
             else if (playerWon)
@@ -914,6 +1035,7 @@ namespace Game
                     AdvanceRun(fighter);
                     extra = RunProgressLine();
                 }
+                extra = JoinLines(extra, CodexOnVictory(fighter));   // knowledge fragments for the defeated opponents and for playing as your archetype
 
                 _save.hasFighter = true;
                 _save.fighter = fighter;
@@ -929,7 +1051,7 @@ namespace Game
                 ShowFighterStage(fighter);
                 _resultToHub = true;
                 _ui.ShowResult("DEFEATED", new Color(1f, 0.6f, 0.25f),
-                               fighter.displayName + " was left for dead...\nbut survived!", "Continue");
+                               fighter.displayName + " was left for dead...\nbut survived!" + CodexNewsSuffix(), "Continue");
             }
             else
             {
@@ -972,6 +1094,7 @@ namespace Game
             var up = ProgressionRules.AddXp(fighter, xp, _rng);
             AdvanceRun(fighter);   // a finished duel counts as a schedule fight, won or lost
             string runLine = RunProgressLine();
+            runLine = JoinLines(runLine, playerWon ? CodexOnVictory(fighter) : CodexNewsOnly());
 
             _save.hasFighter = true;
             _save.fighter = fighter;
@@ -1013,6 +1136,83 @@ namespace Game
             if (!_fromSchedule || _save == null || _save.run == null) return null;
             if (_save.run.fightsDone >= fightsPerRun) return "FINALE unlocked!  Open the Fight Schedule";
             return "Schedule:  " + _save.run.fightsDone + " of " + fightsPerRun + " fights done";
+        }
+
+        // ------------------------------------------------------------------ Codex discovery (the rules are in CodexRewards, the pages in CodexPresenter)
+        CodexProgress Codex { get { if (_codex == null) _codex = CodexStore.Load(); return _codex; } }
+        ArchetypeLibrary CodexLib { get { return catalog != null ? catalog.archetypes : null; } }
+
+        // The hero's archetype is known as soon as it is recruited.
+        void CodexRecruitHero()
+        {
+            var hero = FighterSession.PlayerFighter;
+            var lib = CodexLib;
+            if (hero == null || lib == null) return;
+            if (CodexRewards.Recruit(Codex, lib, hero.modelId)) CodexStore.Save(Codex);
+        }
+
+        // Meeting an archetype in the arena (as an opponent or a teammate) unlocks its name and portrait.
+        void CodexOnFightStart()
+        {
+            _codexNews.Clear();
+            _fightFoeModels.Clear();
+            var lib = CodexLib;
+            if (lib == null || _arena == null) return;
+
+            bool changed = false;
+            if (_arena.Player != null && _arena.Player.Data != null) changed |= CodexRewards.Recruit(Codex, lib, _arena.Player.Data.modelId);
+            if (_arena.Foes != null)
+                foreach (var f in _arena.Foes)
+                    if (f != null && f.Data != null) { _fightFoeModels.Add(f.Data.modelId); changed = true; CodexMeet(lib, f.Data.modelId); }
+            if (_arena.Allies != null)
+                foreach (var f in _arena.Allies)
+                    if (f != null && f.Data != null) { changed = true; CodexMeet(lib, f.Data.modelId); }
+            if (changed) CodexStore.Save(Codex);
+        }
+
+        void CodexMeet(ArchetypeLibrary lib, string modelId)
+        {
+            if (!CodexRewards.RecordEncounter(Codex, lib, modelId)) return;
+            var a = lib.Find(modelId);
+            if (a != null) _codexNews.Add("New in the Codex: " + a.displayName);
+        }
+
+        // A battle was won: roll the rewards, save, and return the lines for the result screen (null = nothing to say).
+        string CodexOnVictory(FighterData hero)
+        {
+            var lib = CodexLib;
+            if (lib == null || hero == null) return CodexNewsOnly();
+            var gains = CodexRewards.OnVictory(Codex, lib, hero.modelId, _fightFoeModels, _rng);
+            CodexStore.Save(Codex);
+
+            var lines = new List<string>(_codexNews);
+            foreach (var g in gains)
+            {
+                string d = g.Describe();
+                if (!string.IsNullOrEmpty(d)) lines.Add(d);
+            }
+            _codexNews.Clear();
+            return lines.Count > 0 ? string.Join("\n", lines) : null;
+        }
+
+        string CodexNewsOnly()
+        {
+            if (_codexNews.Count == 0) return null;
+            string s = string.Join("\n", _codexNews);
+            _codexNews.Clear();
+            return s;
+        }
+
+        string CodexNewsSuffix()
+        {
+            string n = CodexNewsOnly();
+            return string.IsNullOrEmpty(n) ? "" : "\n\n" + n;
+        }
+
+        static string JoinLines(string a, string b)
+        {
+            if (string.IsNullOrEmpty(b)) return a;
+            return string.IsNullOrEmpty(a) ? b : a + "\n" + b;
         }
 
         static string BuildVictoryText(FighterData f, LevelUpResult up, int[] profBefore, string headline = null, string extra = null)

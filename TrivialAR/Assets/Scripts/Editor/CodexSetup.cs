@@ -8,6 +8,7 @@ using UnityEditor;
 using UnityEngine;
 
 // Tools > Kaiju > Book > Set Up Codex
+// 0. (Codex3) gives every archetype its stable id, the one the player's Codex discoveries are saved under.
 // 1. Makes one ArchetypeDefinition asset per class in Assets/Data/Archetypes (only the ones that do not exist yet:
 //    anything you already edited there is NOT touched).
 // 2. Makes Assets/Data/ArchetypeLibrary.asset (the list, in Codex order) and plugs it into the FighterCatalog.
@@ -126,6 +127,7 @@ namespace KaijuTools
                     made++;
                 }
                 else kept++;
+                if (string.IsNullOrEmpty(a.archetypeId)) { a.archetypeId = d.modelId; EditorUtility.SetDirty(a); }   // the stable id the player's discoveries are saved under
                 assets.Add(a);
                 if (catalog.Find(d.modelId) == null) missingModels.Add(d.modelId);
             }

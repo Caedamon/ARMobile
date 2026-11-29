@@ -262,7 +262,9 @@ MonoBehaviour:
         It roars when it changes, and that is your moment.
   howToName: Arena Rules
   graveyardTitle: Memento Mori
+  heroName: Hero
   statsName: Stats
+  heroTabColor: {r: 0.72, g: 0.6, b: 0.14, a: 1}
   armouryName: Armoury
   codexName: Codex
   codexLibrary: {fileID: 11400000, guid: 02416cd270e9c1042aaacf2250959a24, type: 2}
@@ -273,6 +275,19 @@ MonoBehaviour:
   codexPoseTime: 0
   codexPagesAhead: 6
   codexPagesBehind: 4
+  combatTuning: {fileID: 11400000, guid: 6cd7e3d306d60f4419521ddf1e2298f4, type: 2}
+  heroFrameHeight: 0.55
+  dragToTurn: 1
+  dragStartFraction: 0.018
+  dragFollowsArc: 1
+  dragSettleSpeed: 1.6
+  flickScreenWidthsPerSecond: 1.1
+  autoPageWidth: 1
+  pageInsetOuter: 0.035
+  pageInsetSpine: 0
+  pageInsetTop: 0.045
+  pageInsetBottom: 0.045
+  pagePlaneLevel: 0.75
   weaponFlatMaterial: {fileID: 2100000, guid: dc9eb7a50b9e7154da69ebb75e709863, type: 2}
   weaponPictureSize: 512
   weaponPageTextureSize: 512
