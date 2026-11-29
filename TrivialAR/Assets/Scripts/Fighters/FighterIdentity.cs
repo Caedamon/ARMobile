@@ -51,6 +51,14 @@ namespace Fighters
                 hp.ResetHP();
             }
 
+            // Skills (the archetype's innate ones, learned ones, or all of them while testing). Every fighter gets the runner, so allies can receive buffs.
+            var skills = SkillRunner.Attach(gameObject, archetype, d);
+            if (skills != null && hp != null && !Mathf.Approximately(skills.MaxHealthMul, 1f))
+            {
+                hp.maxHP = hp.maxHP * skills.MaxHealthMul;
+                hp.ResetHP();
+            }
+
             // Preferred weapon style + INSIGHT -> how far they notice weapons
             var seeker = GetComponent<WeaponSeeker>();
             if (seeker != null)

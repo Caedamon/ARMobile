@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23a48df6886e71c41bbd91ed249edca1, type: 3}
+  m_Name: hammer_D
+  m_EditorClassIdentifier: Assembly-CSharp::Weaponary.WeaponDefinition
+  displayName: Heaven's Wrath
+  weaponClass: 2
+  description: A mighty hammer celebrated in tales of cultivators whose strikes shook
+    the earth. Its imposing form reflects a school of martial thought that regards
+    overwhelming force as the purest expression of cultivated Aura.
+  visualPrefab: {fileID: 2890495859268269037, guid: 3e60ba5d21a83564db85c463cd2c9260, type: 3}
+  offhandVisualPrefab: {fileID: 0}
+  baseDamage: 46
+  damageScalar: 1
+  reach: 0.14
+  attackClips:
+  - {fileID: -3183232228448455838, guid: 96e4fd5c8dba8244ba33fb769a8a3457, type: 3}
+  - {fileID: 6561345739285688216, guid: 96e4fd5c8dba8244ba33fb769a8a3457, type: 3}
+  - {fileID: -302032850544529770, guid: 96e4fd5c8dba8244ba33fb769a8a3457, type: 3}
+  - {fileID: 4710205103915999847, guid: 96e4fd5c8dba8244ba33fb769a8a3457, type: 3}
+  - {fileID: 5005478036900451222, guid: 96e4fd5c8dba8244ba33fb769a8a3457, type: 3}
+  moveset: {fileID: 11400000, guid: 87e7166dc47ec5a40a84ba8338c30ec4, type: 2}
+  largeOnly: 0
+  armouryType: 
+  hideStats: 0
+  mainEuler: {x: 0, y: 0, z: 0}
+  mainOffset: {x: 0, y: 0, z: 0}
+  offhandEuler: {x: 0, y: 0, z: 0}
+  offhandOffset: {x: 0, y: 0, z: 0}

@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb6a05155c6dfc9438082102e82b62d9, type: 3}
   m_Name: Robot_One
   m_EditorClassIdentifier: Assembly-CSharp::Fighters.ArchetypeDefinition
+  archetypeId: Robot_One
   displayName: Automaton
   classification: 0
   modelIds:
@@ -29,3 +30,14 @@ MonoBehaviour:
   - kind: 4
     points: -1
   abilities: []
+  skills:
+  - skill: {fileID: 11400000, guid: fd52a4525bb2f7f47821ddd8c09bc46b, type: 2}
+    innate: 1
+  - skill: {fileID: 11400000, guid: d678e16fc5b21d846a4c16d242b5e542, type: 2}
+    innate: 1
+  - skill: {fileID: 11400000, guid: c2c0ddd32e43b794c9d0c43c92826303, type: 2}
+    innate: 0
+  - skill: {fileID: 11400000, guid: 07c97d184096c034bb43b54994bf2ec3, type: 2}
+    innate: 0
+  - skill: {fileID: 11400000, guid: ec1feb136ddea2040b99709f5aa3e115, type: 2}
+    innate: 0

@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb6a05155c6dfc9438082102e82b62d9, type: 3}
   m_Name: Werewolf_Wolf
   m_EditorClassIdentifier: Assembly-CSharp::Fighters.ArchetypeDefinition
+  archetypeId: Werewolf_Wolf
   displayName: Werewolf
   classification: 1
   modelIds:
@@ -29,3 +30,14 @@ MonoBehaviour:
   - kind: 5
     points: -1
   abilities: []
+  skills:
+  - skill: {fileID: 11400000, guid: 3b5eb9d49081cff4fb5ead57f2277ed7, type: 2}
+    innate: 1
+  - skill: {fileID: 11400000, guid: 65cb6e90e0fb37448a46924d459d935a, type: 2}
+    innate: 1
+  - skill: {fileID: 11400000, guid: 213ae6b89c7051344b17b5f7c0685813, type: 2}
+    innate: 0
+  - skill: {fileID: 11400000, guid: 156b21220fe4cfa428e6038fdbc9b2e1, type: 2}
+    innate: 0
+  - skill: {fileID: 11400000, guid: e4d2224766e59da4ebd548d5dba1e6df, type: 2}
+    innate: 0

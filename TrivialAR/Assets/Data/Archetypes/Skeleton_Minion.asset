@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb6a05155c6dfc9438082102e82b62d9, type: 3}
   m_Name: Skeleton_Minion
   m_EditorClassIdentifier: Assembly-CSharp::Fighters.ArchetypeDefinition
+  archetypeId: Skeleton_Minion
   displayName: Skeleton Minion
   classification: 1
   modelIds:
@@ -27,3 +28,14 @@ MonoBehaviour:
   - kind: 1
     points: -1
   abilities: []
+  skills:
+  - skill: {fileID: 11400000, guid: d7c70d1b647ae5e4783eb6130e078ee8, type: 2}
+    innate: 1
+  - skill: {fileID: 11400000, guid: 28e185944b12a364e81766cf6862900e, type: 2}
+    innate: 1
+  - skill: {fileID: 11400000, guid: 2a7865e99a8374340a6d254283ce5f3e, type: 2}
+    innate: 0
+  - skill: {fileID: 11400000, guid: b38498462fe321a43b0a8cae7930e8d2, type: 2}
+    innate: 0
+  - skill: {fileID: 11400000, guid: 04c8aa5420d6745479b763943dc2ad01, type: 2}
+    innate: 0

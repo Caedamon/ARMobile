@@ -55,6 +55,7 @@ namespace UI
             public CanvasGroup group;
             public bool isClone;
 
+            public StatusStrip strip;   // buff / debuff icons beside the portrait
             public MeleeAI unit;
             public Health hp;
             public Action<float, float> sub;
@@ -109,6 +110,8 @@ namespace UI
             var go = Instantiate(template.root.gameObject, template.root.parent);
             go.name = template.root.name + " (extra)";
             go.SetActive(true);
+            var oldStrip = go.transform.Find(StatusStrip.ObjectName);   // the copy of a portrait that already had icons: they belong to the other fighter
+            if (oldStrip != null) DestroyImmediate(oldStrip.gameObject);
             var rt = (RectTransform)go.transform;
             rt.localScale = Vector3.one * scale;
             rt.anchoredPosition = new Vector2(x, y);
@@ -136,6 +139,7 @@ namespace UI
             {
                 if (s == null) continue;
                 if (s.hp != null && s.sub != null) s.hp.OnHealthChanged -= s.sub;
+                if (s.strip != null) Destroy(s.strip.gameObject);
                 if (s.isClone && s.root != null) Destroy(s.root.gameObject);
             }
             _slots.Clear();
@@ -159,6 +163,7 @@ namespace UI
             Gather(hero, allies, foes);
 
             bool ring = hero != null && hero.freeForAll;
+            _ringLayout = ring;
             var left = new List<MeleeAI>();
             if (hero != null) left.Add(hero);
             left.AddRange(allies);
@@ -197,9 +202,20 @@ namespace UI
             if (foes.Count == 0) _enemy.root.gameObject.SetActive(false);
         }
 
+        bool _ringLayout;
+
         void Assign(Slot s, MeleeAI u)
         {
             s.unit = u;
+            // buff / debuff icons: your side's portraits (left) have them on their right, the other side's (right) on their left, a row of portraits has them below
+            if (s.strip != null) { Destroy(s.strip.gameObject); s.strip = null; }
+            var runner = u != null ? u.GetComponent<Fighters.SkillRunner>() : null;
+            if (runner != null && s.root != null)
+            {
+                var place = _ringLayout ? StatusStrip.Placement.Below
+                          : (u.team == Team.Main ? StatusStrip.Placement.Right : StatusStrip.Placement.Left);
+                s.strip = StatusStrip.Create(s.root, runner, place);
+            }
             s.hp = u != null ? u.GetComponent<Health>() : null;
             if (s.binder != null) s.binder.Bind(u);
             UpdateFill(s);

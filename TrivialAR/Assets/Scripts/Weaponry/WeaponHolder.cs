@@ -68,7 +68,8 @@ namespace Weaponary
             if (def.visualPrefab != null && right != null)
             {
                 _rightVisual = Attach(def.visualPrefab, right);
-                _rightVisual.transform.localPosition = CreatorOffset(def.visualPrefab);
+                _rightVisual.transform.localRotation = Quaternion.Euler(def.mainEuler);
+                _rightVisual.transform.localPosition = CreatorOffset(def.visualPrefab) + def.mainOffset;
 
                 var wd = _rightVisual.GetComponent<WeaponDamage>();
                 if (wd == null) wd = _rightVisual.AddComponent<WeaponDamage>();

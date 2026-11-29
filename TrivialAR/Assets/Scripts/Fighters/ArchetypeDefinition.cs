@@ -71,6 +71,9 @@ namespace Fighters
         [Tooltip("Reserved for unique abilities (not used yet).")]
         public List<ArchetypeAbility> abilities = new List<ArchetypeAbility>();
 
+        [Tooltip("The skills of this archetype (Skill assets). Innate ones the fighter has from the start; the rest are learned with talent points. Made by Tools > Kaiju > Skills > Create Skills.")]
+        public List<ArchetypeSkill> skills = new List<ArchetypeSkill>();
+
         /// <summary>The stable id used for saved discovery progress.</summary>
         public string Id { get { return !string.IsNullOrEmpty(archetypeId) ? archetypeId : name; } }
 

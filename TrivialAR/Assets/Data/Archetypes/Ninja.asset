@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb6a05155c6dfc9438082102e82b62d9, type: 3}
   m_Name: Ninja
   m_EditorClassIdentifier: Assembly-CSharp::Fighters.ArchetypeDefinition
+  archetypeId: Ninja
   displayName: Ninja
   classification: 0
   modelIds:
@@ -29,3 +30,14 @@ MonoBehaviour:
   - kind: 5
     points: -1
   abilities: []
+  skills:
+  - skill: {fileID: 11400000, guid: 79964940fbfd7344bb2fce5edbaee10c, type: 2}
+    innate: 1
+  - skill: {fileID: 11400000, guid: e6827d9820919dc41858b05cbd55f02a, type: 2}
+    innate: 1
+  - skill: {fileID: 11400000, guid: 28e39a5071c5ac3409e867d356e65fd9, type: 2}
+    innate: 0
+  - skill: {fileID: 11400000, guid: 68722926f4702204e8e15c84ec79dae0, type: 2}
+    innate: 0
+  - skill: {fileID: 11400000, guid: c9655addb85234e49ad8c1533da4ad38, type: 2}
+    innate: 0

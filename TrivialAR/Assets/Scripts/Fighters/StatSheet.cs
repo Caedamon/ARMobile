@@ -8,7 +8,7 @@ namespace Fighters
     /// what a point WOULD do before it is spent. Where the fights already have a formula it is used here (CombatTuning for dodge, speed
     /// and poise, StatRules for health, ArchetypeEffects.Compute for the class). The two that live inside CharacterStats (melee damage
     /// and crits) are copied below - keep them in step with CharacterStats.
-    /// Base values only: the quality tier, the weapon and weapon proficiency come on top in the fight.
+    /// Base values plus the always-on skills (see AddSkills). The quality tier, the weapon, weapon proficiency and situational skills come on top in the fight.
     /// </summary>
     public static class StatSheet
     {
@@ -61,7 +61,40 @@ namespace Fighters
             // ProgressionRules: XP from a win and weapon training speed, both from EDUCATION
             s.xpGain = Mathf.Clamp(1f + 0.05f * (s.education - 5), 0.7f, 1.5f);
             s.training = Mathf.Clamp(1f + 0.06f * (s.education - 5), 0.7f, 1.5f);
+
+            AddSkills(ref s, d, archetype);
             return s;
+        }
+
+        // The always-on skills (passive, no condition: Orcish Constitution, Shadow Step, Relentless Assault ...) are part of what the fighter IS,
+        // so they are in the numbers. Skills that need a situation (below 30% health, against undead ...) are not: they show as icons in the fight.
+        static void AddSkills(ref Sheet s, FighterData d, ArchetypeDefinition archetype)
+        {
+            if (archetype == null || archetype.skills == null) return;
+            float hp = 0f, dmg = 0f, crit = 0f, atk = 0f, move = 0f, dodge = 0f, poise = 0f;
+            foreach (var entry in archetype.skills)
+            {
+                var k = entry.skill;
+                if (k == null || k.trigger != SkillTrigger.Passive || k.condition != SkillCondition.None || k.alsoTargetLiving) continue;
+                if (k.perMissingHealthStep > 0f || k.perAllySameModel) continue;
+                int rank = TalentRules.RankOf(d, entry);
+                if (rank <= 0) continue;
+                float m = TalentRules.RankMultiplier(rank);
+                hp += k.maxHealth * m;
+                dmg += k.damageDealt * m;
+                crit += k.critChance * m;
+                atk += k.attackSpeed * m;
+                move += k.moveSpeed * m;
+                dodge += k.dodge * m;
+                poise += k.poise * m;
+            }
+            s.maxHealth *= Mathf.Max(0.3f, 1f + hp);
+            s.meleeDamage *= Mathf.Max(0.2f, 1f + dmg);
+            s.critChance = Mathf.Clamp01(s.critChance + crit);
+            s.attackSpeed *= Mathf.Max(0.4f, 1f + atk);
+            s.movement *= Mathf.Max(0.4f, 1f + move);
+            s.dodge = Mathf.Clamp01(s.dodge + dodge);
+            s.poise = Mathf.Clamp01(s.poise + poise);
         }
     }
 }

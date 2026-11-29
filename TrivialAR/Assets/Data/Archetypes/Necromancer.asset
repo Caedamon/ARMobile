@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb6a05155c6dfc9438082102e82b62d9, type: 3}
   m_Name: Necromancer
   m_EditorClassIdentifier: Assembly-CSharp::Fighters.ArchetypeDefinition
+  archetypeId: Necromancer
   displayName: Necromancer
   classification: 1
   modelIds:
@@ -31,3 +32,14 @@ MonoBehaviour:
   - kind: 1
     points: -1
   abilities: []
+  skills:
+  - skill: {fileID: 11400000, guid: 5de05612bc67a544cb2b9f49ac63930a, type: 2}
+    innate: 1
+  - skill: {fileID: 11400000, guid: 27dfc83d0ba0e87428e57050aa8f2d9a, type: 2}
+    innate: 1
+  - skill: {fileID: 11400000, guid: 8fcc82799a177994db93e0546307983b, type: 2}
+    innate: 0
+  - skill: {fileID: 11400000, guid: 7579abbb298f13340a0467111d02ce21, type: 2}
+    innate: 0
+  - skill: {fileID: 11400000, guid: 2187501fc03270943b14b13064828ac6, type: 2}
+    innate: 0

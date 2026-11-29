@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23a48df6886e71c41bbd91ed249edca1, type: 3}
+  m_Name: staff_C
+  m_EditorClassIdentifier: Assembly-CSharp::Weaponary.WeaponDefinition
+  displayName: Staff of the Hollow Soul
+  weaponClass: 2
+  description: An unsettling focus associated with scholars of Death-aligned Mana
+    and the mysteries of the soul. Its name recalls the controversial belief that
+    a vessel emptied of its former essence may become a conduit for something far
+    less familiar.
+  visualPrefab: {fileID: 5137604503379466270, guid: bee6833f28a848c468634178294db14a, type: 3}
+  offhandVisualPrefab: {fileID: 0}
+  baseDamage: 30
+  damageScalar: 1
+  reach: 0.14
+  attackClips:
+  - {fileID: -3183232228448455838, guid: 96e4fd5c8dba8244ba33fb769a8a3457, type: 3}
+  - {fileID: 6561345739285688216, guid: 96e4fd5c8dba8244ba33fb769a8a3457, type: 3}
+  - {fileID: -302032850544529770, guid: 96e4fd5c8dba8244ba33fb769a8a3457, type: 3}
+  - {fileID: 4710205103915999847, guid: 96e4fd5c8dba8244ba33fb769a8a3457, type: 3}
+  - {fileID: 5005478036900451222, guid: 96e4fd5c8dba8244ba33fb769a8a3457, type: 3}
+  moveset: {fileID: 11400000, guid: 87e7166dc47ec5a40a84ba8338c30ec4, type: 2}
+  largeOnly: 0
+  armouryType: Magic, two-handed
+  hideStats: 0
+  mainEuler: {x: 0, y: 0, z: 0}
+  mainOffset: {x: 0, y: 0, z: 0}
+  offhandEuler: {x: 0, y: 0, z: 0}
+  offhandOffset: {x: 0, y: 0, z: 0}

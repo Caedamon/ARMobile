@@ -322,9 +322,9 @@ namespace Game
             MakeCamera();
             for (int i = 0; i < specs.Count; i++)
             {
-                if (specs[i].kind == Kind.CodexLeft || specs[i].kind == Kind.CodexRight)
+                if (IsLazyKind(specs[i].kind))
                 {
-                    _materials.Add(CodexPlaceholder());   // drawn later, when the book gets near
+                    _materials.Add(CodexPlaceholder());   // Codex and Armoury pages: drawn later, when the book gets near
                     continue;
                 }
                 yield return DrawPage(specs[i], i + 1);
@@ -361,7 +361,7 @@ namespace Game
             Raise(PageChanged);
         }
 
-        enum Kind { Fighter, Grave, Empty, Blank, Index, Text, WeaponPicture, WeaponInfo, GraveLeft, GraveRight, CodexLeft, CodexRight, HeroLeft, HeroRight }
+        enum Kind { Fighter, Grave, Empty, Blank, Index, Text, WeaponPicture, WeaponInfo, GraveLeft, GraveRight, CodexLeft, CodexRight, HeroLeft, HeroRight, TalentLeft, TalentRight }
 
         struct Spec
         {
@@ -388,6 +388,13 @@ namespace Game
                 _sectionPage[(int)Section.Hero] = 1;
                 list.Add(new Spec { kind = Kind.HeroLeft, fighter = current });
                 list.Add(new Spec { kind = Kind.HeroRight, fighter = current });
+            }
+            _talentFirst = 0;
+            if (_heroFirst > 0 && _talentModel != null && _talentModel.nodes.Count > 0)
+            {
+                _talentFirst = list.Count + 1;
+                list.Add(new Spec { kind = Kind.TalentLeft });
+                list.Add(new Spec { kind = Kind.TalentRight });
             }
             Pad(list);
 
@@ -434,8 +441,9 @@ namespace Game
                 }
             if (codexEntries == 0) list.Add(new Spec { kind = Kind.Blank });
             Pad(list);
-            _codexFirst = codexEntries > 0 ? _sectionPage[(int)Section.Codex] : 0;
-            _codexLast = codexEntries > 0 ? list.Count : 0;
+            // The Armoury and the Codex lie next to each other and are both drawn on demand (an Armoury page for every single weapon is a lot of pictures).
+            _codexFirst = weaponCount > 0 ? _sectionPage[(int)Section.Armoury] : (codexEntries > 0 ? _sectionPage[(int)Section.Codex] : 0);
+            _codexLast = (weaponCount > 0 || codexEntries > 0) ? list.Count : 0;
 
             _sectionPage[(int)Section.Graveyard] = list.Count + 1;
             int shown = 0;
@@ -572,10 +580,12 @@ namespace Game
             bool graveSpread = (spec.kind == Kind.GraveLeft || spec.kind == Kind.GraveRight) && spec.fallen != null;
             bool heroSpread = (spec.kind == Kind.HeroLeft || spec.kind == Kind.HeroRight) && _heroModel != null;
             if (heroSpread && _heroPortrait == null) _heroPortrait = TakeHeroPortrait(spec.fighter);
-            if (prefab != null || graveSpread || heroSpread)
+            bool talentSpread = (spec.kind == Kind.TalentLeft || spec.kind == Kind.TalentRight) && _talentModel != null;
+            if (prefab != null || graveSpread || heroSpread || talentSpread)
             {
                 // the grave pages and the Hero pages are built in code (no prefab); everything else is a prefab
                 if (heroSpread) go = HeroSpreadView.Create(_sheet, spec.kind == Kind.HeroRight, _heroModel, _heroPortrait, pageContentWidth);
+                else if (talentSpread) go = TalentSpreadView.Create(_sheet, spec.kind == Kind.TalentRight, _talentModel);
                 else go = graveSpread ? GraveSpreadView.Create(_sheet, spec.kind == Kind.GraveRight, spec.fallen) : Instantiate(prefab, _sheet);
                 go.name = "PageDraw_" + pageNumber;
 
@@ -696,7 +706,38 @@ namespace Game
         HeroPageModel _heroModel;
         Texture2D _heroPortrait;
         int _heroFirst;                       // page number (1-based) of the left Hero page; 0 = none
-        bool _heroRedrawing, _heroDirty;
+        bool _heroRedrawing;
+        readonly List<int> _dirtySpreads = new List<int>();   // first page numbers of spreads (Hero, Talent) that must be drawn again
+
+        // ------------------------------------------------------------------ Talent pages (pages 3-4: skills, drawn again when you pick or buy one)
+        TalentPageModel _talentModel;
+        int _talentFirst;                     // page number (1-based) of the left Talent page; 0 = none
+
+        /// <summary>What the Talent pages show (null = no Talent pages). Call before Open.</summary>
+        public void SetTalents(TalentPageModel model) { _talentModel = model; }
+
+        public bool OnTalentSpread
+        {
+            get { return IsOpen && !_closing && _talentFirst > 0 && book != null && book.CurrentLeftPageNumber == _talentFirst; }
+        }
+
+        /// <summary>The Talent pages must be drawn again with this model (a skill was picked or bought).</summary>
+        public void UpdateTalent(TalentPageModel model)
+        {
+            _talentModel = model;
+            if (!IsOpen || _talentFirst <= 0 || _specs == null) return;
+            MarkDirty(_talentFirst);
+        }
+
+        void MarkDirty(int firstPage)
+        {
+            if (!_dirtySpreads.Contains(firstPage)) _dirtySpreads.Add(firstPage);
+            if (!_heroRedrawing) StartCoroutine(RedrawHero());
+        }
+
+        /// <summary>The buttons / rows on the Talent pages. TalentSelected(row), TalentBuy.</summary>
+        public event Action<int> TalentSelected;
+        public event Action TalentBuy;
 
         /// <summary>What the Hero pages show. Call before Open, and again (UpdateHero) whenever it changes.</summary>
         public void SetHero(HeroPageModel model) { _heroModel = model; }
@@ -717,22 +758,24 @@ namespace Game
         {
             _heroModel = model;
             if (!IsOpen || _heroFirst <= 0 || _specs == null) return;
-            _heroDirty = true;
-            if (!_heroRedrawing) StartCoroutine(RedrawHero());
+            MarkDirty(_heroFirst);
         }
 
         IEnumerator RedrawHero()
         {
             _heroRedrawing = true;
             while (_codexRendering) yield return null;      // one page camera at a time
-            while (_heroDirty && IsOpen && !_closing && _specs != null && _heroModel != null)
+            while (_dirtySpreads.Count > 0 && IsOpen && !_closing && _specs != null)
             {
-                _heroDirty = false;
+                int first = _dirtySpreads[0];
+                _dirtySpreads.RemoveAt(0);
+                bool talent = first == _talentFirst && _talentFirst > 0;
+                if ((talent && _talentModel == null) || (!talent && _heroModel == null)) continue;
                 MakeCamera();
                 for (int k = 0; k < 2; k++)
                 {
                     if (_closing) break;
-                    yield return RedrawHeroPage(_heroFirst + k, k == 1);
+                    yield return RedrawHeroPage(first + k, k == 1, talent);
                 }
                 DisposeCamera();
                 if (!_closing && !IsBusy && book != null) book.SetPageNumber(book.CurrentLeftPageNumber);   // make sure the spread on show picks up the new pictures
@@ -740,12 +783,12 @@ namespace Game
             _heroRedrawing = false;
         }
 
-        IEnumerator RedrawHeroPage(int pageNumber, bool right)
+        IEnumerator RedrawHeroPage(int pageNumber, bool right, bool talent)
         {
             if (_cam == null || _sheet == null || pageNumber < 1 || pageNumber > _materials.Count) yield break;
             EnsureRenderTexture(pageTextureSize);
 
-            var go = HeroSpreadView.Create(_sheet, right, _heroModel, _heroPortrait, pageContentWidth);
+            var go = talent ? TalentSpreadView.Create(_sheet, right, _talentModel) : HeroSpreadView.Create(_sheet, right, _heroModel, _heroPortrait, pageContentWidth);
             go.name = "HeroDraw_" + pageNumber;
             var pageRt = (RectTransform)go.transform;
             pageRt.anchorMin = Vector2.zero;
@@ -864,7 +907,7 @@ namespace Game
 
             var want = new List<int>();
             for (int p = Mathf.Max(_codexFirst, lo); p <= Mathf.Min(_codexLast, hi); p++)
-                if (!_codexTex.ContainsKey(p)) want.Add(p);
+                if (!_codexTex.ContainsKey(p) && IsLazyPage(p)) want.Add(p);
             if (want.Count > 0)
             {
                 want.Sort((x, y) => Mathf.Abs(x - left).CompareTo(Mathf.Abs(y - left)));   // the nearest first
@@ -921,6 +964,11 @@ namespace Game
         {
             if (_specs == null || pageNumber < 1 || pageNumber > _specs.Count) yield break;
             var spec = _specs[pageNumber - 1];
+            if (spec.kind == Kind.WeaponPicture || spec.kind == Kind.WeaponInfo)
+            {
+                yield return DrawWeaponPageLazy(spec, pageNumber);
+                yield break;
+            }
             if (spec.archetype == null) yield break;
             bool right = spec.kind == Kind.CodexRight;
 
@@ -968,6 +1016,91 @@ namespace Game
             _codexMat[pageNumber] = mat;
             if (book != null && pageNumber <= book.LastPageNumber) book.SetPageData(pageNumber, new PageData { material = mat });
             if (debugLogs) Debug.Log("[Book] Codex page " + pageNumber + " drawn (" + _codexTex.Count + " kept)");
+        }
+
+        static bool IsLazyKind(Kind k)
+        {
+            return k == Kind.CodexLeft || k == Kind.CodexRight || k == Kind.WeaponPicture || k == Kind.WeaponInfo;
+        }
+
+        bool IsLazyPage(int page)
+        {
+            return _specs != null && page >= 1 && page <= _specs.Count && IsLazyKind(_specs[page - 1].kind);
+        }
+
+        // One Armoury page (the picture or the stats of a single weapon), drawn when the book gets near and kept with the Codex pages.
+        IEnumerator DrawWeaponPageLazy(Spec spec, int pageNumber)
+        {
+            bool picture = spec.kind == Kind.WeaponPicture;
+            GameObject prefab = picture
+                ? (weaponPicturePagePrefab != null ? weaponPicturePagePrefab.gameObject : blankPagePrefab)
+                : (weaponInfoPagePrefab != null ? weaponInfoPagePrefab.gameObject : blankPagePrefab);
+
+            int size = pageTextureSize;
+            if (picture && weaponPageTextureSize > 0) size = Mathf.Min(pageTextureSize, weaponPageTextureSize);
+            EnsureRenderTexture(size);
+
+            Texture2D weaponPicture = null;
+            GameObject go = null;
+            if (prefab != null)
+            {
+                go = Instantiate(prefab, _sheet);
+                go.name = "PageDraw_" + pageNumber;
+
+                var oldRaycaster = go.GetComponent<GraphicRaycaster>();
+                if (oldRaycaster != null) DestroyImmediate(oldRaycaster);
+                var oldScaler = go.GetComponent<CanvasScaler>();
+                if (oldScaler != null) DestroyImmediate(oldScaler);
+                var oldCanvas = go.GetComponent<Canvas>();
+                if (oldCanvas != null) DestroyImmediate(oldCanvas);
+                var pageRt = go.GetComponent<RectTransform>();
+                if (pageRt == null) pageRt = go.AddComponent<RectTransform>();
+                pageRt.anchorMin = Vector2.zero;
+                pageRt.anchorMax = new Vector2(pageContentWidth, 1f);
+                pageRt.offsetMin = Vector2.zero;
+                pageRt.offsetMax = Vector2.zero;
+                pageRt.localScale = Vector3.one;
+
+                var wp = go.GetComponent<WeaponPicturePageView>();
+                if (wp != null)
+                {
+                    string problem;
+                    weaponPicture = WeaponSnapshot.Take(transform, spec.weapon, weaponFlatMaterial, Mathf.Max(64, weaponPictureSize), weaponTilt, IsUpsideDown(spec.weapon), showShieldOutside, out problem);
+                    if (weaponPicture == null && spec.weapon != null)
+                        Debug.LogWarning("[Book] No picture for '" + spec.weapon.displayName + "': " + problem, this);
+                    wp.Fill(spec.weapon, weaponPicture);
+                }
+                var wi = go.GetComponent<WeaponInfoPageView>();
+                if (wi != null && spec.weapon != null) wi.Fill(spec.weapon, _maxDamage, _maxReach, _maxSpeed);
+
+                foreach (var t in go.GetComponentsInChildren<TMP_Text>(true)) t.ForceMeshUpdate();
+                for (int i = 0; i < Mathf.Max(1, settleFrames); i++) yield return null;
+                foreach (var t in go.GetComponentsInChildren<TMP_Text>(true)) t.ForceMeshUpdate();
+                Canvas.ForceUpdateCanvases();
+            }
+
+            _cam.targetTexture = _rt;
+            _cam.Render();
+
+            var tex = new Texture2D(size, size, TextureFormat.RGBA32, true);
+            var prev = RenderTexture.active;
+            RenderTexture.active = _rt;
+            tex.ReadPixels(new Rect(0, 0, size, size), 0, 0);
+            tex.Apply(true, true);
+            RenderTexture.active = prev;
+            _cam.targetTexture = null;
+            tex.wrapMode = TextureWrapMode.Clamp;
+            tex.filterMode = FilterMode.Bilinear;
+            tex.anisoLevel = 4;
+
+            if (go != null) Destroy(go);
+            if (weaponPicture != null) Destroy(weaponPicture);   // it is baked into the page now
+
+            var mat = MakePageMaterial(tex, pageNumber);
+            _codexTex[pageNumber] = tex;
+            _codexMat[pageNumber] = mat;
+            if (book != null && pageNumber <= book.LastPageNumber) book.SetPageData(pageNumber, new PageData { material = mat });
+            if (debugLogs) Debug.Log("[Book] Armoury page " + pageNumber + " drawn (" + _codexTex.Count + " kept)");
         }
 
         // The portrait of an archetype: the first of its models that has a prefab (the hero version first, else the opponent one).
@@ -1532,20 +1665,27 @@ namespace Game
             _pressRight = right;
             _velX = 0f; _lastTime = Time.unscaledTime;
             _pressWidget = -1;
-            if (!right && OnHeroSpread && _heroModel != null)
-            {
-                _pressWidget = HeroSpreadView.HitTest(_heroModel, fx, fy);
-                if (debugLogs && _pressWidget >= 0) Debug.Log("[Book] button " + _pressWidget + " under the press");
-            }
+            _pressWidget = WidgetAt(right, fx, fy);
+            if (debugLogs && _pressWidget >= 0) Debug.Log("[Book] button " + _pressWidget + " under the press");
+        }
+
+        // The working button / row under a point of the spread on show (Hero or Talent pages), or -1.
+        int WidgetAt(bool right, float fx, float fy)
+        {
+            if (OnHeroSpread && _heroModel != null) return right ? -1 : HeroSpreadView.HitTest(_heroModel, fx, fy);
+            if (OnTalentSpread && _talentModel != null) return TalentSpreadView.HitTest(_talentModel, right, fx, fy);
+            return -1;
         }
 
         void FireWidget(int w, Vector2 pos)
         {
             // still on the same button when the finger lifts?
             float lx; bool right; float fx, fy; bool on;
-            if (!PagePoint(pos, out lx, out right, out fx, out fy, out on) || right || !OnHeroSpread) return;
-            if (HeroSpreadView.HitTest(_heroModel, fx, fy) != w) return;
+            if (!PagePoint(pos, out lx, out right, out fx, out fy, out on)) return;
+            if (WidgetAt(right, fx, fy) != w) return;
             if (debugLogs) Debug.Log("[Book] button " + w + " pressed");
+            if (w >= TalentSpreadView.WidgetRow && w < TalentSpreadView.WidgetRow + TalentSpreadView.MaxRows) { if (TalentSelected != null) TalentSelected(w - TalentSpreadView.WidgetRow); return; }
+            if (w == TalentSpreadView.WidgetBuy) { Raise(TalentBuy); return; }
             if (w >= HeroSpreadView.WidgetMinus && w < HeroSpreadView.WidgetMinus + 4) Raise2(HeroAdjusted, w - HeroSpreadView.WidgetMinus, -1);
             else if (w >= HeroSpreadView.WidgetPlus && w < HeroSpreadView.WidgetPlus + 4) Raise2(HeroAdjusted, w - HeroSpreadView.WidgetPlus, 1);
             else if (w == HeroSpreadView.WidgetReset) Raise(HeroReset);

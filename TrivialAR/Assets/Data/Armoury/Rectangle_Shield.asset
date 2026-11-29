@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23a48df6886e71c41bbd91ed249edca1, type: 3}
+  m_Name: Rectangle_Shield
+  m_EditorClassIdentifier: Assembly-CSharp::Weaponary.WeaponDefinition
+  displayName: Legionnaire's Tower Shield
+  weaponClass: 3
+  description: 'A tall rectangular shield patterned after those used in Imperial
+    infantry formations. Its generous coverage embodies a military tradition in which
+    mutual protection and disciplined ranks are valued above individual glory.
+
+
+    <i>Off-hand:
+    carried with a one-handed weapon.</i>'
+  visualPrefab: {fileID: 3552314190583999119, guid: 9722cfa65a5d9f44dab7caf7467da53a, type: 3}
+  offhandVisualPrefab: {fileID: 0}
+  baseDamage: 1
+  damageScalar: 1
+  reach: 0.1
+  attackClips: []
+  moveset: {fileID: 0}
+  largeOnly: 0
+  armouryType: Shield, off-hand
+  hideStats: 1
+  mainEuler: {x: 0, y: 0, z: 0}
+  mainOffset: {x: 0, y: 0, z: 0}
+  offhandEuler: {x: 0, y: 0, z: 0}
+  offhandOffset: {x: 0, y: 0, z: 0}

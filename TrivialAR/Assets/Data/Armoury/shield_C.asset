@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23a48df6886e71c41bbd91ed249edca1, type: 3}
+  m_Name: shield_C
+  m_EditorClassIdentifier: Assembly-CSharp::Weaponary.WeaponDefinition
+  displayName: Guardian's Aegis
+  weaponClass: 3
+  description: 'A shield associated with martial disciples who dedicate their training
+    to the protection of others. Its name reflects the belief that the finest defence
+    is measured not only by the survival of the wielder, but by that of their companions.
+
+
+    <i>Off-hand:
+    carried with a one-handed weapon.</i>'
+  visualPrefab: {fileID: 5802414725670594167, guid: 9941f2d15e881b7488ba8f4baca0ebe8, type: 3}
+  offhandVisualPrefab: {fileID: 0}
+  baseDamage: 1
+  damageScalar: 1
+  reach: 0.1
+  attackClips: []
+  moveset: {fileID: 0}
+  largeOnly: 0
+  armouryType: Shield, off-hand
+  hideStats: 1
+  mainEuler: {x: 0, y: 0, z: 0}
+  mainOffset: {x: 0, y: 0, z: 0}
+  offhandEuler: {x: 0, y: 0, z: 0}
+  offhandOffset: {x: 0, y: 0, z: 0}

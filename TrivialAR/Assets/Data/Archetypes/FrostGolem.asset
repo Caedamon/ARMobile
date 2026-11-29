@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb6a05155c6dfc9438082102e82b62d9, type: 3}
   m_Name: FrostGolem
   m_EditorClassIdentifier: Assembly-CSharp::Fighters.ArchetypeDefinition
+  archetypeId: FrostGolem
   displayName: Frost Golem
   classification: 2
   modelIds:
@@ -29,3 +30,14 @@ MonoBehaviour:
   - kind: 4
     points: -1
   abilities: []
+  skills:
+  - skill: {fileID: 11400000, guid: 373d414cb26a2464387351eecb3ffa14, type: 2}
+    innate: 1
+  - skill: {fileID: 11400000, guid: b08a85845cd35b24ca8295b82c6e70e6, type: 2}
+    innate: 1
+  - skill: {fileID: 11400000, guid: 905f4c661b43b654caaee7fa2dbdcf26, type: 2}
+    innate: 0
+  - skill: {fileID: 11400000, guid: 4ebbe1ba91eaf2b4281ce4fe5af07730, type: 2}
+    innate: 0
+  - skill: {fileID: 11400000, guid: 4a49bb42702004b4a8e8e22dcd0ba0e3, type: 2}
+    innate: 0

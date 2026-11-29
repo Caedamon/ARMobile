@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb6a05155c6dfc9438082102e82b62d9, type: 3}
   m_Name: Paladin_with_Helmet
   m_EditorClassIdentifier: Assembly-CSharp::Fighters.ArchetypeDefinition
+  archetypeId: Paladin_with_Helmet
   displayName: Paladin
   classification: 0
   modelIds:
@@ -29,3 +30,14 @@ MonoBehaviour:
   - kind: 3
     points: -1
   abilities: []
+  skills:
+  - skill: {fileID: 11400000, guid: 0a2fb4c3e9eca5f42ad521ba13b8e23e, type: 2}
+    innate: 1
+  - skill: {fileID: 11400000, guid: 5382cfa94e8194143a376accbc3e5243, type: 2}
+    innate: 1
+  - skill: {fileID: 11400000, guid: e7430f3fa396cf845846d69cfeeba0b1, type: 2}
+    innate: 0
+  - skill: {fileID: 11400000, guid: 0f1e6081176b7ee4cb15f8f949777e59, type: 2}
+    innate: 0
+  - skill: {fileID: 11400000, guid: c43a11720b16d83448e829c964806e0e, type: 2}
+    innate: 0

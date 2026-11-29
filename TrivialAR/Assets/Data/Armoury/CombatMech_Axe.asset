@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23a48df6886e71c41bbd91ed249edca1, type: 3}
+  m_Name: CombatMech_Axe
+  m_EditorClassIdentifier: Assembly-CSharp::Weaponary.WeaponDefinition
+  displayName: Imperial Siege Cleaver
+  weaponClass: 2
+  description: An oversized axe designed for the immense strength of Imperial combat
+    constructs. Its proportions reflect the ingenuity of spirit engineers who need
+    not concern themselves with the endurance of mortal arms.
+  visualPrefab: {fileID: 8576126447925481237, guid: f6749365a4dac574da0336a7ed9a46d4, type: 3}
+  offhandVisualPrefab: {fileID: 0}
+  baseDamage: 45
+  damageScalar: 1
+  reach: 0.14
+  attackClips:
+  - {fileID: -3183232228448455838, guid: 96e4fd5c8dba8244ba33fb769a8a3457, type: 3}
+  - {fileID: 6561345739285688216, guid: 96e4fd5c8dba8244ba33fb769a8a3457, type: 3}
+  - {fileID: -302032850544529770, guid: 96e4fd5c8dba8244ba33fb769a8a3457, type: 3}
+  - {fileID: 4710205103915999847, guid: 96e4fd5c8dba8244ba33fb769a8a3457, type: 3}
+  - {fileID: 5005478036900451222, guid: 96e4fd5c8dba8244ba33fb769a8a3457, type: 3}
+  moveset: {fileID: 11400000, guid: 87e7166dc47ec5a40a84ba8338c30ec4, type: 2}
+  largeOnly: 0
+  armouryType: 
+  hideStats: 0
+  mainEuler: {x: 0, y: 0, z: 0}
+  mainOffset: {x: 0, y: 0, z: 0}
+  offhandEuler: {x: 0, y: 0, z: 0}
+  offhandOffset: {x: 0, y: 0, z: 0}

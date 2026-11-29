@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23a48df6886e71c41bbd91ed249edca1, type: 3}
+  m_Name: Spellbook
+  m_EditorClassIdentifier: Assembly-CSharp::Weaponary.WeaponDefinition
+  displayName: Grimoire of the Arcane
+  weaponClass: 1
+  description: 'A substantial volume containing formulae, diagrams and observations
+    concerning the manipulation of Mana. Its contents reflect the painstaking work
+    of scholars seeking to transform magical intuition into repeatable knowledge.
+
+
+    <i>Off-hand
+    weapon: held in the left hand next to a one-handed weapon.</i>'
+  visualPrefab: {fileID: 8098769182372822794, guid: 13f173f853ee1294bb4eaed773f49d68, type: 3}
+  offhandVisualPrefab: {fileID: 0}
+  baseDamage: 10
+  damageScalar: 1
+  reach: 0.1
+  attackClips: []
+  moveset: {fileID: 0}
+  largeOnly: 0
+  armouryType: Magic, one-handed (off-hand)
+  hideStats: 1
+  mainEuler: {x: 0, y: 0, z: 0}
+  mainOffset: {x: 0, y: 0, z: 0}
+  offhandEuler: {x: 0, y: 0, z: 0}
+  offhandOffset: {x: 0, y: 0, z: 0}

@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb6a05155c6dfc9438082102e82b62d9, type: 3}
   m_Name: RogueHooded
   m_EditorClassIdentifier: Assembly-CSharp::Fighters.ArchetypeDefinition
+  archetypeId: RogueHooded
   displayName: Rogue
   classification: 0
   modelIds:
@@ -29,3 +30,14 @@ MonoBehaviour:
   - kind: 0
     points: -1
   abilities: []
+  skills:
+  - skill: {fileID: 11400000, guid: db1e39acc75a8244784778a463e9627f, type: 2}
+    innate: 1
+  - skill: {fileID: 11400000, guid: 1b55a73569e45c54486501853ee9ff06, type: 2}
+    innate: 1
+  - skill: {fileID: 11400000, guid: 65028059740d22d4386ddbe92f6c198e, type: 2}
+    innate: 0
+  - skill: {fileID: 11400000, guid: c6b6f8ba647bdd446b701e3c944ec6b4, type: 2}
+    innate: 0
+  - skill: {fileID: 11400000, guid: ae8359b2a8bac4440988509ea25203f2, type: 2}
+    innate: 0

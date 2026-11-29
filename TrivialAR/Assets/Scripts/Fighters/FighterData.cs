@@ -12,6 +12,14 @@ namespace Fighters
         public int xp;
     }
 
+    /// <summary>The rank a fighter has bought in one skill (see TalentRules).</summary>
+    [Serializable]
+    public sealed class SkillRankEntry
+    {
+        public string id;
+        public int rank;
+    }
+
     /// <summary>
     /// Everything that defines one fighter. Plain serializable class on purpose:
     /// the roster UI, the spawner and the save file (JsonUtility) all use it.
@@ -42,6 +50,7 @@ namespace Fighters
         public int fights;   // fights fought, wins and losses (shown on the tombstone)
         public int statPoints;   // unspent level-up points (spent on the Hero pages of the Book, or Stats on the hub)
         public int talentPoints;          // unspent talent points (the talent tree comes later; they are saved from now on)
+        public List<SkillRankEntry> skillRanks = new List<SkillRankEntry>();   // what was bought with talent points (innate skills are rank 1 without buying); see TalentRules
         public int talentPointsEarned;    // every talent point this fighter has ever earned (so old heroes can be topped up once, see ProgressionRules.SyncTalentPoints)
 
         // Legacy (shown on the hero's pages in the Memento Mori section of the Book). Old saves simply start at 0.

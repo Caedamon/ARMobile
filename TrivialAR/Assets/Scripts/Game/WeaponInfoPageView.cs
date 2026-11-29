@@ -46,15 +46,24 @@ namespace Game
         {
             if (def == null) return;
             if (nameText != null) nameText.text = def.displayName;
-            if (typeText != null) typeText.text = ClassLabel(def.weaponClass);
+            if (typeText != null) typeText.text = string.IsNullOrEmpty(def.armouryType) ? ClassLabel(def.weaponClass) : def.armouryType;
 
-            float dmg, reach, speed;
-            Measure(def, out dmg, out reach, out speed);
-            SetStat(0, dmg, maxDamage, Mathf.RoundToInt(dmg).ToString());
-            SetStat(1, reach, maxReach, Mathf.RoundToInt(reach).ToString());
-            SetStat(2, speed, maxSpeed, Mathf.RoundToInt(speed) + "%");
+            if (def.hideStats)
+            {
+                // a shield or a book hits nothing by itself: dashes instead of numbers
+                for (int i = 0; i < 3; i++) SetStat(i, 0f, 1f, "-");
+            }
+            else
+            {
+                float dmg, reach, speed;
+                Measure(def, out dmg, out reach, out speed);
+                SetStat(0, dmg, maxDamage, Mathf.RoundToInt(dmg).ToString());
+                SetStat(1, reach, maxReach, Mathf.RoundToInt(reach).ToString());
+                SetStat(2, speed, maxSpeed, Mathf.RoundToInt(speed) + "%");
+            }
 
-            if (attacksText != null) attacksText.text = string.Format(attacksFormat, MoveNames(def));
+            // The attack names (Chop, Slice ...) are a combat detail, not something to show the player.
+            if (attacksText != null) attacksText.gameObject.SetActive(false);
             if (descriptionText != null) descriptionText.text = string.IsNullOrEmpty(def.description) ? noDescription : def.description;
         }
 

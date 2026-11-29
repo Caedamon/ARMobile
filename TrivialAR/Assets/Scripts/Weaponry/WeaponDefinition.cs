@@ -36,6 +36,22 @@ namespace Weaponary
         [Tooltip("Attack set used by the real-time FighterBrain. Filled in by Tools > Kaiju > Combat > Create Starter Movesets.")]
         public Combat.Moveset moveset;
 
+        [Header("Who can use it")]
+        [Tooltip("Only LARGE fighters (Black Knight, Clanker, the Golems) pick this up. Used for a two-handed weapon with a one-handed weapon in the other hand.")]
+        public bool largeOnly;
+
+        [Header("Armoury page of the Book (only used by the single-weapon entries)")]
+        [Tooltip("Replaces the line under the name on the Armoury page (for example 'Magic, one-handed (off-hand)'). Empty = the usual 'One-handed' / 'Two-handed'.")]
+        public string armouryType = "";
+        [Tooltip("Shields and books: the Damage / Reach / Speed bars show a dash instead of numbers.")]
+        public bool hideStats;
+
+        [Header("Main hand (right) fine tuning")]
+        [Tooltip("Rotation of the main-hand model in the hand socket, in degrees. Normally 0. Used to turn a model that sits the wrong way round (fist weapons).")]
+        public Vector3 mainEuler;
+        [Tooltip("Position offset of the main-hand model in the hand socket (socket-local units), added on top of the usual grip position.")]
+        public Vector3 mainOffset;
+
         [Header("Off-hand (shield or second weapon)")]
         [Tooltip("Rotation of the off-hand model in the hand socket, in degrees. Use this if a shield sits wrong.")]
         public Vector3 offhandEuler;

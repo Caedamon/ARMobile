@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23a48df6886e71c41bbd91ed249edca1, type: 3}
+  m_Name: dagger_A
+  m_EditorClassIdentifier: Assembly-CSharp::Weaponary.WeaponDefinition
+  displayName: Rusted Dagger
+  weaponClass: 1
+  description: 'A neglected dagger whose corroded blade has long since lost its original
+    finish. Its edge remains serviceable enough for a desperate fighter, though few
+    would willingly trust their life to it.
+
+
+    <i>Can be used with another weapon.</i>'
+  visualPrefab: {fileID: 794366222739321338, guid: 8ac21ab316f2848408ff9510e3fcfe3e, type: 3}
+  offhandVisualPrefab: {fileID: 0}
+  baseDamage: 20
+  damageScalar: 1
+  reach: 0.1
+  attackClips:
+  - {fileID: 4043807988371827432, guid: 96e4fd5c8dba8244ba33fb769a8a3457, type: 3}
+  - {fileID: 5034251128425565466, guid: 96e4fd5c8dba8244ba33fb769a8a3457, type: 3}
+  - {fileID: -8653722278162725603, guid: 96e4fd5c8dba8244ba33fb769a8a3457, type: 3}
+  - {fileID: -929289162156707164, guid: 96e4fd5c8dba8244ba33fb769a8a3457, type: 3}
+  moveset: {fileID: 11400000, guid: 7464a6a50ccb0404791bc68881a0e5e7, type: 2}
+  largeOnly: 0
+  armouryType: 
+  hideStats: 0
+  mainEuler: {x: 0, y: 0, z: 0}
+  mainOffset: {x: 0, y: 0, z: 0}
+  offhandEuler: {x: 0, y: 0, z: 0}
+  offhandOffset: {x: 0, y: 0, z: 0}

@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb6a05155c6dfc9438082102e82b62d9, type: 3}
   m_Name: Vampire
   m_EditorClassIdentifier: Assembly-CSharp::Fighters.ArchetypeDefinition
+  archetypeId: Vampire
   displayName: Vampire
   classification: 0
   modelIds:
@@ -29,3 +30,14 @@ MonoBehaviour:
   - kind: 5
     points: -1
   abilities: []
+  skills:
+  - skill: {fileID: 11400000, guid: 1e67666f81aed2a4bbb132cd38f701bf, type: 2}
+    innate: 1
+  - skill: {fileID: 11400000, guid: 02f09531fe289d54ebca06f0a58b0f7c, type: 2}
+    innate: 1
+  - skill: {fileID: 11400000, guid: acd94ca88dc4ae3458cd16258e9ffdd2, type: 2}
+    innate: 0
+  - skill: {fileID: 11400000, guid: f96ed2dbd531b304a80d74a76b364f4a, type: 2}
+    innate: 0
+  - skill: {fileID: 11400000, guid: 1fbf7aec0d6d2bc418d96375f69d9ecb, type: 2}
+    innate: 0

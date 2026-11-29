@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb6a05155c6dfc9438082102e82b62d9, type: 3}
   m_Name: Fallen_Paladin
   m_EditorClassIdentifier: Assembly-CSharp::Fighters.ArchetypeDefinition
+  archetypeId: Fallen_Paladin
   displayName: Fallen Paladin
   classification: 1
   modelIds:
@@ -29,3 +30,14 @@ MonoBehaviour:
   - kind: 0
     points: -1
   abilities: []
+  skills:
+  - skill: {fileID: 11400000, guid: 4647c5a187fe0034aae9eb78600565fc, type: 2}
+    innate: 1
+  - skill: {fileID: 11400000, guid: 6912393afb2c5bd4fa746882b72d3a2e, type: 2}
+    innate: 1
+  - skill: {fileID: 11400000, guid: 7cdb7ef801be15441ba1721bf68472b5, type: 2}
+    innate: 0
+  - skill: {fileID: 11400000, guid: c47445ac88bf75748be33c2847d97fd9, type: 2}
+    innate: 0
+  - skill: {fileID: 11400000, guid: df1f57f0e0deed24596377c3a63eee36, type: 2}
+    innate: 0

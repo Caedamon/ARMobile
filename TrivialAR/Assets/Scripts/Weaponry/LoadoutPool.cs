@@ -1,0 +1,244 @@
+// File: Assets/Scripts/Weaponry/LoadoutPool.cs
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace Weaponary
+{
+    /// <summary>
+    /// A pool of weapon parts that are combined at random into loadouts: any one-hand weapon in the main hand, and in the other hand a shield,
+    /// a second one-hand weapon (dual wield) or a book; or a two-hand weapon on its own. The arena's weapon spawner asks this pool for what to
+    /// put on the floor. Filled by Tools > Kaiju > Weapons > Create Random Loadouts; every number can be changed in the Inspector.
+    /// </summary>
+    [CreateAssetMenu(fileName = "LoadoutPool", menuName = "Kaiju/Loadout Pool")]
+    public sealed class LoadoutPool : ScriptableObject
+    {
+        [Serializable]
+        public class Part
+        {
+            public string name = "Part";
+            public GameObject prefab;
+            [Min(1f)] public float damage = 26f;
+            [Min(0.01f)] public float reach = 0.11f;
+            [Tooltip("Magic item (wand, staff). A wand can be paired with a book.")]
+            public bool isMagic;
+            [Tooltip("Only for main-hand weapons: a model made for the left hand (like Knife_Offhand). Used first when this weapon is dual wielded.")]
+            public GameObject ownOffhandPrefab;
+            [Tooltip("Never put this one in the left hand.")]
+            public bool noOffhand;
+            [Tooltip("The name was set by hand (Tools > Kaiju > Book > Import Weapon Texts, or typed here): Create Random Loadouts leaves it alone.")]
+            public bool nameLocked;
+            [Tooltip("Always carried in BOTH hands (fist weapons). Uses its own left-hand twin if it has one, else the same model again.")]
+            public bool alwaysPaired;
+            [Tooltip("Gives the attack clips and moveset instead of the class default (for example the Spear definition for spear-like weapons).")]
+            public WeaponDefinition template;
+            [Header("When held in the RIGHT (main) hand (tune if it sits wrong)")]
+            public Vector3 mainEuler;
+            public Vector3 mainOffset;
+            [Header("When held in the LEFT hand (tune if it sits wrong)")]
+            public Vector3 offhandEuler;
+            public Vector3 offhandOffset;
+        }
+
+        [Header("Parts")]
+        public List<Part> oneHand = new List<Part>();     // swords, axes, hammers, wands ...
+        public List<Part> twoHand = new List<Part>();     // greatswords, spears, staves ...
+        public List<Part> shields = new List<Part>();
+        public List<Part> books = new List<Part>();
+        [Tooltip("Left-hand-only models that do not belong to one weapon.")]
+        public List<Part> offhandOnly = new List<Part>();
+        [Tooltip("Also allow ordinary one-hand weapons in the left hand. Off by default: the left hand is mirrored, so only models made for it (the offhand list) sit right.")]
+        public bool anyWeaponInLeftHand = false;
+
+        [Header("Chances")]
+        [Range(0f, 1f), Tooltip("Share of loadouts that are a two-hand weapon.")] public float twoHandChance = 0.22f;
+        [Range(0f, 1f), Tooltip("Of the one-hand loadouts: with a shield.")] public float shieldChance = 0.35f;
+        [Range(0f, 1f), Tooltip("Of the one-hand loadouts: with a second weapon (or a book). The rest has an empty left hand.")] public float dualChance = 0.20f;
+        [Range(0f, 1f), Tooltip("A wand's dual loadout uses a book this often (if there are books).")] public float bookChance = 0.6f;
+        [Range(0f, 1f), Tooltip("When large fighters are in the fight: this share of the two-handed loadouts has a one-handed weapon in the other hand. Only large fighters pick those up.")] public float giantChance = 0.35f;
+        [Range(0f, 1f), Tooltip("A weapon that has its own left-hand twin (sword, axe, knife) uses it this often, as a matching pair.")] public float matchingPairChance = 0.4f;
+
+        [Header("Damage")]
+        [Tooltip("The left-hand weapon adds this share of its own damage to the main weapon.")] public float offhandDamageShare = 0.4f;
+        [Tooltip("A weapon with a shield hits a little softer.")] public float shieldDamageFactor = 0.95f;
+
+        [Header("Attack clips and movesets (copied from these existing weapon definitions)")]
+        public WeaponDefinition oneHandTemplate;   // Sword
+        public WeaponDefinition twoHandTemplate;   // Greatsword
+        public WeaponDefinition dualTemplate;      // Dual Knives (its clips are the generic dual-wield set)
+        public WeaponDefinition shieldTemplate;    // Sword & Round Shield
+
+        bool _warned;
+
+        public bool HasAnything { get { return oneHand.Count > 0 || twoHand.Count > 0; } }
+
+        /// <summary>A new loadout (a runtime-only weapon definition), or null when the pool is empty.</summary>
+        public WeaponDefinition Roll(System.Random rng, bool allowGiant = false)
+        {
+            bool two = twoHand.Count > 0 && (oneHand.Count == 0 || rng.NextDouble() < twoHandChance);
+            if (two)
+            {
+                if (allowGiant && rng.NextDouble() < giantChance)
+                {
+                    var giant = RollGiant(rng);
+                    if (giant != null) return giant;
+                }
+                return Make(Pick(twoHand, rng), null, WeaponClass.TwoHand);
+            }
+            if (oneHand.Count == 0) return null;
+
+            var main = Pick(oneHand, rng);
+            if (main.alwaysPaired) return Make(main, Twin(main), WeaponClass.DualOneHand);
+            double r = rng.NextDouble();
+            if (r < shieldChance && shields.Count > 0)
+                return Make(main, Pick(shields, rng), WeaponClass.OneHandAndShield);
+
+            if (r < shieldChance + dualChance)
+            {
+                Part off = PickSecond(main, rng);
+                if (off != null) return Make(main, off, WeaponClass.DualOneHand);
+            }
+            return Make(main, null, WeaponClass.OneHand);
+        }
+
+        /// <summary>
+        /// A loadout of one given fighting style (used by the selection screen: a fighter who prefers sword and shield stands there with a sword and
+        /// a shield). Falls back to any loadout when the pool has nothing of that style.
+        /// </summary>
+        public WeaponDefinition RollFor(WeaponClass cls, System.Random rng)
+        {
+            switch (cls)
+            {
+                case WeaponClass.TwoHand:
+                    if (twoHand.Count > 0) return Make(Pick(twoHand, rng), null, WeaponClass.TwoHand);
+                    break;
+                case WeaponClass.OneHandAndShield:
+                case WeaponClass.ShieldOnly:
+                {
+                    var main = PickMain(false, rng);
+                    if (main != null && shields.Count > 0) return Make(main, Pick(shields, rng), WeaponClass.OneHandAndShield);
+                    break;
+                }
+                case WeaponClass.DualOneHand:
+                {
+                    var main = PickMain(true, rng);
+                    if (main != null)
+                    {
+                        Part off = main.alwaysPaired ? Twin(main) : PickSecond(main, rng);
+                        if (off != null) return Make(main, off, WeaponClass.DualOneHand);
+                    }
+                    break;
+                }
+                default:
+                {
+                    var main = PickMain(false, rng);
+                    if (main != null) return Make(main, null, WeaponClass.OneHand);
+                    break;
+                }
+            }
+            return Roll(rng);
+        }
+
+        /// <summary>
+        /// A two-handed weapon in the main hand and any one-handed MELEE weapon (not a fist weapon, not a wand) in the other. Only large fighters
+        /// can use it (largeOnly). It swings like a two-handed weapon.
+        /// </summary>
+        public WeaponDefinition RollGiant(System.Random rng)
+        {
+            var big = new List<Part>();
+            foreach (var p in twoHand) if (p != null && p.prefab != null && !p.isMagic) big.Add(p);
+            var small = new List<Part>();
+            foreach (var p in oneHand) if (p != null && p.prefab != null && !p.isMagic && !p.alwaysPaired) small.Add(p);
+            if (big.Count == 0 || small.Count == 0) return null;
+
+            var main = Pick(big, rng);
+            var off = Pick(small, rng);
+            var left = off.ownOffhandPrefab != null
+                ? new Part { name = off.name, prefab = off.ownOffhandPrefab, damage = off.damage, offhandEuler = off.offhandEuler, offhandOffset = off.offhandOffset }
+                : off;
+            var def = Make(main, left, WeaponClass.DualOneHand, main.template != null ? main.template : twoHandTemplate);
+            if (def != null) def.largeOnly = true;
+            return def;
+        }
+
+        // a main-hand weapon; fist weapons only when a pair is wanted
+        Part PickMain(bool allowPaired, System.Random rng)
+        {
+            var list = new List<Part>();
+            foreach (var p in oneHand) if (p != null && p.prefab != null && (allowPaired || !p.alwaysPaired)) list.Add(p);
+            return list.Count > 0 ? Pick(list, rng) : null;
+        }
+
+        // the matching left-hand twin of a fist weapon (its own left model, else the same model again)
+        static Part Twin(Part main)
+        {
+            return new Part
+            {
+                name = main.name, prefab = main.ownOffhandPrefab != null ? main.ownOffhandPrefab : main.prefab,
+                damage = main.damage, offhandEuler = main.offhandEuler, offhandOffset = main.offhandOffset,
+            };
+        }
+
+        // what goes in the left hand of a dual-wielder: a book (wand), its own twin, or another left-hand weapon
+        Part PickSecond(Part main, System.Random rng)
+        {
+            if (main.isMagic && books.Count > 0 && rng.NextDouble() < bookChance) return Pick(books, rng);
+            if (main.ownOffhandPrefab != null && rng.NextDouble() < matchingPairChance)
+                return new Part { name = main.name, prefab = main.ownOffhandPrefab, damage = main.damage, offhandEuler = main.offhandEuler, offhandOffset = main.offhandOffset };
+            var candidates = new List<Part>();
+            foreach (var p in offhandOnly) if (p.prefab != null && !p.noOffhand) candidates.Add(p);
+            if (anyWeaponInLeftHand || candidates.Count == 0)
+                foreach (var p in oneHand) if (p != main && !p.noOffhand && p.prefab != null) candidates.Add(p);
+            return candidates.Count > 0 ? Pick(candidates, rng) : null;
+        }
+
+        static Part Pick(List<Part> list, System.Random rng) { return list[rng.Next(list.Count)]; }
+
+        WeaponDefinition Make(Part main, Part off, WeaponClass cls, WeaponDefinition forceTemplate = null)
+        {
+            if (main == null || main.prefab == null) return null;
+            var def = CreateInstance<WeaponDefinition>();
+            def.hideFlags = HideFlags.DontSave;
+            def.weaponClass = cls;
+            def.visualPrefab = main.prefab;
+            def.reach = main.reach;
+            def.mainEuler = main.mainEuler;
+            def.mainOffset = main.mainOffset;
+            def.displayName = off != null ? main.name + " & " + off.name : main.name;
+
+            float dmg = main.damage;
+            if (off != null)
+            {
+                def.offhandVisualPrefab = off.prefab;
+                def.offhandEuler = off.offhandEuler;
+                def.offhandOffset = off.offhandOffset;
+                dmg = cls == WeaponClass.OneHandAndShield ? dmg * shieldDamageFactor : dmg + off.damage * offhandDamageShare;
+            }
+            def.baseDamage = dmg;
+
+            WeaponDefinition tpl = forceTemplate != null ? forceTemplate : main.template;
+            if (tpl == null)
+            {
+                switch (cls)
+                {
+                    case WeaponClass.TwoHand:          tpl = twoHandTemplate; break;
+                    case WeaponClass.DualOneHand:      tpl = dualTemplate; break;
+                    case WeaponClass.OneHandAndShield: tpl = shieldTemplate; break;
+                    default:                           tpl = oneHandTemplate; break;
+                }
+            }
+            if (tpl != null)
+            {
+                def.attackClips = new List<AnimationClip>(tpl.attackClips);
+                def.moveset = tpl.moveset;
+                def.damageScalar = tpl.damageScalar;
+            }
+            else if (!_warned)
+            {
+                _warned = true;
+                Debug.LogWarning("[LoadoutPool] No template for " + cls + ": loadouts of this kind have no attack animations. Run Tools > Kaiju > Weapons > Create Random Loadouts again.", this);
+            }
+            return def;
+        }
+    }
+}

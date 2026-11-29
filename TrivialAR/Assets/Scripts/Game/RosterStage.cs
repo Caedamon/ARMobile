@@ -42,15 +42,18 @@ namespace Game
 
         FighterCatalog _catalog;
         List<WeaponDefinition> _showcase;
+        LoadoutPool _pool;
+        readonly System.Random _rng = new System.Random();
         readonly List<Slot> _slots = new List<Slot>();
         int _selected = -1;
 
         public int SelectedIndex { get { return _selected; } }
 
-        public void Init(FighterCatalog catalog, List<WeaponDefinition> showcaseWeapons)
+        public void Init(FighterCatalog catalog, List<WeaponDefinition> showcaseWeapons, LoadoutPool loadoutPool = null)
         {
             _catalog = catalog;
             _showcase = showcaseWeapons;
+            _pool = loadoutPool;
             if (floorObject == null) BuildFloor();
         }
 
@@ -162,14 +165,30 @@ namespace Game
             cap.radius = 0.6f;
         }
 
+        // Every fighter stands there with a weapon of the style they prefer, whatever their model carries by itself.
         WeaponDefinition PickShowcaseWeapon(FighterData d)
         {
-            if (_showcase == null || _showcase.Count == 0) return null;
+            // 1) a random loadout of the preferred style from the loadout pool (any weapon, any shield, fist pairs ...)
+            if (_pool != null && _pool.HasAnything)
+            {
+                var rolled = d.hasPreferredClass ? _pool.RollFor(d.preferredClass, _rng) : _pool.Roll(_rng);
+                if (rolled != null) return rolled;
+            }
+
+            // 2) the showcase list of the GameController (only definitions that exist and match)
             var matches = new List<WeaponDefinition>();
-            foreach (var w in _showcase)
-                if (w != null && d.hasPreferredClass && w.weaponClass == d.preferredClass) matches.Add(w);
-            if (matches.Count == 0) return null;
-            return matches[Random.Range(0, matches.Count)];
+            var any = new List<WeaponDefinition>();
+            if (_showcase != null)
+                foreach (var w in _showcase)
+                {
+                    if (w == null) continue;
+                    any.Add(w);
+                    if (d.hasPreferredClass && w.weaponClass == d.preferredClass) matches.Add(w);
+                }
+            if (matches.Count > 0) return matches[Random.Range(0, matches.Count)];
+
+            // 3) nothing of that style: still never empty-handed
+            return any.Count > 0 ? any[Random.Range(0, any.Count)] : null;
         }
 
         // ------------------------------------------------------------------ selection

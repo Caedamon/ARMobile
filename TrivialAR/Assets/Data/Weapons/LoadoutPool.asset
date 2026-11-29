@@ -1,0 +1,1012 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2cf47b4d9898074e9191e2a4b65d94a, type: 3}
+  m_Name: LoadoutPool
+  m_EditorClassIdentifier: Assembly-CSharp::Weaponary.LoadoutPool
+  oneHand:
+  - name: Apprentice's Wand
+    prefab: {fileID: 8647004453307469085, guid: 96ac5cc01e3f761488a948859beae8ea, type: 3}
+    damage: 20
+    reach: 0.11
+    isMagic: 1
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Iron Hatchet
+    prefab: {fileID: 7957021579786586840, guid: ed683ff9d6ff4b54ebf833afde73ae41, type: 3}
+    damage: 28
+    reach: 0.11
+    isMagic: 0
+    ownOffhandPrefab: {fileID: 6176598138836422550, guid: 98adc2cac0f546146a3af1c6cae5e2ee, type: 3}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Iron Shortsword
+    prefab: {fileID: 7882270492948079268, guid: 574fccf51411c334fb502dffcbdd5054, type: 3}
+    damage: 25
+    reach: 0.11
+    isMagic: 0
+    ownOffhandPrefab: {fileID: 4644935404378358418, guid: d66f4a80de831f04592b1342140bc623, type: 3}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Woodcutter's Axe
+    prefab: {fileID: 6886856476395003957, guid: b6b5a5af032a57649918575b27979c83, type: 3}
+    damage: 28
+    reach: 0.11
+    isMagic: 0
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Oathbreaker's Blade
+    prefab: {fileID: 5649156845068097607, guid: ea137f379a5f6344c9729289c37e2dd0, type: 3}
+    damage: 25
+    reach: 0.11
+    isMagic: 0
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Primitive Stone Axe
+    prefab: {fileID: 8889455943209825103, guid: 9e3154f326ac10a41b9562cee8448cf5, type: 3}
+    damage: 28
+    reach: 0.11
+    isMagic: 0
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Crude Wooden Club
+    prefab: {fileID: 4994951244829932142, guid: 17ef20d9ef42f85468d9ce3907205c5a, type: 3}
+    damage: 29
+    reach: 0.11
+    isMagic: 0
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Iron Utility Knife
+    prefab: {fileID: 9009576808342709501, guid: a5faf0b5a3031484bb52ddbd42bdff8c, type: 3}
+    damage: 20
+    reach: 0.1
+    isMagic: 0
+    ownOffhandPrefab: {fileID: 8700410827338283574, guid: 509d5f8add907034f9ced8e08be4362a, type: 3}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Silent Moon
+    prefab: {fileID: 3394850441692930685, guid: fc2573de3f4a4f641a1bba1c67e0a48e, type: 3}
+    damage: 24
+    reach: 0.11
+    isMagic: 0
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Skullsplitter
+    prefab: {fileID: 4679149428094710913, guid: ac5fe86a5c3fcf14bb3fe143b350cee8, type: 3}
+    damage: 28
+    reach: 0.11
+    isMagic: 0
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Bonecrusher
+    prefab: {fileID: 6412829920336965039, guid: 9c33e706d07e7754fa4e48554a31e403, type: 3}
+    damage: 29
+    reach: 0.11
+    isMagic: 0
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Tribal War Mallet
+    prefab: {fileID: 5935556477956314613, guid: 9670cdb0ec7c13148986a96f51261eca, type: 3}
+    damage: 22
+    reach: 0.11
+    isMagic: 0
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Hammer of Conviction
+    prefab: {fileID: 6078755497004322357, guid: 73c0f6a6621503d4689e094395302a2a, type: 3}
+    damage: 29
+    reach: 0.11
+    isMagic: 0
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Hellforged Blade
+    prefab: {fileID: 4716712336500514737, guid: 3b1010f3dabc4874aaa44790167ed977, type: 3}
+    damage: 25
+    reach: 0.11
+    isMagic: 0
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Sanguine Fang
+    prefab: {fileID: 1997285157754203353, guid: 520d0b488cdb4aa4187deccb8efbd449, type: 3}
+    damage: 25
+    reach: 0.11
+    isMagic: 0
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Wand of Mana Conduction
+    prefab: {fileID: 806771833852327146, guid: 055f048c3f970c2418d7b5d476d69b11, type: 3}
+    damage: 20
+    reach: 0.11
+    isMagic: 1
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Starweaver's Wand
+    prefab: {fileID: 3896745317335914796, guid: b64b16cbf39dad44daac4f748c09cd5d, type: 3}
+    damage: 20
+    reach: 0.11
+    isMagic: 1
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Worn Battleaxe
+    prefab: {fileID: 4055060666394006520, guid: 84a633123c6811e4a8ae0487286efe0e, type: 3}
+    damage: 28
+    reach: 0.11
+    isMagic: 0
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Steel War Axe
+    prefab: {fileID: 4520243411405831994, guid: cbe4060b577b8c04fb07f9811c48d3a2, type: 3}
+    damage: 28
+    reach: 0.11
+    isMagic: 0
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Bloodcleaver
+    prefab: {fileID: 3606231017258221534, guid: 6b051ddf6adddd7488d051d532589608, type: 3}
+    damage: 28
+    reach: 0.11
+    isMagic: 0
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Thunderfang
+    prefab: {fileID: 7242597491442485183, guid: 57278e5e61933c5449aa2c03dbed0519, type: 3}
+    damage: 28
+    reach: 0.11
+    isMagic: 0
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Rusted Dagger
+    prefab: {fileID: 794366222739321338, guid: 8ac21ab316f2848408ff9510e3fcfe3e, type: 3}
+    damage: 20
+    reach: 0.1
+    isMagic: 0
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Assassin's Fang
+    prefab: {fileID: 812311922045935588, guid: 8a36078228b837042a785b1b0da86e6f, type: 3}
+    damage: 20
+    reach: 0.1
+    isMagic: 0
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Whisper of Death
+    prefab: {fileID: 6405172368858503994, guid: 03a48424aa887db428f804ee01bf8dd1, type: 3}
+    damage: 20
+    reach: 0.1
+    isMagic: 0
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Battered Iron Sword
+    prefab: {fileID: 6256313594858832930, guid: 7e4e284a9e801bc42b0f0f2f7e7d2103, type: 3}
+    damage: 25
+    reach: 0.11
+    isMagic: 0
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Imperial Officer's Blade
+    prefab: {fileID: 4679293998935849554, guid: 66d8a6ccebea8134daba3ad2a262c685, type: 3}
+    damage: 25
+    reach: 0.11
+    isMagic: 0
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Blade of Frozen Flames
+    prefab: {fileID: 466853128400519556, guid: 3c4ecfa7cc32aee4c9d07372d1563135, type: 3}
+    damage: 25
+    reach: 0.11
+    isMagic: 0
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Iron Knuckles
+    prefab: {fileID: 3246925712149694728, guid: edd05d23c14cad14ea88c358989b30fd, type: 3}
+    damage: 24
+    reach: 0.1
+    isMagic: 0
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 180}
+    mainOffset: {x: 0, y: 0, z: 0.065}
+    offhandEuler: {x: 0, y: 0, z: 180}
+    offhandOffset: {x: 0, y: 0, z: 0.065}
+  - name: Beastfang Gauntlets
+    prefab: {fileID: 3637924109059592846, guid: 801af3f97ae769c4b8de8bc263bf8c41, type: 3}
+    damage: 24
+    reach: 0.1
+    isMagic: 0
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 180}
+    mainOffset: {x: 0, y: 0, z: 0.065}
+    offhandEuler: {x: 0, y: 0, z: 180}
+    offhandOffset: {x: 0, y: 0, z: 0.065}
+  - name: Spiritforged Talons
+    prefab: {fileID: 5201144084541542331, guid: 00dc0f9d1f3a4ff4f8aa6103261a1cb7, type: 3}
+    damage: 24
+    reach: 0.1
+    isMagic: 0
+    ownOffhandPrefab: {fileID: 1639044527941405123, guid: bcdf2744263a83a46b8bc7ce42ec4432, type: 3}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 180}
+    mainOffset: {x: 0, y: 0, z: 0.065}
+    offhandEuler: {x: 0, y: 0, z: 180}
+    offhandOffset: {x: 0, y: 0, z: 0.065}
+  twoHand:
+  - name: Apprentice's Staff
+    prefab: {fileID: 2638740154052299837, guid: 22be9dc2ed5e7674799ce986358c45c1, type: 3}
+    damage: 30
+    reach: 0.14
+    isMagic: 1
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Staff of the Ancient Grove
+    prefab: {fileID: 3283592608000204598, guid: 86fef28679290024f8056da7832a3c26, type: 3}
+    damage: 30
+    reach: 0.14
+    isMagic: 1
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Iron Greataxe
+    prefab: {fileID: 5112358053485447223, guid: 2a73661afcb07a446900600b03e67a5a, type: 3}
+    damage: 45
+    reach: 0.14
+    isMagic: 0
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Steel Greatsword
+    prefab: {fileID: 1215958244493936621, guid: 58e2776b205335c40be5c07198088f10, type: 3}
+    damage: 40
+    reach: 0.14
+    isMagic: 0
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: The Oathbreaker's Judgment
+    prefab: {fileID: 7494385354836265463, guid: ca8f4f803bf92c8498f772f437c80cef, type: 3}
+    damage: 40
+    reach: 0.14
+    isMagic: 0
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Primitive Hunting Spear
+    prefab: {fileID: 4684735268686508054, guid: 9be8ab039a9e3f0449dfea54ee1cf123, type: 3}
+    damage: 32
+    reach: 0.16
+    isMagic: 0
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 11400000, guid: 038d20084a8d0654b846630bcf1652d6, type: 2}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Imperial Siege Cleaver
+    prefab: {fileID: 8576126447925481237, guid: f6749365a4dac574da0336a7ed9a46d4, type: 3}
+    damage: 45
+    reach: 0.14
+    isMagic: 0
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Wandering Scholar's Staff
+    prefab: {fileID: 462015426381471497, guid: a91424cf89baba44b8dd3dd83f9d8440, type: 3}
+    damage: 30
+    reach: 0.14
+    isMagic: 1
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Staff of Elemental Harmony
+    prefab: {fileID: 7928107034106961856, guid: f6f80664c812bd3439e7b2e5d76ae859, type: 3}
+    damage: 30
+    reach: 0.14
+    isMagic: 1
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Staff of the Hollow Soul
+    prefab: {fileID: 5137604503379466270, guid: bee6833f28a848c468634178294db14a, type: 3}
+    damage: 30
+    reach: 0.14
+    isMagic: 1
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Celestial Conduit
+    prefab: {fileID: 4499902459193151316, guid: b573af826bd5e934ba7e1b4c7562bf37, type: 3}
+    damage: 30
+    reach: 0.14
+    isMagic: 1
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Imperial Guardsman's Halberd
+    prefab: {fileID: 802361407807308, guid: 39d1438c2b25dc94b86512c6fcc6bec5, type: 3}
+    damage: 32
+    reach: 0.16
+    isMagic: 0
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 11400000, guid: 038d20084a8d0654b846630bcf1652d6, type: 2}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Battered Warhammer
+    prefab: {fileID: 2434181008467831518, guid: 520b76e65a51f2048be9c022b8e5724c, type: 3}
+    damage: 46
+    reach: 0.14
+    isMagic: 0
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Mountain Breaker
+    prefab: {fileID: 541129046307742865, guid: b46652f62c241a64b9f9491b0232db8a, type: 3}
+    damage: 46
+    reach: 0.14
+    isMagic: 0
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Hammer of the Earth Spirit
+    prefab: {fileID: 3827132977306321379, guid: c38d837a07251ec4dbb52d946b2a370f, type: 3}
+    damage: 46
+    reach: 0.14
+    isMagic: 0
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Heaven's Wrath
+    prefab: {fileID: 2890495859268269037, guid: 3e60ba5d21a83564db85c463cd2c9260, type: 3}
+    damage: 46
+    reach: 0.14
+    isMagic: 0
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Harvester of Souls
+    prefab: {fileID: 9192173067426845033, guid: 13170f3394892874db96e2c5bb6196ad, type: 3}
+    damage: 38
+    reach: 0.14
+    isMagic: 0
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Iron Militia Spear
+    prefab: {fileID: 298892236422001204, guid: 5a5fc72756d70bf4bb33e884b6bd4f38, type: 3}
+    damage: 32
+    reach: 0.16
+    isMagic: 0
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 11400000, guid: 038d20084a8d0654b846630bcf1652d6, type: 2}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Heavenpiercer
+    prefab: {fileID: 2629237823130293267, guid: 02417e589c3523c4d89288ec965c15be, type: 3}
+    damage: 32
+    reach: 0.16
+    isMagic: 0
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 11400000, guid: 038d20084a8d0654b846630bcf1652d6, type: 2}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Mercenary's Greatblade
+    prefab: {fileID: 4794963447983519778, guid: 695d78ca29919f64b950afce80e97daa, type: 3}
+    damage: 40
+    reach: 0.14
+    isMagic: 0
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Dragon's Bane
+    prefab: {fileID: 3656654025085045661, guid: 4afb4df8a0642574cbb76c6e592acdbc, type: 3}
+    damage: 40
+    reach: 0.14
+    isMagic: 0
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Heaven's Severance
+    prefab: {fileID: 2676025304543677691, guid: 88c278497b4e0cd4aaf0128dba1f1730, type: 3}
+    damage: 40
+    reach: 0.14
+    isMagic: 0
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  shields:
+  - name: Heraldic Shield
+    prefab: {fileID: 6199506543327596511, guid: 352f6528afbc161478ace2f53effd887, type: 3}
+    damage: 0
+    reach: 0.1
+    isMagic: 0
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Tribal War Shield
+    prefab: {fileID: 6776807723527391380, guid: 094f304dadf00df49a0b53555768a330, type: 3}
+    damage: 0
+    reach: 0.1
+    isMagic: 0
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Oathbreaker's Bulwark
+    prefab: {fileID: 4157038299145157429, guid: 4c1006ebcd5e80645a1f0969b6942bb7, type: 3}
+    damage: 0
+    reach: 0.1
+    isMagic: 0
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Bastion of the Fallen
+    prefab: {fileID: 7368884625396473064, guid: a2b6e69d8f140be41b12799240e4412d, type: 3}
+    damage: 0
+    reach: 0.1
+    isMagic: 0
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Aegis of Conviction
+    prefab: {fileID: 3103221982161204790, guid: 5a29636fb2ccddd459d48c15cc643ed3, type: 3}
+    damage: 0
+    reach: 0.1
+    isMagic: 0
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Legionnaire's Tower Shield
+    prefab: {fileID: 3552314190583999119, guid: 9722cfa65a5d9f44dab7caf7467da53a, type: 3}
+    damage: 0
+    reach: 0.1
+    isMagic: 0
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Ironbound Round Shield
+    prefab: {fileID: 6611872783625051003, guid: 00d7c19b4c4e1734093a7fdc16e53418, type: 3}
+    damage: 0
+    reach: 0.1
+    isMagic: 0
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Ironthorn Shield
+    prefab: {fileID: 7401975154479212318, guid: 8cbf93cc05ab03f46b04865ec676d2b0, type: 3}
+    damage: 0
+    reach: 0.1
+    isMagic: 0
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 11400000, guid: 038d20084a8d0654b846630bcf1652d6, type: 2}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Battered Militia Shield
+    prefab: {fileID: 7429161933975178545, guid: a00d02f6daa69964ca6e82380e00d065, type: 3}
+    damage: 0
+    reach: 0.1
+    isMagic: 0
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Steel Defender
+    prefab: {fileID: 896683956908298345, guid: 7645f559f097d58418e680fd0f1ebfbf, type: 3}
+    damage: 0
+    reach: 0.1
+    isMagic: 0
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Guardian's Aegis
+    prefab: {fileID: 5802414725670594167, guid: 9941f2d15e881b7488ba8f4baca0ebe8, type: 3}
+    damage: 0
+    reach: 0.1
+    isMagic: 0
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Bulwark of the Celestial Guard
+    prefab: {fileID: 8607844592219396623, guid: 81715064a685940449b0ff6e38cbf2e2, type: 3}
+    damage: 0
+    reach: 0.1
+    isMagic: 0
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  books:
+  - name: Scripture of the Sacred Oath
+    prefab: {fileID: 7510669722162865991, guid: f14bba57be838b647a596f876bb61d1b, type: 3}
+    damage: 10
+    reach: 0.1
+    isMagic: 1
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Grimoire of the Arcane
+    prefab: {fileID: 8098769182372822794, guid: 13f173f853ee1294bb4eaed773f49d68, type: 3}
+    damage: 10
+    reach: 0.1
+    isMagic: 1
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  offhandOnly:
+  - name: Iron Hatchet
+    prefab: {fileID: 6176598138836422550, guid: 98adc2cac0f546146a3af1c6cae5e2ee, type: 3}
+    damage: 28
+    reach: 0.1
+    isMagic: 0
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Iron Shortsword
+    prefab: {fileID: 4644935404378358418, guid: d66f4a80de831f04592b1342140bc623, type: 3}
+    damage: 25
+    reach: 0.1
+    isMagic: 0
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Iron Utility Knife
+    prefab: {fileID: 8700410827338283574, guid: 509d5f8add907034f9ced8e08be4362a, type: 3}
+    damage: 20
+    reach: 0.1
+    isMagic: 0
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Spiritforged Talons
+    prefab: {fileID: 1639044527941405123, guid: bcdf2744263a83a46b8bc7ce42ec4432, type: 3}
+    damage: 24
+    reach: 0.1
+    isMagic: 0
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  anyWeaponInLeftHand: 0
+  twoHandChance: 0.22
+  shieldChance: 0.35
+  dualChance: 0.2
+  bookChance: 0.6
+  giantChance: 0.35
+  matchingPairChance: 0.4
+  offhandDamageShare: 0.4
+  shieldDamageFactor: 0.95
+  oneHandTemplate: {fileID: 11400000, guid: 7f5265db0840df746b573fec4f8b5daa, type: 2}
+  twoHandTemplate: {fileID: 11400000, guid: c2f3c3d2bb2b392459f79b1600b093a4, type: 2}
+  dualTemplate: {fileID: 11400000, guid: 27dbe86a1eb4b48428228a20232c2f54, type: 2}
+  shieldTemplate: {fileID: 11400000, guid: a4705dbdf2e478c4a9e792b252ad7b56, type: 2}

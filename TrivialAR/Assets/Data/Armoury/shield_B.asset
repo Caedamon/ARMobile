@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23a48df6886e71c41bbd91ed249edca1, type: 3}
+  m_Name: shield_B
+  m_EditorClassIdentifier: Assembly-CSharp::Weaponary.WeaponDefinition
+  displayName: Steel Defender
+  weaponClass: 3
+  description: 'A dependable shield made for professional soldiers and arena fighters.
+    Its practical design offers little ornamentation, reflecting the smith''s conviction
+    that a shield''s worth is best demonstrated in battle.
+
+
+    <i>Off-hand: carried
+    with a one-handed weapon.</i>'
+  visualPrefab: {fileID: 896683956908298345, guid: 7645f559f097d58418e680fd0f1ebfbf, type: 3}
+  offhandVisualPrefab: {fileID: 0}
+  baseDamage: 1
+  damageScalar: 1
+  reach: 0.1
+  attackClips: []
+  moveset: {fileID: 0}
+  largeOnly: 0
+  armouryType: Shield, off-hand
+  hideStats: 1
+  mainEuler: {x: 0, y: 0, z: 0}
+  mainOffset: {x: 0, y: 0, z: 0}
+  offhandEuler: {x: 0, y: 0, z: 0}
+  offhandOffset: {x: 0, y: 0, z: 0}

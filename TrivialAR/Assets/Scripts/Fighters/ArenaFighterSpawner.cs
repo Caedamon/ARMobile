@@ -117,6 +117,7 @@ namespace Fighters
                 ProgressionRules.ScaleToLevel(enemyData, ProgressionRules.RollEnemyLevel(playerData.level, rng), rng);
             }
 
+            GiantLoadoutsFor(new List<FighterData> { playerData, enemyData });
             Player = SpawnOne(playerData, FighterSide.Player, playerSpawn, enemySpawn);
             Enemy  = SpawnOne(enemyData,  FighterSide.Enemy,  enemySpawn,  playerSpawn);
             if (Enemy != null) Foes.Add(Enemy);
@@ -128,6 +129,22 @@ namespace Fighters
             }
 
             TellCombatAndHud();
+        }
+
+        bool IsLargeModel(FighterData d)
+        {
+            var m = (catalog != null && d != null) ? catalog.Find(d.modelId) : null;
+            return m != null && m.large;
+        }
+
+        // With a large fighter in the fight, some two-handed loadouts on the floor come with a one-handed weapon in the other hand (only the large ones can use them).
+        void GiantLoadoutsFor(List<FighterData> fighters)
+        {
+            var ws = GetComponentInChildren<Items.WeaponSpawner>(true);
+            if (ws == null) return;
+            bool any = false;
+            foreach (var f in fighters) if (IsLargeModel(f)) { any = true; break; }
+            ws.giantLoadouts = any;
         }
 
         // Make sure combat and the HUD see the new fighters.
@@ -153,6 +170,10 @@ namespace Fighters
             // more fighters need more weapons on the floor (the WeaponSpawner on the arena makes them when the arena starts)
             var ws = GetComponentInChildren<Items.WeaponSpawner>(true);
             if (ws != null) ws.weaponCount = Mathf.Max(ws.weaponCount, Mathf.CeilToInt(total * weaponsPerFighter) + 1);
+            var everyone = new List<FighterData> { heroData };
+            everyone.AddRange(allies);
+            everyone.AddRange(foes);
+            GiantLoadoutsFor(everyone);
 
             float half = Mathf.Max(0.3f, (fighterSeparation > 0f ? fighterSeparation : 1.0f) * 0.5f);
             float heroSign = playerOnWest ? -1f : 1f;
@@ -304,6 +325,9 @@ namespace Fighters
             var identity = go.GetComponent<FighterIdentity>();
             if (identity == null) identity = go.AddComponent<FighterIdentity>();
             identity.Apply(d, debugLogs, catalog != null ? catalog.ArchetypeOf(d.modelId) : null);
+
+            var seeker = go.GetComponent<Combat.WeaponSeeker>();
+            if (seeker != null) seeker.isLarge = IsLargeModel(d);
 
             if (realtimeCombat)
             {

@@ -1,0 +1,399 @@
+# ARena weapon texts. Change the name: and description: lines of any weapon. Keep the [key] lines and the field names as they are.
+# A description may be several lines long. It ends at the next [key] line. Do not write the grey 'Can be used with another weapon' note: it is added by itself.
+# type: and looks: are only there to help you; they are ignored when the file is read back.
+
+[dagger_B]
+type: One-handed
+looks: dagger B
+name: Assassin's Fang
+description: Favoured by those who earn their living in the Empire's shadow, this compact dagger is easily concealed and quick to draw. Its reputation owes more to the discretion of its wielders than to the craftsmanship of its blade.
+
+[sword_B]
+type: One-handed
+looks: sword B
+name: Battered Iron Sword
+description: A chipped iron blade bearing the scars of countless encounters. Such swords often pass from one unfortunate owner to the next, serving long after any respectable smith would have melted them down.
+
+[sword_F]
+type: One-handed
+looks: sword F
+name: Blade of Frozen Flames
+description: An unusual blade said to have been forged by reconciling Fire and Ice-aligned Mana. Tales describe a pale flame that chills rather than warms, though few Imperial scholars agree on how such an enchantment could endure.
+
+[axe_C]
+type: One-handed
+looks: axe C
+name: Bloodcleaver
+description: A heavy battleaxe whose name is whispered among veterans of the arena. Its brutal design favours powerful chopping strikes, and its reputation has grown with every warrior who has fallen beneath it.
+
+[Orc_Club]
+type: One-handed
+looks: Orc Club
+name: Bonecrusher
+description: An Orcish weapon fashioned for strength rather than elegance. Its heavy wooden construction reflects a martial tradition in which a weapon is judged by the blows it survives, not the ornaments it carries.
+
+[Caveman_Club]
+type: One-handed
+looks: Caveman Club
+name: Crude Wooden Club
+description: Little more than a piece of hardened wood shaped to fit the hand. Among isolated tribes it remains a dependable tool of survival, requiring neither a forge nor knowledge of cultivation to wield.
+
+[paladin_hammer]
+type: One-handed
+looks: paladin hammer
+name: Hammer of Conviction
+description: The favoured weapon of warriors sworn to uphold duty and honour. Its crushing head is particularly suited to confronting the armoured and the restless dead, whose bones offer little protection against a determined blow.
+
+[Tiefling_Sword]
+type: One-handed
+looks: Tiefling Sword
+name: Hellforged Blade
+description: A blade associated with artisans of demonic ancestry. Warm even when left untouched, it has inspired speculation that Fire-aligned Mana was woven into the metal during forging.
+
+[sword_D]
+type: One-handed
+looks: sword D
+name: Imperial Officer's Blade
+description: A balanced sword patterned after those carried by officers of the Imperial military. Its design favours discipline, precision and dependable craftsmanship over extravagant decoration.
+
+[1H_Axe]
+type: One-handed
+looks: 1H Axe
+name: Iron Hatchet
+description: A modest iron axe found throughout the settlements of the Empire. Equally useful around a camp or in a desperate skirmish, it is a common companion to travellers of limited means.
+
+[1H_Sword]
+type: One-handed
+looks: 1H Sword
+name: Iron Shortsword
+description: A practical blade used by recruits, guards and wandering martial disciples. Its straightforward construction makes it a familiar sight in training halls throughout the Empire.
+
+[Knife]
+type: One-handed
+looks: Knife
+name: Iron Utility Knife
+description: An everyday knife intended for cutting rope, preparing meals and countless other small tasks. In the arena it offers little distinction, save that even a humble tool can become a weapon in desperate hands.
+
+[BlackKnight_Sword]
+type: One-handed
+looks: BlackKnight Sword
+name: Oathbreaker's Blade
+description: Forged from dark steel, this sword is associated with knights who abandoned their sacred vows. Whether its sombre appearance reflects the nature of its wielders or merely their choice of metal remains a matter of superstition.
+
+[Caveman_Axe]
+type: One-handed
+looks: Caveman Axe
+name: Primitive Stone Axe
+description: A shaped stone secured to a wooden haft using simple bindings. Such weapons predate the widespread practice of metalworking and remain in use among communities far removed from Imperial industry.
+
+[dagger_A]
+type: One-handed
+looks: dagger A
+name: Rusted Dagger
+description: A neglected dagger whose corroded blade has long since lost its original finish. Its edge remains serviceable enough for a desperate fighter, though few would willingly trust their life to it.
+
+[Vampire_Sword]
+type: One-handed
+looks: Vampire Sword
+name: Sanguine Fang
+description: A slender dark blade associated with practitioners of forbidden Blood cultivation. Its origin is uncertain, but stories claim that its earliest wielders regarded bloodshed as an art rather than a necessity.
+
+[Ninja_Katana]
+type: One-handed
+looks: Ninja Katana
+name: Silent Moon
+description: A slender curved sword fashioned in the tradition of martial schools that prize precision and restraint. Its name recalls the ideal of a warrior whose presence is noticed only after the decisive strike.
+
+[Orc_Axe]
+type: One-handed
+looks: Orc Axe
+name: Skullsplitter
+description: A formidable axe crafted in the Orcish warrior tradition. Its considerable weight demands strength and confidence, qualities regarded by many Orc clans as the foundations of martial honour.
+
+[axe_B]
+type: One-handed
+looks: axe B
+name: Steel War Axe
+description: A dependable steel axe produced for soldiers and professional fighters. Its sturdy head and practical balance make it a reliable choice for those who prefer decisive blows to elaborate swordplay.
+
+[axe_D]
+type: One-handed
+looks: axe D
+name: Thunderfang
+description: An axe reputed to have been forged by an artisan studying Lightning-aligned Mana. Arena tales liken the sound of its impact to distant thunder, though the truth behind its name is seldom examined.
+
+[Orc_WardrumStick]
+type: One-handed
+looks: Orc WardrumStick
+name: Tribal War Mallet
+description: Originally fashioned to sound the great war drums of an Orcish clan, this heavy mallet was never intended as a formal weapon. Nevertheless, its effectiveness in battle has earned it a place among the clan's martial implements.
+
+[dagger_C]
+type: One-handed
+looks: dagger C
+name: Whisper of Death
+description: A dagger surrounded by rumours of forbidden Death-aligned enchantments. Its history is poorly documented, perhaps because those most familiar with its former wielders rarely lived to record their encounters.
+
+[Woodcutters_Axe]
+type: One-handed
+looks: Woodcutters Axe
+name: Woodcutter's Axe
+description: A sturdy working axe made for felling timber rather than facing warriors. Many a frontier settler has discovered that the tools of an honest livelihood can serve equally well in the defence of one.
+
+[axe_A]
+type: One-handed
+looks: axe A
+name: Worn Battleaxe
+description: A veteran of neglected armouries and forgotten battlefields, this axe has endured years of hard use. Its worn condition speaks of necessity rather than prestige, yet its heavy head remains dangerous.
+
+[fistweapon_B]
+type: Fist weapon
+looks: fistweapon B
+name: Beastfang Gauntlets
+description: Weapons inspired by the teeth and claws of wild beasts. Favoured by martial cultivators who prefer close combat, they turn the strength of the wielder's own body into the foundation of their fighting style.
+
+[fistweapon_A]
+type: Fist weapon
+looks: fistweapon A
+name: Iron Knuckles
+description: Simple iron implements worn over the hands to reinforce unarmed strikes. Often found in informal fighting schools, they offer a practical alternative for warriors unwilling to abandon their fist techniques.
+
+[fistweapon_C_right]
+type: Fist weapon
+looks: fistweapon C right
+name: Spiritforged Talons
+description: Clawed gauntlets attributed to artisans versed in Imperial spirit engineering. Their design reflects the pursuit of harmony between crafted weapons and the Aura of the martial cultivator who wears them.
+
+[hammer_A]
+type: Two-handed
+looks: hammer A
+name: Battered Warhammer
+description: A weathered two-handed hammer that has survived more battles than its appearance would suggest. Its craftsmanship may be unremarkable, but considerable weight remains a persuasive argument against armour.
+
+[sword_E]
+type: Two-handed
+looks: sword E
+name: Dragon's Bane
+description: Named for the great beasts that haunt the oldest martial tales, this heavy sword embodies the ambition of cultivators who seek opponents beyond mortal measure. Whether it has ever faced a true dragon remains unknown.
+
+[hammer_C]
+type: Two-handed
+looks: hammer C
+name: Hammer of the Earth Spirit
+description: A great hammer inspired by the enduring strength of Earth-aligned Mana. Its name honours the belief that a properly cultivated strike can carry the weight and resolve of the very ground beneath one's feet.
+
+[scythe]
+type: Two-handed
+looks: scythe
+name: Harvester of Souls
+description: A once-familiar agricultural form given a more ominous purpose. Associated with practitioners of Death cultivation, its sweeping blade has become a symbol of the uncertain boundary between the living and the departed.
+
+[sword_G]
+type: Two-handed
+looks: sword G
+name: Heaven's Severance
+description: Imperial accounts speak of a martial master who named this greatblade after their ambition to sever the limits imposed by the heavens. The weapon's true history has become almost inseparable from the legend of its former wielder.
+
+[hammer_D]
+type: Two-handed
+looks: hammer D
+name: Heaven's Wrath
+description: A mighty hammer celebrated in tales of cultivators whose strikes shook the earth. Its imposing form reflects a school of martial thought that regards overwhelming force as the purest expression of cultivated Aura.
+
+[spear_B]
+type: Two-handed
+looks: spear B
+name: Heavenpiercer
+description: A spear named for the martial ideal of concentrating one's entire strength into a single decisive thrust. Stories surrounding it speak of masters who could pierce defences once considered impenetrable.
+
+[halberd]
+type: Two-handed
+looks: halberd
+name: Imperial Guardsman's Halberd
+description: A versatile polearm patterned after weapons of the Imperial guard. Combining the reach of a spear with the weight of an axe, it serves as a reminder that disciplined formations can rival individual martial prowess.
+
+[CombatMech_Axe]
+type: Two-handed
+looks: CombatMech Axe
+name: Imperial Siege Cleaver
+description: An oversized axe designed for the immense strength of Imperial combat constructs. Its proportions reflect the ingenuity of spirit engineers who need not concern themselves with the endurance of mortal arms.
+
+[2H_Axe]
+type: Two-handed
+looks: 2H Axe
+name: Iron Greataxe
+description: A straightforward two-handed axe intended for warriors of considerable strength. Its broad chopping action rewards those who have devoted their training to the cultivation of the body.
+
+[spear_A]
+type: Two-handed
+looks: spear A
+name: Iron Militia Spear
+description: An inexpensive spear of a design widely issued to local militias. Easy to manufacture and familiar to inexperienced soldiers, it remains one of the most enduring weapons in Imperial service.
+
+[sword_C]
+type: Two-handed
+looks: sword C
+name: Mercenary's Greatblade
+description: A substantial sword favoured by wandering fighters and soldiers of fortune. Built for the demands of prolonged campaigns, it represents the practical craftsmanship of smiths whose customers depend upon their weapons for a living.
+
+[hammer_B]
+type: Two-handed
+looks: hammer B
+name: Mountain Breaker
+description: A formidable warhammer named for the relentless strength demanded of its wielder. Martial schools devoted to physical cultivation regard weapons of this kind as both instruments of battle and trials of bodily discipline.
+
+[Caveman_Spear]
+type: Two-handed
+looks: Caveman Spear
+name: Primitive Hunting Spear
+description: A simple hunting weapon fashioned from materials available far from the Empire's workshops. Its long reach has served generations of hunters, proving that not every useful invention requires Mana or sophisticated craftsmanship.
+
+[2H_Sword]
+type: Two-handed
+looks: 2H Sword
+name: Steel Greatsword
+description: A conventional two-handed sword forged for trained warriors. Its considerable reach and weight require greater commitment than a shortsword, but reward a fighter who has mastered the fundamentals of powerful, controlled strikes.
+
+[BlackKnight_Sword_Large]
+type: Two-handed
+looks: BlackKnight Sword Large
+name: The Oathbreaker's Judgment
+description: An imposing greatblade of dark steel, associated with the most formidable champions of fallen martial orders. Its name evokes the judgement of warriors who once defended their vows and now answer to convictions of their own.
+
+[paladin_shield]
+type: Shield, off-hand
+looks: paladin shield
+name: Aegis of Conviction
+description: A wooden shield bearing the sacred mark of a Paladin's calling. More than a defence against physical blows, it represents the oath to stand between the innocent and those who would bring them harm.
+
+[BlackKnight_Shield_Large]
+type: Shield, off-hand
+looks: BlackKnight Shield Large
+name: Bastion of the Fallen
+description: A towering shield forged from dark steel. Its forbidding appearance recalls the grim resolve of fallen champions who have retained the discipline of their former order while abandoning its ideals.
+
+[shield_A]
+type: Shield, off-hand
+looks: shield A
+name: Battered Militia Shield
+description: A worn shield of the sort commonly handed down through local militias. Its accumulated scars tell of battles forgotten by Imperial historians, though not necessarily by those who stood behind it.
+
+[shield_D]
+type: Shield, off-hand
+looks: shield D
+name: Bulwark of the Celestial Guard
+description: A shield named in honour of the legendary ideal of an incorruptible guardian. Martial traditions associate such equipment with cultivators whose defensive arts seek to withstand even the mightiest manifestations of Aura.
+
+[shield_C]
+type: Shield, off-hand
+looks: shield C
+name: Guardian's Aegis
+description: A shield associated with martial disciples who dedicate their training to the protection of others. Its name reflects the belief that the finest defence is measured not only by the survival of the wielder, but by that of their companions.
+
+[Badge_Shield]
+type: Shield, off-hand
+looks: Badge Shield
+name: Heraldic Shield
+description: A small shield bearing the insignia of a forgotten allegiance. Its original owner is lost to history, leaving only speculation about the meaning of its emblem and the unsettling reputation attached to it.
+
+[Round_Shield]
+type: Shield, off-hand
+looks: Round Shield
+name: Ironbound Round Shield
+description: A traditional wooden shield reinforced with iron, widely used by soldiers and travellers. Its familiar construction has endured through generations of warfare despite the advances of Imperial spirit engineering.
+
+[Spike_Shield]
+type: Shield, off-hand
+looks: Spike Shield
+name: Ironthorn Shield
+description: A round shield fitted with a prominent central spike. Its design reflects the uncompromising philosophy of warriors who believe that even the act of defending oneself should present a threat to the opponent.
+
+[Rectangle_Shield]
+type: Shield, off-hand
+looks: Rectangle Shield
+name: Legionnaire's Tower Shield
+description: A tall rectangular shield patterned after those used in Imperial infantry formations. Its generous coverage embodies a military tradition in which mutual protection and disciplined ranks are valued above individual glory.
+
+[BlackKnight_Shield]
+type: Shield, off-hand
+looks: BlackKnight Shield
+name: Oathbreaker's Bulwark
+description: A dark steel shield associated with warriors who turned their backs on sacred oaths. Its cold metallic ring is a familiar sound in tales of fallen knights, whose defensive discipline often outlives their honour.
+
+[shield_B]
+type: Shield, off-hand
+looks: shield B
+name: Steel Defender
+description: A dependable shield made for professional soldiers and arena fighters. Its practical design offers little ornamentation, reflecting the smith's conviction that a shield's worth is best demonstrated in battle.
+
+[Barbarian_Round_Shield]
+type: Shield, off-hand
+looks: Barbarian Round Shield
+name: Tribal War Shield
+description: A rough round shield fashioned in the traditions of physically cultivated warrior tribes. Built for close and unforgiving combat, it serves those who regard retreat as a last resort rather than a strategy.
+
+[1H_Wand]
+type: Magic, one-handed (off-hand)
+looks: 1H Wand
+name: Apprentice's Wand
+description: A modest focus used by students learning to direct Mana beyond the boundaries of their own cores. Its simple construction encourages the development of control before the pursuit of more ambitious magical techniques.
+
+[wand_B]
+type: Magic, one-handed (off-hand)
+looks: wand B
+name: Starweaver's Wand
+description: A wand associated with scholars who seek to understand the relationship between celestial phenomena and the circulation of Mana. Its evocative name reflects their fascination with the heavens rather than any proven command over the stars.
+
+[wand_A]
+type: Magic, one-handed (off-hand)
+looks: wand A
+name: Wand of Mana Conduction
+description: A carefully fashioned magical focus intended to assist the controlled passage of Mana. Such implements are valued by Imperial practitioners who regard precision and efficient circulation as essential to the study of magic.
+
+[Spellbook]
+type: Magic, one-handed (off-hand)
+looks: Spellbook
+name: Grimoire of the Arcane
+description: A substantial volume containing formulae, diagrams and observations concerning the manipulation of Mana. Its contents reflect the painstaking work of scholars seeking to transform magical intuition into repeatable knowledge.
+
+[paladin_book]
+type: Magic, one-handed (off-hand)
+looks: paladin book
+name: Scripture of the Sacred Oath
+description: A collection of teachings on duty, honour and the preservation of the natural order. Carried by Paladins, it serves as a reminder that the cultivation of conviction is no less important than the cultivation of strength.
+
+[2H_Staff]
+type: Magic, two-handed
+looks: 2H Staff
+name: Apprentice's Staff
+description: A simple magical focus used in the early stages of Mana cultivation. Its length offers a measure of protection while its familiar design allows students to concentrate upon the fundamentals of magical control.
+
+[staff_D]
+type: Magic, two-handed
+looks: staff D
+name: Celestial Conduit
+description: A staff celebrated in accounts of advanced Mana cultivation. Its name expresses the ambition of practitioners who seek to comprehend the forces of the heavens, though the limits of its original enchantment remain uncertain.
+
+[staff_B]
+type: Magic, two-handed
+looks: staff B
+name: Staff of Elemental Harmony
+description: A focus inspired by the study of the relationships between the five fundamental elements. Its creation is attributed to artisans who sought balance between elemental affinities rather than the supremacy of any single one.
+
+[Druid_Staff]
+type: Magic, two-handed
+looks: Druid Staff
+name: Staff of the Ancient Grove
+description: Fashioned from the living wood of an ancient tree, this gnarled staff is associated with practitioners of Wood-aligned Mana. Its subtle hum has inspired tales of a lingering connection to the grove from which it was taken.
+
+[staff_C]
+type: Magic, two-handed
+looks: staff C
+name: Staff of the Hollow Soul
+description: An unsettling focus associated with scholars of Death-aligned Mana and the mysteries of the soul. Its name recalls the controversial belief that a vessel emptied of its former essence may become a conduit for something far less familiar.
+
+[staff_A]
+type: Magic, two-handed
+looks: staff A
+name: Wandering Scholar's Staff
+description: A practical staff carried by travelling students of Mana and the natural world. Such scholars often leave the security of Imperial academies in search of knowledge that cannot be found within their libraries.

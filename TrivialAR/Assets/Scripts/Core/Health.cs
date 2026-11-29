@@ -21,6 +21,9 @@ namespace Core
         // <summary>Maximum health points.</summary>
         public float MaxHP => maxHP;
 
+        /// <summary>Optional: asked just before damage is applied; may return less (a skill that survives a killing blow). Set by SkillRunner.</summary>
+        public Func<float, float> damageGuard;
+
         // <summary>(current, max) fired whenever HP changes.</summary>
         public event Action<float, float> OnHealthChanged;
 
@@ -36,6 +39,7 @@ namespace Core
         {
             if (IsDead) return;
             if (amount <= 0f) return;
+            if (damageGuard != null) { amount = damageGuard(amount); if (amount <= 0f) return; }
 
             _hp = Mathf.Max(0f, _hp - amount);
             OnHealthChanged?.Invoke(_hp, maxHP);

@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb6a05155c6dfc9438082102e82b62d9, type: 3}
   m_Name: Barbarian
   m_EditorClassIdentifier: Assembly-CSharp::Fighters.ArchetypeDefinition
+  archetypeId: Barbarian
   displayName: Barbarian
   classification: 0
   modelIds:
@@ -29,3 +30,14 @@ MonoBehaviour:
   - kind: 2
     points: -1
   abilities: []
+  skills:
+  - skill: {fileID: 11400000, guid: 546da2bd00f61f5478ac0485fa8c5562, type: 2}
+    innate: 1
+  - skill: {fileID: 11400000, guid: 888df624e7932c645ab56d6d86f486c2, type: 2}
+    innate: 1
+  - skill: {fileID: 11400000, guid: e84d73ca02b890a4ea9b62f56d93606d, type: 2}
+    innate: 0
+  - skill: {fileID: 11400000, guid: be947c257ef735543b23c53aa494fd91, type: 2}
+    innate: 0
+  - skill: {fileID: 11400000, guid: f14dc793635ccc0438dd72312eb334ea, type: 2}
+    innate: 0

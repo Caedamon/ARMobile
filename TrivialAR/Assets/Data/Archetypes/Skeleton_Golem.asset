@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb6a05155c6dfc9438082102e82b62d9, type: 3}
   m_Name: Skeleton_Golem
   m_EditorClassIdentifier: Assembly-CSharp::Fighters.ArchetypeDefinition
+  archetypeId: Skeleton_Golem
   displayName: Skeleton Golem
   classification: 2
   modelIds:
@@ -29,3 +30,14 @@ MonoBehaviour:
   - kind: 2
     points: -1
   abilities: []
+  skills:
+  - skill: {fileID: 11400000, guid: d054648dce2c9dc4d9b2a0347d4e32c5, type: 2}
+    innate: 1
+  - skill: {fileID: 11400000, guid: ff8ba04241966de4d81106e39804bba7, type: 2}
+    innate: 1
+  - skill: {fileID: 11400000, guid: d7c70d1b647ae5e4783eb6130e078ee8, type: 2}
+    innate: 0
+  - skill: {fileID: 11400000, guid: 19250ba9d0773f443b4302050f5b0365, type: 2}
+    innate: 0
+  - skill: {fileID: 11400000, guid: be596e13a47a7254c87217406f2f87a3, type: 2}
+    innate: 0

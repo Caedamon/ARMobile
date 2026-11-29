@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb6a05155c6dfc9438082102e82b62d9, type: 3}
   m_Name: Clanker
   m_EditorClassIdentifier: Assembly-CSharp::Fighters.ArchetypeDefinition
+  archetypeId: Clanker
   displayName: Clanker
   classification: 2
   modelIds:
@@ -29,3 +30,14 @@ MonoBehaviour:
   - kind: 3
     points: -1
   abilities: []
+  skills:
+  - skill: {fileID: 11400000, guid: fd52a4525bb2f7f47821ddd8c09bc46b, type: 2}
+    innate: 1
+  - skill: {fileID: 11400000, guid: 5f124ea84c4f7594e9de8ce68c054206, type: 2}
+    innate: 1
+  - skill: {fileID: 11400000, guid: 8d18726c82fe9b44ba12f0ebff4e94dd, type: 2}
+    innate: 0
+  - skill: {fileID: 11400000, guid: e35d8cc1b6345bc428c78a67444f735a, type: 2}
+    innate: 0
+  - skill: {fileID: 11400000, guid: 06d29d48a4eb277429935cf980f8378a, type: 2}
+    innate: 0

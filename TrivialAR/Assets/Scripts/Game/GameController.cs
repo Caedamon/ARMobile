@@ -20,6 +20,8 @@ namespace Game
         public FighterCatalog catalog;
         public GameObject arenaPrefab;
         public List<WeaponDefinition> showcaseWeapons = new List<WeaponDefinition>();
+        [Tooltip("Set by Tools > Kaiju > Weapons > Create Random Loadouts. The selection screen, the hub and the result screen show every fighter holding a random loadout of the style they prefer.")]
+        public LoadoutPool loadoutPool;
         [Tooltip("Material for the roster floor and tombstone. Assigned by Tools > Kaiju > Game > Create Stage Material.")]
         public Material stageMaterial;
 
@@ -189,6 +191,7 @@ namespace Game
             _ui.BackClicked += OnBack;
             _ui.DeathMatchClicked += OnDeathMatch;
             _ui.DuelClicked += OnDuel;
+            _ui.EndMatchClicked += OnEndMatch;
             _ui.ScheduleClicked += OnSchedule;
             _ui.ScheduleBackClicked += OnScheduleBack;
             _ui.ScheduleCardPicked += OnScheduleCard;
@@ -222,6 +225,7 @@ namespace Game
             _ui.BackClicked -= OnBack;
             _ui.DeathMatchClicked -= OnDeathMatch;
             _ui.DuelClicked -= OnDuel;
+            _ui.EndMatchClicked -= OnEndMatch;
             _ui.ScheduleClicked -= OnSchedule;
             _ui.ScheduleBackClicked -= OnScheduleBack;
             _ui.ScheduleCardPicked -= OnScheduleCard;
@@ -319,7 +323,7 @@ namespace Game
             SetHud(false);
 
             _roster = NewRosterStage("RosterStage");
-            _roster.Init(catalog, showcaseWeapons);
+            _roster.Init(catalog, showcaseWeapons, loadoutPool);
 
             _candidates = new List<FighterData>();
             for (int i = 0; i < rosterSize; i++)
@@ -388,7 +392,7 @@ namespace Game
 
             var fighter = FighterSession.PlayerFighter;
             _roster = NewRosterStage("HubStage");
-            _roster.Init(catalog, showcaseWeapons);
+            _roster.Init(catalog, showcaseWeapons, loadoutPool);
             _roster.ShowSingle(fighter);
 
             ShowHubUi(fighter);
@@ -449,6 +453,8 @@ namespace Game
             _book.HeroAdjusted += OnHeroAdjust;
             _book.HeroConfirmed += OnHeroConfirm;
             _book.HeroReset += OnHeroReset;
+            _book.TalentSelected += OnTalentSelected;
+            _book.TalentBuy += OnTalentBuy;
             _book.PageChanged += RefreshBookUi;
             _book.Failed += OnBookFailed;
             _ui.ShowBook("Opening the book...", false, false);
@@ -460,6 +466,8 @@ namespace Game
             ProgressionRules.SyncTalentPoints(fighter);   // older heroes get the talent points they never had (once)
             System.Array.Clear(_heroPending, 0, _heroPending.Length);
             _book.SetHero(BuildHeroModel());
+            _talentSelected = FirstBuyableTalent();
+            _book.SetTalents(BuildTalentModel());
             _book.Open(fighter, _save != null ? _save.fallen : null);
         }
 
@@ -540,6 +548,8 @@ namespace Game
                 _book.HeroAdjusted -= OnHeroAdjust;
                 _book.HeroConfirmed -= OnHeroConfirm;
                 _book.HeroReset -= OnHeroReset;
+                _book.TalentSelected -= OnTalentSelected;
+                _book.TalentBuy -= OnTalentBuy;
                 _book.PageChanged -= RefreshBookUi;
                 _book.Failed -= OnBookFailed;
             }
@@ -604,6 +614,61 @@ namespace Game
             var arch = catalog != null ? catalog.ArchetypeOf(f.modelId) : null;
             var tuning = _book != null ? _book.CombatTuningAsset : null;
             return HeroPageModel.Build(f, arch, tuning, _heroPending);
+        }
+
+        // ------------------------------------------------------------------ Talent pages (skills are learned and upgraded in the Book)
+        int _talentSelected;
+
+        ArchetypeDefinition HeroArchetype()
+        {
+            var f = FighterSession.PlayerFighter;
+            return f != null && catalog != null ? catalog.ArchetypeOf(f.modelId) : null;
+        }
+
+        TalentPageModel BuildTalentModel()
+        {
+            return TalentPageModel.Build(FighterSession.PlayerFighter, HeroArchetype(), _talentSelected);
+        }
+
+        // Opens on the first skill you could buy now (else the first one).
+        int FirstBuyableTalent()
+        {
+            var m = TalentPageModel.Build(FighterSession.PlayerFighter, HeroArchetype(), 0);
+            if (m == null) return 0;
+            for (int i = 0; i < m.nodes.Count; i++) if (m.nodes[i].canBuy) return i;
+            return 0;
+        }
+
+        void OnTalentSelected(int row)
+        {
+            if (_state != GameState.Book || _book == null || _bookClosing || !_book.OnTalentSpread) return;
+            _talentSelected = row;
+            _book.UpdateTalent(BuildTalentModel());
+        }
+
+        // The Learn / Upgrade button: spends the talent points and saves at once.
+        void OnTalentBuy()
+        {
+            if (_state != GameState.Book || _book == null || _bookClosing || !_book.OnTalentSpread) return;
+            var f = FighterSession.PlayerFighter;
+            var arch = HeroArchetype();
+            var m = BuildTalentModel();
+            if (f == null || arch == null || m == null || m.Selected == null) return;
+
+            ArchetypeSkill chosen = default(ArchetypeSkill);
+            bool found = false;
+            foreach (var sk in arch.skills)
+                if (sk.skill != null && sk.skill.Id == m.Selected.id) { chosen = sk; found = true; break; }
+            if (!found || !TalentRules.Buy(f, chosen)) return;
+
+            if (_save == null) _save = new SaveData();
+            _save.hasFighter = true;
+            _save.fighter = f;
+            SaveSystem.Save(_save);
+
+            _book.UpdateTalent(BuildTalentModel());
+            _book.UpdateHero(BuildHeroModel());   // the Hero page shows the talent points left
+            if (debugLogs) Debug.Log("[Game] Bought " + chosen.skill.Id + ". Talent points left: " + f.talentPoints);
         }
 
         void OnHeroAdjust(int stat, int delta)
@@ -809,10 +874,12 @@ namespace Game
             FighterSession.Mode = mode;   // read by the arena's fighters when they spawn
             _state = GameState.Fight;
             _fightEnding = false;
+            _endMatchShown = false;
             _fightStarted = Time.time;
             _profBefore = ProgressionRules.ProfSnapshot(FighterSession.PlayerFighter);
             _roster = null;
             _ui.HideAll();
+            _ui.ShowEndMatch(false);
 
             SetHud(true);   // before the arena spawns, so the HUD can find the fighters
 
@@ -954,11 +1021,46 @@ namespace Game
                 return;
             }
 
+            // Last Hero Standing: when the hero falls the fight goes on without them (it is a loss either way). An "End match" button lets you
+            // skip; otherwise it ends by itself when only one fighter is left standing.
+            if (_mode == FightMode.LastHero && playerDead)
+            {
+                int alive = 0;
+                foreach (var f in _arena.Foes)
+                {
+                    if (f == null) continue;
+                    var hp = f.GetComponent<Health>();
+                    if (hp != null && !hp.IsDead) alive++;
+                }
+                if (alive <= 1)
+                {
+                    _fightEnding = true;
+                    _ui.ShowEndMatch(false);
+                    StartCoroutine(EndFight(false, false));
+                }
+                else if (!_endMatchShown)
+                {
+                    _endMatchShown = true;
+                    _ui.ShowEndMatch(true);
+                }
+                return;
+            }
+
             if (playerDead || allFoesDead)
             {
                 _fightEnding = true;
                 StartCoroutine(EndFight(allFoesDead && !playerDead, false));
             }
+        }
+
+        bool _endMatchShown;
+
+        void OnEndMatch()
+        {
+            if (_state != GameState.Fight || _fightEnding) return;
+            _fightEnding = true;
+            _ui.ShowEndMatch(false);
+            StartCoroutine(EndFight(false, false));
         }
 
         IEnumerator EndFight(bool playerWon, bool heroFell = false)
@@ -973,6 +1075,7 @@ namespace Game
         {
             _state = GameState.Result;
             SetHud(false);
+            _ui.ShowEndMatch(false);
 
             var fighter = FighterSession.PlayerFighter;
             if (_save == null) _save = new SaveData();
@@ -1126,7 +1229,7 @@ namespace Game
         {
             _roster = NewRosterStage("ResultStage");
             if (_roster == null) return;
-            _roster.Init(catalog, showcaseWeapons);
+            _roster.Init(catalog, showcaseWeapons, loadoutPool);
             _roster.ShowSingle(fighter);
         }
 

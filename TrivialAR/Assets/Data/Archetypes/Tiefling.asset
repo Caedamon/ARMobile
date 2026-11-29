@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb6a05155c6dfc9438082102e82b62d9, type: 3}
   m_Name: Tiefling
   m_EditorClassIdentifier: Assembly-CSharp::Fighters.ArchetypeDefinition
+  archetypeId: Tiefling
   displayName: Tiefling
   classification: 0
   modelIds:
@@ -29,3 +30,12 @@ MonoBehaviour:
   - kind: 0
     points: -1
   abilities: []
+  skills:
+  - skill: {fileID: 11400000, guid: aefd9d15a59bae04d8ea64e9e3b67daa, type: 2}
+    innate: 1
+  - skill: {fileID: 11400000, guid: 7f30188ac51d4584ab3ae673a0ba34ba, type: 2}
+    innate: 1
+  - skill: {fileID: 11400000, guid: 6de57d67230e50f4480516075e035c3e, type: 2}
+    innate: 0
+  - skill: {fileID: 11400000, guid: 4c6dadb66d788874bb973fef44293912, type: 2}
+    innate: 0

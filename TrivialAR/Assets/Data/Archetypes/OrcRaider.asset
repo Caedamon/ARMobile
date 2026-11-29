@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb6a05155c6dfc9438082102e82b62d9, type: 3}
   m_Name: OrcRaider
   m_EditorClassIdentifier: Assembly-CSharp::Fighters.ArchetypeDefinition
+  archetypeId: OrcRaider
   displayName: Orc Raider
   classification: 0
   modelIds:
@@ -29,3 +30,14 @@ MonoBehaviour:
   - kind: 3
     points: -1
   abilities: []
+  skills:
+  - skill: {fileID: 11400000, guid: e116a8379244eee4aa8b685ce912234b, type: 2}
+    innate: 1
+  - skill: {fileID: 11400000, guid: 3aea8767da6eb834d9635c45f7ae76c4, type: 2}
+    innate: 1
+  - skill: {fileID: 11400000, guid: 2ae06ed454453f6488605a3eb5ef322c, type: 2}
+    innate: 0
+  - skill: {fileID: 11400000, guid: 5357fc951ca97f74d8a4e4acf83a60a7, type: 2}
+    innate: 0
+  - skill: {fileID: 11400000, guid: 7ffa2252b47d69e419f0bef4e8741b26, type: 2}
+    innate: 0

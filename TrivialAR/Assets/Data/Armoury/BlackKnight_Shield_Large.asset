@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23a48df6886e71c41bbd91ed249edca1, type: 3}
+  m_Name: BlackKnight_Shield_Large
+  m_EditorClassIdentifier: Assembly-CSharp::Weaponary.WeaponDefinition
+  displayName: Bastion of the Fallen
+  weaponClass: 3
+  description: 'A towering shield forged from dark steel. Its forbidding appearance
+    recalls the grim resolve of fallen champions who have retained the discipline
+    of their former order while abandoning its ideals.
+
+
+    <i>Off-hand: carried
+    with a one-handed weapon.</i>'
+  visualPrefab: {fileID: 7368884625396473064, guid: a2b6e69d8f140be41b12799240e4412d, type: 3}
+  offhandVisualPrefab: {fileID: 0}
+  baseDamage: 1
+  damageScalar: 1
+  reach: 0.1
+  attackClips: []
+  moveset: {fileID: 0}
+  largeOnly: 0
+  armouryType: Shield, off-hand
+  hideStats: 1
+  mainEuler: {x: 0, y: 0, z: 0}
+  mainOffset: {x: 0, y: 0, z: 0}
+  offhandEuler: {x: 0, y: 0, z: 0}
+  offhandOffset: {x: 0, y: 0, z: 0}

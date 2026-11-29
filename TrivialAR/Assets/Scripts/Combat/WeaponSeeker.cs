@@ -21,6 +21,9 @@ namespace Combat
         public WeaponClass preferredClass = WeaponClass.OneHand;
         [Min(1f)] public float preferredBonus = 2f;
 
+        [Tooltip("Large fighters can also use the big loadouts (a two-handed weapon plus a one-handed one). Set when the fighter is spawned.")]
+        public bool isLarge = false;
+
         [Header("Awareness (world meters)")]
         public float searchRadius = 5f;
         [Tooltip("If the enemy is farther than this, always go for a weapon first. Closer than this, only go if the weapon is nearer than the enemy.")]
@@ -76,6 +79,7 @@ namespace Combat
             {
                 if (item == null || !item.IsAvailable) continue;
                 if (item.Claimant != null && item.Claimant != this) continue;
+                if (item.definition != null && item.definition.largeOnly && !isLarge) continue;   // a loadout only the big ones can swing
 
                 float d = _motor.FlatDistanceTo(item.transform.position);
                 if (d > searchRadius) continue;

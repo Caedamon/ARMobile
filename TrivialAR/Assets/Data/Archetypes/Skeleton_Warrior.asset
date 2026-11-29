@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb6a05155c6dfc9438082102e82b62d9, type: 3}
   m_Name: Skeleton_Warrior
   m_EditorClassIdentifier: Assembly-CSharp::Fighters.ArchetypeDefinition
+  archetypeId: Skeleton_Warrior
   displayName: Skeleton Warrior
   classification: 0
   modelIds:
@@ -29,3 +30,14 @@ MonoBehaviour:
   - kind: 2
     points: -1
   abilities: []
+  skills:
+  - skill: {fileID: 11400000, guid: d7c70d1b647ae5e4783eb6130e078ee8, type: 2}
+    innate: 1
+  - skill: {fileID: 11400000, guid: 67492acd455717249b78050c7cc5cece, type: 2}
+    innate: 1
+  - skill: {fileID: 11400000, guid: f3f54b87da871f64a87f67fb39a00bad, type: 2}
+    innate: 0
+  - skill: {fileID: 11400000, guid: 1a604e2d2ea2ac04485d5ea110e0a05a, type: 2}
+    innate: 0
+  - skill: {fileID: 11400000, guid: c0f15291a2b47ca40bbb6c6ee8c6bbd7, type: 2}
+    innate: 0

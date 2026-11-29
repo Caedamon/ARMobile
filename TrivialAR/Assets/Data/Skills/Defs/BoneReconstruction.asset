@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16d18bc6e07ee93468c999f78892c26a, type: 3}
+  m_Name: BoneReconstruction
+  m_EditorClassIdentifier: Assembly-CSharp::Fighters.SkillDefinition
+  skillId: Bone Reconstruction
+  displayName: Bone Reconstruction
+  description: Regenerates 3% maximum health every 5 seconds during combat.
+  icon: {fileID: 21300000, guid: 66bc29a3083b99e4f88cde9e8974bcbe, type: 3}
+  trigger: 8
+  triggerValue: 5
+  condition: 0
+  conditionValue: 0
+  conditionText: 
+  chance: 1
+  cooldown: 0
+  maxUsesPerBattle: 0
+  everyNth: 0
+  appliesTo: 0
+  duration: 0
+  maxStacks: 1
+  resetStacksOnMiss: 0
+  endsAfterNextHit: 0
+  radiusHeights: 10
+  damageDealt: 0
+  damageTaken: 0
+  attackSpeed: 0
+  moveSpeed: 0
+  dodge: 0
+  poise: 0
+  staggerReduction: 0
+  maxHealth: 0
+  regenPerSecond: 0
+  perMissingHealthStep: 0
+  healPercentMax: 0.03
+  lifeSteal: 0
+  lifeStealImmune: 0
+  damageOverTime: 0
+  reflect: 0
+  fatalLeavesHealth: 0
+  alsoTargetLiving: 0
+  perAllySameModel: 0
+  maxCount: 0
+  critChance: 0
+  critDamage: 0
+  critDamageTaken: 0
+  healingTaken: 0
+  damageTakenBlunt: 0
+  damageTakenSharp: 0
+  proficiencyDamage: 0
+  pickupSpeed: 0
+  shieldPercentMax: 0
+  damageSpread: 0
+  targetPreference: 0
+  drawsAggro: 0
+  selfDamagePerSecond: 0
+  selfDamageOnlyAtMaxStacks: 0
+  fatalGraceSeconds: 0
+  immuneToFear: 0
+  stacksResetOnNewTarget: 0
+  showPopup: 0
+  popupText: 
+  popupCooldown: 3

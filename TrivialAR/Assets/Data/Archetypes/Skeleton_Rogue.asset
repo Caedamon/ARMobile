@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb6a05155c6dfc9438082102e82b62d9, type: 3}
   m_Name: Skeleton_Rogue
   m_EditorClassIdentifier: Assembly-CSharp::Fighters.ArchetypeDefinition
+  archetypeId: Skeleton_Rogue
   displayName: Skeleton Rogue
   classification: 1
   modelIds:
@@ -29,3 +30,14 @@ MonoBehaviour:
   - kind: 0
     points: -1
   abilities: []
+  skills:
+  - skill: {fileID: 11400000, guid: d7c70d1b647ae5e4783eb6130e078ee8, type: 2}
+    innate: 1
+  - skill: {fileID: 11400000, guid: 04d6df3b6987cde47ba0fa032feaf9d5, type: 2}
+    innate: 1
+  - skill: {fileID: 11400000, guid: d9003138116228c479320f3f70e5e7f6, type: 2}
+    innate: 0
+  - skill: {fileID: 11400000, guid: 895bc6ef8a7d06c47bf6a6415877ba70, type: 2}
+    innate: 0
+  - skill: {fileID: 11400000, guid: 851ddfbe728440f4b824ee838c0d2ddc, type: 2}
+    innate: 0

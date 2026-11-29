@@ -119,7 +119,7 @@ namespace Combat
             {
                 if (u == null || u == _ai || !u.isActiveAndEnabled || u.IsDead || !MeleeAI.IsHostile(_ai, u)) continue;
                 float dist = (u.transform.position - transform.position).magnitude;
-                float score = dist * (1f + Tune.weakBias * HpFrac(u.GetComponent<FighterBrain>()));
+                float score = dist * (1f + Tune.weakBias * HpFrac(u.GetComponent<FighterBrain>())) * SkillTargetScale(u);
                 if (u == _target) curScore = score;
                 if (score < bestScore) { bestScore = score; best = u; }
             }

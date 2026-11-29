@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23a48df6886e71c41bbd91ed249edca1, type: 3}
+  m_Name: wand_A
+  m_EditorClassIdentifier: Assembly-CSharp::Weaponary.WeaponDefinition
+  displayName: Wand of Mana Conduction
+  weaponClass: 1
+  description: 'A carefully fashioned magical focus intended to assist the controlled
+    passage of Mana. Such implements are valued by Imperial practitioners who regard
+    precision and efficient circulation as essential to the study of magic.
+
+
+    <i>Off-hand
+    weapon: held in the left hand next to a one-handed weapon.</i>'
+  visualPrefab: {fileID: 806771833852327146, guid: 055f048c3f970c2418d7b5d476d69b11, type: 3}
+  offhandVisualPrefab: {fileID: 0}
+  baseDamage: 20
+  damageScalar: 1
+  reach: 0.11
+  attackClips:
+  - {fileID: 4043807988371827432, guid: 96e4fd5c8dba8244ba33fb769a8a3457, type: 3}
+  - {fileID: 5034251128425565466, guid: 96e4fd5c8dba8244ba33fb769a8a3457, type: 3}
+  - {fileID: -8653722278162725603, guid: 96e4fd5c8dba8244ba33fb769a8a3457, type: 3}
+  - {fileID: -929289162156707164, guid: 96e4fd5c8dba8244ba33fb769a8a3457, type: 3}
+  moveset: {fileID: 11400000, guid: 7464a6a50ccb0404791bc68881a0e5e7, type: 2}
+  largeOnly: 0
+  armouryType: Magic, one-handed (off-hand)
+  hideStats: 0
+  mainEuler: {x: 0, y: 0, z: 0}
+  mainOffset: {x: 0, y: 0, z: 0}
+  offhandEuler: {x: 0, y: 0, z: 0}
+  offhandOffset: {x: 0, y: 0, z: 0}

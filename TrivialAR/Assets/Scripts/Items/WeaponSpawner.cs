@@ -23,6 +23,13 @@ namespace Items
         [Header("What can spawn")]
         public List<Entry> table = new List<Entry>();
 
+        [Header("Random loadouts (any weapon with any shield / second weapon)")]
+        [Tooltip("Optional. Made by Tools > Kaiju > Weapons > Create Random Loadouts. When set, this share of the weapons on the floor is a random loadout from the pool.")]
+        public LoadoutPool pool;
+        [Range(0f, 1f)] public float randomChance = 0.85f;
+        [Tooltip("Set by the arena's fighter spawner when a large fighter is in the fight: then some two-handed loadouts come with a one-handed weapon in the other hand (large fighters only).")]
+        public bool giantLoadouts;
+
         [Header("Layout (local meters)")]
         [Min(0)] public int weaponCount = 5;
         public Vector2 areaHalfExtents = new Vector2(0.35f, 0.30f);
@@ -83,6 +90,12 @@ namespace Items
 
         WeaponDefinition Pick(System.Random rng)
         {
+            if (pool != null && pool.HasAnything && rng.NextDouble() < randomChance)
+            {
+                var rolled = pool.Roll(rng, giantLoadouts);
+                if (rolled != null) return rolled;
+            }
+
             float total = 0f;
             foreach (var e in table) if (e.weapon != null && e.weight > 0f) total += e.weight;
             if (total <= 0f) return null;

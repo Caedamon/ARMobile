@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb6a05155c6dfc9438082102e82b62d9, type: 3}
   m_Name: Caveman
   m_EditorClassIdentifier: Assembly-CSharp::Fighters.ArchetypeDefinition
+  archetypeId: Caveman
   displayName: Caveman
   classification: 1
   modelIds:
@@ -31,3 +32,14 @@ MonoBehaviour:
   - kind: 2
     points: -1
   abilities: []
+  skills:
+  - skill: {fileID: 11400000, guid: 9e0b0dda4e0d1bf4cb1118e9ec0d599e, type: 2}
+    innate: 1
+  - skill: {fileID: 11400000, guid: 6a2f1da3af1aced4faadad3e8e6eaca3, type: 2}
+    innate: 1
+  - skill: {fileID: 11400000, guid: e6d7aa2db72929443b8110ee9aed2168, type: 2}
+    innate: 0
+  - skill: {fileID: 11400000, guid: d13951abf1e294444ba11ba57583f415, type: 2}
+    innate: 0
+  - skill: {fileID: 11400000, guid: 2928ad3227c2cc6409e6f8e1db6031a8, type: 2}
+    innate: 0

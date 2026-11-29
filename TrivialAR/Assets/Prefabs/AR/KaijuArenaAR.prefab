@@ -76,6 +76,8 @@ MonoBehaviour:
     weight: 0.6
   - weapon: {fileID: 11400000, guid: 731c81f8c77a80a40ba481bac402f8d9, type: 2}
     weight: 0.6
+  pool: {fileID: 11400000, guid: a3826b2dd2c04064889bf3e5fb7f6f4c, type: 2}
+  randomChance: 0.85
   weaponCount: 5
   areaHalfExtents: {x: 0.35, y: 0.3}
   minSpacing: 0.12
@@ -117,6 +119,7 @@ MonoBehaviour:
   smartFromTier: 2
   normalSmartChance: 0.15
   bossUsesBossAi: 1
+  bossSizeMultiplier: 1.05
   heroAi: 0
   allyAi: 0
   aiTuning:
@@ -158,7 +161,7 @@ MonoBehaviour:
     comboCooldown: 0.08
   arrivalPortals: 1
   arrivalPortalColor: {r: 0.25, g: 0.85, b: 1, a: 1}
-  debugLogs: 1
+  debugLogs: 0
 --- !u!1 &2942112487426208176
 GameObject:
   m_ObjectHideFlags: 0

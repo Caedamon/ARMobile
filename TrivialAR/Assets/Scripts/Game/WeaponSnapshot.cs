@@ -51,7 +51,7 @@ namespace Game
                 }
 
                 float t = tiltDegrees;
-                Lean(main, off != null && !shield ? -t : t);
+                Lean(main, off != null && !shield ? -t : (shield && off == null ? 0f : t));   // a shield on its own stands straight
                 if (off != null) Lean(off, shield ? 0f : t);
 
                 // main at the middle, the second piece to its right

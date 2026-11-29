@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23a48df6886e71c41bbd91ed249edca1, type: 3}
+  m_Name: shield_A
+  m_EditorClassIdentifier: Assembly-CSharp::Weaponary.WeaponDefinition
+  displayName: Battered Militia Shield
+  weaponClass: 3
+  description: 'A worn shield of the sort commonly handed down through local militias.
+    Its accumulated scars tell of battles forgotten by Imperial historians, though
+    not necessarily by those who stood behind it.
+
+
+    <i>Off-hand: carried with
+    a one-handed weapon.</i>'
+  visualPrefab: {fileID: 7429161933975178545, guid: a00d02f6daa69964ca6e82380e00d065, type: 3}
+  offhandVisualPrefab: {fileID: 0}
+  baseDamage: 1
+  damageScalar: 1
+  reach: 0.1
+  attackClips: []
+  moveset: {fileID: 0}
+  largeOnly: 0
+  armouryType: Shield, off-hand
+  hideStats: 1
+  mainEuler: {x: 0, y: 0, z: 0}
+  mainOffset: {x: 0, y: 0, z: 0}
+  offhandEuler: {x: 0, y: 0, z: 0}
+  offhandOffset: {x: 0, y: 0, z: 0}
