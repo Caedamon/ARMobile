@@ -657,6 +657,24 @@ namespace Fighters
             Popup(s);
         }
 
+        /// <summary>
+        /// Puts a timed effect on this fighter that no skill of its own made (a shop scroll). It counts like any other buff: damage dealt / taken,
+        /// health per second and so on are read from the definition. Putting the same definition on again only renews it.
+        /// </summary>
+        public void ApplyTimedEffect(SkillDefinition d, float seconds)
+        {
+            if (d == null) return;
+            AddExternal(d, Mathf.Max(0.1f, seconds), 1f, null);
+        }
+
+        /// <summary>Takes a timed effect added with ApplyTimedEffect off again.</summary>
+        public void RemoveTimedEffect(SkillDefinition d)
+        {
+            if (d == null) return;
+            for (int i = _externals.Count - 1; i >= 0; i--)
+                if (_externals[i].def == d) _externals.RemoveAt(i);
+        }
+
         void AddExternal(SkillDefinition d, float seconds, float mul, SkillRunner source)
         {
             float until = Time.time + seconds;

@@ -1,5 +1,6 @@
 using System;
 using Fighters;
+using UnityEngine;
 
 namespace Game
 {
@@ -30,6 +31,12 @@ namespace Game
         public int bestStreak;
         public string bestStyle = "";    // e.g. "One-handed"
         public int bestStyleLevel;
+
+        // Added with the Scroll of Resurrection. A copy of the whole fighter as he died, so he can come back exactly as he was.
+        // Graves from before this have hasSnapshot = false (they are rebuilt from the numbers above).
+        public bool hasSnapshot;
+        public FighterData snapshot;
+        public bool resurrected;         // a Scroll of Resurrection has been used on this grave (it stays in the Book as history)
 
         public FallenFighter() { }
 
@@ -72,6 +79,21 @@ namespace Game
                 if (lv > best) { best = lv; f.bestStyle = ProgressionRules.StyleLabel(key); }
             }
             f.bestStyleLevel = best;
+
+            // the whole fighter, for the Scroll of Resurrection
+            try
+            {
+                var snap = JsonUtility.FromJson<FighterData>(JsonUtility.ToJson(hero));
+                if (snap.deathHistory == null) snap.deathHistory = new System.Collections.Generic.List<DeathNote>();
+                snap.deathHistory.Add(new DeathNote
+                {
+                    killerName = killer != null ? killer.displayName : "", killerLevel = killer != null ? killer.level : 0,
+                    heroLevel = hero.level, fights = hero.fights, mode = mode
+                });
+                f.snapshot = snap;
+                f.hasSnapshot = true;
+            }
+            catch (Exception) { f.hasSnapshot = false; }
             return f;
         }
 

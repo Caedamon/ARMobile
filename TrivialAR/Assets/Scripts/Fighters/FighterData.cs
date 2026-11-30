@@ -20,6 +20,18 @@ namespace Fighters
         public int rank;
     }
 
+    /// <summary>One death of a hero who came back (kept on the hero, see Resurrection).</summary>
+    [Serializable]
+    public sealed class DeathNote
+    {
+        public string killerName = "";
+        public int killerLevel;
+        public int heroLevel;
+        public int fights;
+        public FightMode mode = FightMode.DeathMatch;
+        public bool resurrected;     // true once a Scroll of Resurrection has brought him back from this death
+    }
+
     /// <summary>
     /// Everything that defines one fighter. Plain serializable class on purpose:
     /// the roster UI, the spawner and the save file (JsonUtility) all use it.
@@ -57,6 +69,10 @@ namespace Fighters
         public int bossesDefeated;
         public int streak;        // victories in a row, back to 0 after any defeat
         public int bestStreak;
+
+        // Resurrection (Scroll of Resurrection). Old saves start with none.
+        public int resurrections;
+        public List<DeathNote> deathHistory = new List<DeathNote>();
 
         // Weapon proficiency (XP per fighting style). Old saves without this simply start empty.
         public List<ProficiencyEntry> proficiency = new List<ProficiencyEntry>();

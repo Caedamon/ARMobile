@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24b88ab108d51e941b0117e2a225e607, type: 3}
+  m_Name: ScrollOfResurrection
+  m_EditorClassIdentifier: Assembly-CSharp::Economy.ShopItemDefinition
+  itemId: scroll_resurrection
+  displayName: Scroll of Resurrection
+  description: Brings a fallen hero back to life with every level, stat, talent and
+    memory he had earned. Use it when you choose a new fighter.
+  icon: {fileID: 0}
+  category: 0
+  sortOrder: 40
+  effect: 1
+  use: 1
+  variants:
+  - offered: 1
+    price: 10000
+    strength: 0
+    durationSeconds: 0
+  - offered: 0
+    price: 0
+    strength: 0
+    durationSeconds: 0
+  - offered: 0
+    price: 0
+    strength: 0
+    durationSeconds: 0

@@ -1,0 +1,45 @@
+// File: Assets/Scripts/Economy/ShopSkin.cs
+using UnityEngine;
+
+namespace Economy
+{
+    /// <summary>
+    /// The pictures the shop screens are drawn with (Assets/Resources/ShopSkin.asset, filled by Tools > Kaiju > Shop > Set Up Shop from the
+    /// Citadel RPG GUI folder). Swap any sprite here to restyle the shop. A sprite left empty is drawn as a plain coloured box, so the shop still works.
+    /// </summary>
+    [CreateAssetMenu(fileName = "ShopSkin", menuName = "Kaiju/Shop Skin")]
+    public sealed class ShopSkin : ScriptableObject
+    {
+        [Header("Window")]
+        [Tooltip("The big ornate window (merchant_box_merge2). Drawn at 2x.")]
+        public Sprite frame;
+        public Sprite closeNormal, closePressed;
+        [Tooltip("Dark box behind one list entry.")]
+        public Sprite row;
+        [Tooltip("Square frame around an item picture.")]
+        public Sprite slot;
+
+        [Header("Buttons (red)")]
+        public Sprite buttonNormal, buttonPressed, buttonDisabled;
+        public Sprite buttonWideNormal, buttonWidePressed, buttonWideDisabled;
+
+        [Header("Tabs and quality chips")]
+        public Sprite tabNormal, tabSelected;
+
+        [Header("Gold")]
+        public Sprite goldBar;
+        public Sprite coin;
+
+        [Header("Questions")]
+        [Tooltip("The 'Are you sure?' box.")]
+        public Sprite dialog;
+
+        [Header("Colours")]
+        public Color ink = new Color(0.16f, 0.10f, 0.05f, 1f);
+        public Color text = new Color(0.92f, 0.90f, 0.84f, 1f);
+        public Color mutedText = new Color(0.66f, 0.64f, 0.58f, 1f);
+        public Color gold = new Color(1f, 0.82f, 0.25f, 1f);
+        public Color good = new Color(0.55f, 0.90f, 0.45f, 1f);
+        public Color bad = new Color(1f, 0.45f, 0.35f, 1f);
+    }
+}

@@ -14,7 +14,7 @@ namespace Game
     /// The game loop:  Title -> (place on table) -> Roster (pick 1 of 3) -> Hub -> Fight Schedule (pick 1 of 3, three times, then a finale) -> Fight -> Result -> Hub / Roster.
     /// Put on one object in the scene (Tools > Kaiju > Game > Setup Game Flow does this).
     /// </summary>
-    public sealed class GameController : MonoBehaviour
+    public sealed partial class GameController : MonoBehaviour
     {
         [Header("Assigned by the setup tool")]
         public FighterCatalog catalog;
@@ -177,6 +177,8 @@ namespace Game
             // The fight HUD lives on the scene's root Canvas (BattleUIManager sits on it).
             var battleUi = FindFirstObjectByType<global::UI.BattleUIManager>();
             if (battleUi != null) _hudCanvas = battleUi.GetComponentInParent<Canvas>();
+
+            ShopInit();   // the shop screens (GameController.Shop.cs)
         }
 
         void Start()
@@ -217,6 +219,7 @@ namespace Game
 
         void OnDestroy()
         {
+            ShopShutdown();
             if (_ui == null) return;
             _ui.ContinueClicked -= OnContinue;
             _ui.NewGameClicked -= OnNewGame;
@@ -271,8 +274,11 @@ namespace Game
             _placer.ClearStage();
 
             _save = SaveSystem.Load();
-            bool canContinue = _save != null && _save.hasFighter && _save.fighter != null;
-            string label = canContinue ? "Continue  (" + _save.fighter.displayName + ")" : "Continue";
+            bool hasHero = _save != null && _save.hasFighter && _save.fighter != null;
+            // After the hero has died the graves are still in the save: Continue goes to the fighter selection (where a Scroll of Resurrection can be used).
+            bool hasGraves = _save != null && _save.fallen != null && _save.fallen.Count > 0;
+            bool canContinue = hasHero || hasGraves;
+            string label = hasHero ? "Continue  (" + _save.fighter.displayName + ")" : (canContinue ? "Continue  (new fighter)" : "Continue");
             _ui.ShowTitle(titleOverride, canContinue, label);
         }
 
@@ -282,6 +288,7 @@ namespace Game
             SaveSystem.Delete();
             if (newGameResetsCodex) { _codex = new CodexProgress(); CodexStore.Save(_codex); }
             _save = new SaveData();
+            ShopOnNewGame();
             FighterSession.PlayerFighter = null;
             BeginPlacing();
         }
@@ -289,9 +296,11 @@ namespace Game
         void OnContinue()
         {
             if (_state != GameState.Title) return;
-            if (_save == null || !_save.hasFighter) return;
-            FighterSession.PlayerFighter = _save.fighter;
-            CodexRecruitHero();
+            bool hasHero = _save != null && _save.hasFighter && _save.fighter != null;
+            bool hasGraves = _save != null && _save.fallen != null && _save.fallen.Count > 0;
+            if (!hasHero && !hasGraves) return;
+            FighterSession.PlayerFighter = hasHero ? _save.fighter : null;   // no hero: the selection screen comes up
+            if (hasHero) CodexRecruitHero();
             BeginPlacing();
         }
 
@@ -574,7 +583,7 @@ namespace Game
             if (_state != GameState.Hub) return;
             _fromSchedule = false;
             _card = null;
-            EnterFight(FightMode.DeathMatch);
+            BeginFight(FightMode.DeathMatch);
         }
 
         // A duel is a death match where nobody dies: the loser kneels, and you keep your fighter.
@@ -583,7 +592,7 @@ namespace Game
             if (_state != GameState.Hub) return;
             _fromSchedule = false;
             _card = null;
-            EnterFight(FightMode.Duel);
+            BeginFight(FightMode.Duel);
         }
 
         // ------------------------------------------------------------------ Hero pages (stat points are placed in the Book)
@@ -820,7 +829,7 @@ namespace Game
             _card = card;
             FighterSession.EnemyFighter = card.IsGroup ? null : card.enemy;   // the arena uses this opponent instead of rolling a random one
             if (debugLogs) Debug.Log("[Game] Schedule pick: " + card.mode + " vs " + card.enemy.Summary() + (card.IsGroup ? "  (+" + (card.foes.Count - 1) + " more, " + card.allies.Count + " allies)" : ""));
-            EnterFight(card.mode, card);
+            BeginFight(card.mode, card);
         }
 
         // XP a win on this card would give (the same numbers the result screen uses).
@@ -902,6 +911,7 @@ namespace Game
                 if (f != null && f.Data != null && (toughest == null || toughest.Data == null || f.Data.level * 2 + f.Data.VisibleTotal > toughest.Data.level * 2 + toughest.Data.VisibleTotal)) toughest = f;
             _lastEnemy = toughest != null ? toughest.Data : null;
             CodexOnFightStart();
+            ShopOnFightStart();   // the picked scrolls are used up and take effect
 
             if (mode == FightMode.Boss && bossIntro && _arena.Foes[0] != null)
                 StartBossIntro(_arena.Foes[0]);
@@ -1080,6 +1090,7 @@ namespace Game
             var fighter = FighterSession.PlayerFighter;
             if (_save == null) _save = new SaveData();
             fighter.fights++;
+            ShopOnFightEnd(fighter, playerWon, heroFell);   // scroll effects come off; the fight pays Gold (_goldLine)
 
             if (_mode == FightMode.Duel)
             {
@@ -1100,7 +1111,7 @@ namespace Game
                 ShowFighterStage(fighter);
                 _resultToHub = true;
                 _ui.ShowResult("DEFEATED", new Color(1f, 0.6f, 0.25f),
-                               fighter.displayName + " fell in battle,\nbut the team won the day!\n\nThe schedule starts over from fight 1.\n" + fighter.displayName + " keeps everything earned so far." + CodexNewsSuffix(),
+                               fighter.displayName + " fell in battle,\nbut the team won the day!\n\nThe schedule starts over from fight 1.\n" + fighter.displayName + " keeps everything earned so far." + CodexNewsSuffix() + GoldSuffix(),
                                "Continue");
             }
             else if (playerWon)
@@ -1139,6 +1150,7 @@ namespace Game
                     extra = RunProgressLine();
                 }
                 extra = JoinLines(extra, CodexOnVictory(fighter));   // knowledge fragments for the defeated opponents and for playing as your archetype
+                extra = JoinLines(extra, _goldLine);
 
                 _save.hasFighter = true;
                 _save.fighter = fighter;
@@ -1154,7 +1166,7 @@ namespace Game
                 ShowFighterStage(fighter);
                 _resultToHub = true;
                 _ui.ShowResult("DEFEATED", new Color(1f, 0.6f, 0.25f),
-                               fighter.displayName + " was left for dead...\nbut survived!" + CodexNewsSuffix(), "Continue");
+                               fighter.displayName + " was left for dead...\nbut survived!" + CodexNewsSuffix() + GoldSuffix(), "Continue");
             }
             else
             {
@@ -1180,7 +1192,7 @@ namespace Game
 
                 _resultToHub = false;
                 _ui.ShowResult("FALLEN", new Color(0.92f, 0.30f, 0.30f),
-                               fallen.displayName + " has fallen.\nLevel " + fallen.level + "  -  " + fallen.wins + " win" + (fallen.wins == 1 ? "" : "s"),
+                               fallen.displayName + " has fallen.\nLevel " + fallen.level + "  -  " + fallen.wins + " win" + (fallen.wins == 1 ? "" : "s") + GoldSuffix(),
                                "Choose a new fighter");
             }
         }
@@ -1198,6 +1210,7 @@ namespace Game
             AdvanceRun(fighter);   // a finished duel counts as a schedule fight, won or lost
             string runLine = RunProgressLine();
             runLine = JoinLines(runLine, playerWon ? CodexOnVictory(fighter) : CodexNewsOnly());
+            runLine = JoinLines(runLine, _goldLine);
 
             _save.hasFighter = true;
             _save.fighter = fighter;

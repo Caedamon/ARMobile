@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f2d368938fbc194dbae34c7aabfd250, type: 3}
+  m_Name: ShopConfig
+  m_EditorClassIdentifier: Assembly-CSharp::Economy.ShopConfig
+  catalog:
+  - {fileID: 11400000, guid: 5e841097ecf5ebf4fa1074990490413e, type: 2}
+  - {fileID: 11400000, guid: 29946eff213e7af4cb62a5804268a141, type: 2}
+  - {fileID: 11400000, guid: 66ec1b3953bf45841981c381cb6cdf8d, type: 2}
+  - {fileID: 11400000, guid: 7e4502f3db529e34a881f24d9ff1ef92, type: 2}
+  skin: {fileID: 11400000, guid: 274698372da12374d85a8bb713085129, type: 2}
+  startingGold: 0
+  maxGold: 999999999
+  maxStack: 99
+  confirmAbovePrice: 1000
+  baseGold: 40
+  goldPerEnemyLevel: 6
+  tierMultiplier:
+  - 0.6
+  - 1
+  - 1.5
+  - 2.5
+  levelGapStep: 0.1
+  deathMatchFactor: 1
+  duelWinFactor: 0.4
+  duelLossFactor: 0.1
+  bossFactor: 3
+  groupPerFoeFactor: 0.7
+  lastHeroPerFoeFactor: 0.6
+  defeatFactor: 0.25
+  heroFellFactor: 0.5
