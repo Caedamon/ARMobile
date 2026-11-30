@@ -26,6 +26,10 @@ namespace Weaponary
             public GameObject ownOffhandPrefab;
             [Tooltip("Never put this one in the left hand.")]
             public bool noOffhand;
+            [Tooltip("Only ever held in the LEFT hand (wands). It is never the main-hand weapon.")]
+            public bool leftHandOnly;
+            [Tooltip("A boss weapon (the Large sword and Large shield): never in the ordinary loadouts. Only a Boss that is also a large fighter can pick it up, see RollBoss.")]
+            public bool bossOnly;
             [Tooltip("The name was set by hand (Tools > Kaiju > Book > Import Weapon Texts, or typed here): Create Random Loadouts leaves it alone.")]
             public bool nameLocked;
             [Tooltip("Always carried in BOTH hands (fist weapons). Uses its own left-hand twin if it has one, else the same model again.")]
@@ -70,12 +74,37 @@ namespace Weaponary
 
         bool _warned;
 
-        public bool HasAnything { get { return oneHand.Count > 0 || twoHand.Count > 0; } }
+        public bool HasAnything { get { return Normal(oneHand) > 0 || Normal(twoHand) > 0; } }
+
+        /// <summary>True when the pool holds boss weapons (so a Boss fight has something special to put on the floor).</summary>
+        public bool HasBossGear { get { return Boss(twoHand) > 0 || Boss(shields) > 0; } }
+
+        static int Normal(List<Part> list)
+        {
+            int n = 0;
+            foreach (var p in list) if (p != null && p.prefab != null && !p.bossOnly) n++;
+            return n;
+        }
+
+        static int Boss(List<Part> list)
+        {
+            int n = 0;
+            foreach (var p in list) if (p != null && p.prefab != null && p.bossOnly) n++;
+            return n;
+        }
+
+        // a random part that is not a boss weapon
+        static Part PickNormal(List<Part> list, System.Random rng)
+        {
+            var ok = new List<Part>();
+            foreach (var p in list) if (p != null && p.prefab != null && !p.bossOnly) ok.Add(p);
+            return ok.Count > 0 ? Pick(ok, rng) : null;
+        }
 
         /// <summary>A new loadout (a runtime-only weapon definition), or null when the pool is empty.</summary>
         public WeaponDefinition Roll(System.Random rng, bool allowGiant = false)
         {
-            bool two = twoHand.Count > 0 && (oneHand.Count == 0 || rng.NextDouble() < twoHandChance);
+            bool two = Normal(twoHand) > 0 && (Normal(oneHand) == 0 || rng.NextDouble() < twoHandChance);
             if (two)
             {
                 if (allowGiant && rng.NextDouble() < giantChance)
@@ -83,15 +112,15 @@ namespace Weaponary
                     var giant = RollGiant(rng);
                     if (giant != null) return giant;
                 }
-                return Make(Pick(twoHand, rng), null, WeaponClass.TwoHand);
+                return Make(PickNormal(twoHand, rng), null, WeaponClass.TwoHand);
             }
-            if (oneHand.Count == 0) return null;
+            if (Normal(oneHand) == 0) return null;
 
-            var main = Pick(oneHand, rng);
+            var main = PickMain(true, rng) ?? PickNormal(oneHand, rng);
             if (main.alwaysPaired) return Make(main, Twin(main), WeaponClass.DualOneHand);
             double r = rng.NextDouble();
-            if (r < shieldChance && shields.Count > 0)
-                return Make(main, Pick(shields, rng), WeaponClass.OneHandAndShield);
+            if (r < shieldChance && Normal(shields) > 0)
+                return Make(main, PickNormal(shields, rng), WeaponClass.OneHandAndShield);
 
             if (r < shieldChance + dualChance)
             {
@@ -110,13 +139,13 @@ namespace Weaponary
             switch (cls)
             {
                 case WeaponClass.TwoHand:
-                    if (twoHand.Count > 0) return Make(Pick(twoHand, rng), null, WeaponClass.TwoHand);
+                    if (Normal(twoHand) > 0) return Make(PickNormal(twoHand, rng), null, WeaponClass.TwoHand);
                     break;
                 case WeaponClass.OneHandAndShield:
                 case WeaponClass.ShieldOnly:
                 {
                     var main = PickMain(false, rng);
-                    if (main != null && shields.Count > 0) return Make(main, Pick(shields, rng), WeaponClass.OneHandAndShield);
+                    if (main != null && Normal(shields) > 0) return Make(main, PickNormal(shields, rng), WeaponClass.OneHandAndShield);
                     break;
                 }
                 case WeaponClass.DualOneHand:
@@ -146,9 +175,9 @@ namespace Weaponary
         public WeaponDefinition RollGiant(System.Random rng)
         {
             var big = new List<Part>();
-            foreach (var p in twoHand) if (p != null && p.prefab != null && !p.isMagic) big.Add(p);
+            foreach (var p in twoHand) if (p != null && p.prefab != null && !p.isMagic && !p.bossOnly) big.Add(p);
             var small = new List<Part>();
-            foreach (var p in oneHand) if (p != null && p.prefab != null && !p.isMagic && !p.alwaysPaired) small.Add(p);
+            foreach (var p in oneHand) if (p != null && p.prefab != null && !p.isMagic && !p.alwaysPaired && !p.bossOnly) small.Add(p);
             if (big.Count == 0 || small.Count == 0) return null;
 
             var main = Pick(big, rng);
@@ -161,11 +190,34 @@ namespace Weaponary
             return def;
         }
 
+        /// <summary>
+        /// The gear of a Boss that is also a large fighter: the Large two-handed sword on its own, or an ordinary one-handed weapon with the Large
+        /// shield. Marked largeOnly and bossOnly, so nobody else can pick it up. Null when the pool has no boss weapons.
+        /// </summary>
+        public WeaponDefinition RollBoss(System.Random rng)
+        {
+            var bigTwo = new List<Part>();
+            foreach (var p in twoHand) if (p != null && p.prefab != null && p.bossOnly) bigTwo.Add(p);
+            var bigShields = new List<Part>();
+            foreach (var p in shields) if (p != null && p.prefab != null && p.bossOnly) bigShields.Add(p);
+            if (bigTwo.Count == 0 && bigShields.Count == 0) return null;
+
+            WeaponDefinition def = null;
+            if (bigShields.Count > 0 && (bigTwo.Count == 0 || rng.NextDouble() < 0.5))
+            {
+                var main = PickMain(false, rng);
+                if (main != null) def = Make(main, Pick(bigShields, rng), WeaponClass.OneHandAndShield);
+            }
+            if (def == null && bigTwo.Count > 0) def = Make(Pick(bigTwo, rng), null, WeaponClass.TwoHand);
+            if (def != null) { def.largeOnly = true; def.bossOnly = true; }
+            return def;
+        }
+
         // a main-hand weapon; fist weapons only when a pair is wanted
         Part PickMain(bool allowPaired, System.Random rng)
         {
             var list = new List<Part>();
-            foreach (var p in oneHand) if (p != null && p.prefab != null && (allowPaired || !p.alwaysPaired)) list.Add(p);
+            foreach (var p in oneHand) if (p != null && p.prefab != null && !p.leftHandOnly && !p.bossOnly && (allowPaired || !p.alwaysPaired)) list.Add(p);
             return list.Count > 0 ? Pick(list, rng) : null;
         }
 
@@ -182,13 +234,14 @@ namespace Weaponary
         // what goes in the left hand of a dual-wielder: a book (wand), its own twin, or another left-hand weapon
         Part PickSecond(Part main, System.Random rng)
         {
-            if (main.isMagic && books.Count > 0 && rng.NextDouble() < bookChance) return Pick(books, rng);
             if (main.ownOffhandPrefab != null && rng.NextDouble() < matchingPairChance)
                 return new Part { name = main.name, prefab = main.ownOffhandPrefab, damage = main.damage, offhandEuler = main.offhandEuler, offhandOffset = main.offhandOffset };
             var candidates = new List<Part>();
             foreach (var p in offhandOnly) if (p.prefab != null && !p.noOffhand) candidates.Add(p);
+            foreach (var p in oneHand) if (p != main && p.leftHandOnly && p.prefab != null) candidates.Add(p);       // wands
+            foreach (var p in books) if (p != null && p.prefab != null) candidates.Add(p);                            // books
             if (anyWeaponInLeftHand || candidates.Count == 0)
-                foreach (var p in oneHand) if (p != main && !p.noOffhand && p.prefab != null) candidates.Add(p);
+                foreach (var p in oneHand) if (p != main && !p.noOffhand && !p.leftHandOnly && p.prefab != null) candidates.Add(p);
             return candidates.Count > 0 ? Pick(candidates, rng) : null;
         }
 
@@ -212,7 +265,12 @@ namespace Weaponary
                 def.offhandVisualPrefab = off.prefab;
                 def.offhandEuler = off.offhandEuler;
                 def.offhandOffset = off.offhandOffset;
-                dmg = cls == WeaponClass.OneHandAndShield ? dmg * shieldDamageFactor : dmg + off.damage * offhandDamageShare;
+                if (cls == WeaponClass.OneHandAndShield) dmg *= shieldDamageFactor;
+                else
+                {
+                    def.offhandDamagePart = off.damage * offhandDamageShare;      // the left-hand weapon's share of the damage (its quality scales just this)
+                    dmg += def.offhandDamagePart;
+                }
             }
             def.baseDamage = dmg;
 

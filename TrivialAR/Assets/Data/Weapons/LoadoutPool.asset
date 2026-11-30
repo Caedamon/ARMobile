@@ -20,6 +20,8 @@ MonoBehaviour:
     isMagic: 1
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 1
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
@@ -34,6 +36,8 @@ MonoBehaviour:
     isMagic: 0
     ownOffhandPrefab: {fileID: 6176598138836422550, guid: 98adc2cac0f546146a3af1c6cae5e2ee, type: 3}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
@@ -48,6 +52,8 @@ MonoBehaviour:
     isMagic: 0
     ownOffhandPrefab: {fileID: 4644935404378358418, guid: d66f4a80de831f04592b1342140bc623, type: 3}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
@@ -62,6 +68,8 @@ MonoBehaviour:
     isMagic: 0
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
@@ -76,6 +84,8 @@ MonoBehaviour:
     isMagic: 0
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
@@ -90,20 +100,8 @@ MonoBehaviour:
     isMagic: 0
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
-    nameLocked: 1
-    alwaysPaired: 0
-    template: {fileID: 0}
-    mainEuler: {x: 0, y: 0, z: 0}
-    mainOffset: {x: 0, y: 0, z: 0}
-    offhandEuler: {x: 0, y: 0, z: 0}
-    offhandOffset: {x: 0, y: 0, z: 0}
-  - name: Crude Wooden Club
-    prefab: {fileID: 4994951244829932142, guid: 17ef20d9ef42f85468d9ce3907205c5a, type: 3}
-    damage: 29
-    reach: 0.11
-    isMagic: 0
-    ownOffhandPrefab: {fileID: 0}
-    noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
@@ -118,6 +116,8 @@ MonoBehaviour:
     isMagic: 0
     ownOffhandPrefab: {fileID: 8700410827338283574, guid: 509d5f8add907034f9ced8e08be4362a, type: 3}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
@@ -132,6 +132,8 @@ MonoBehaviour:
     isMagic: 0
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
@@ -146,6 +148,8 @@ MonoBehaviour:
     isMagic: 0
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
@@ -160,6 +164,8 @@ MonoBehaviour:
     isMagic: 0
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
@@ -174,6 +180,8 @@ MonoBehaviour:
     isMagic: 0
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
@@ -188,6 +196,8 @@ MonoBehaviour:
     isMagic: 0
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
@@ -202,6 +212,8 @@ MonoBehaviour:
     isMagic: 0
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
@@ -216,6 +228,8 @@ MonoBehaviour:
     isMagic: 0
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
@@ -230,6 +244,8 @@ MonoBehaviour:
     isMagic: 1
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 1
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
@@ -244,6 +260,8 @@ MonoBehaviour:
     isMagic: 1
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 1
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
@@ -258,20 +276,8 @@ MonoBehaviour:
     isMagic: 0
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
-    nameLocked: 1
-    alwaysPaired: 0
-    template: {fileID: 0}
-    mainEuler: {x: 0, y: 0, z: 0}
-    mainOffset: {x: 0, y: 0, z: 0}
-    offhandEuler: {x: 0, y: 0, z: 0}
-    offhandOffset: {x: 0, y: 0, z: 0}
-  - name: Steel War Axe
-    prefab: {fileID: 4520243411405831994, guid: cbe4060b577b8c04fb07f9811c48d3a2, type: 3}
-    damage: 28
-    reach: 0.11
-    isMagic: 0
-    ownOffhandPrefab: {fileID: 0}
-    noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
@@ -286,6 +292,8 @@ MonoBehaviour:
     isMagic: 0
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
@@ -300,6 +308,8 @@ MonoBehaviour:
     isMagic: 0
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
@@ -314,6 +324,8 @@ MonoBehaviour:
     isMagic: 0
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
@@ -328,6 +340,8 @@ MonoBehaviour:
     isMagic: 0
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
@@ -342,6 +356,8 @@ MonoBehaviour:
     isMagic: 0
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
@@ -356,6 +372,8 @@ MonoBehaviour:
     isMagic: 0
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
@@ -370,6 +388,8 @@ MonoBehaviour:
     isMagic: 0
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
@@ -384,6 +404,8 @@ MonoBehaviour:
     isMagic: 0
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
@@ -398,13 +420,15 @@ MonoBehaviour:
     isMagic: 0
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
-    mainEuler: {x: 0, y: 0, z: 180}
-    mainOffset: {x: 0, y: 0, z: 0.065}
-    offhandEuler: {x: 0, y: 0, z: 180}
-    offhandOffset: {x: 0, y: 0, z: 0.065}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
   - name: Beastfang Gauntlets
     prefab: {fileID: 3637924109059592846, guid: 801af3f97ae769c4b8de8bc263bf8c41, type: 3}
     damage: 24
@@ -412,13 +436,15 @@ MonoBehaviour:
     isMagic: 0
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
-    mainEuler: {x: 0, y: 0, z: 180}
-    mainOffset: {x: 0, y: 0, z: 0.065}
-    offhandEuler: {x: 0, y: 0, z: 180}
-    offhandOffset: {x: 0, y: 0, z: 0.065}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
   - name: Spiritforged Talons
     prefab: {fileID: 5201144084541542331, guid: 00dc0f9d1f3a4ff4f8aa6103261a1cb7, type: 3}
     damage: 24
@@ -426,13 +452,15 @@ MonoBehaviour:
     isMagic: 0
     ownOffhandPrefab: {fileID: 1639044527941405123, guid: bcdf2744263a83a46b8bc7ce42ec4432, type: 3}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
-    mainEuler: {x: 0, y: 0, z: 180}
-    mainOffset: {x: 0, y: 0, z: 0.065}
-    offhandEuler: {x: 0, y: 0, z: 180}
-    offhandOffset: {x: 0, y: 0, z: 0.065}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
   twoHand:
   - name: Apprentice's Staff
     prefab: {fileID: 2638740154052299837, guid: 22be9dc2ed5e7674799ce986358c45c1, type: 3}
@@ -441,6 +469,8 @@ MonoBehaviour:
     isMagic: 1
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
@@ -455,6 +485,8 @@ MonoBehaviour:
     isMagic: 1
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
@@ -469,6 +501,8 @@ MonoBehaviour:
     isMagic: 0
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
@@ -483,6 +517,8 @@ MonoBehaviour:
     isMagic: 0
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
@@ -497,6 +533,8 @@ MonoBehaviour:
     isMagic: 0
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 1
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
@@ -511,6 +549,8 @@ MonoBehaviour:
     isMagic: 0
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 11400000, guid: 038d20084a8d0654b846630bcf1652d6, type: 2}
@@ -525,6 +565,8 @@ MonoBehaviour:
     isMagic: 0
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
@@ -539,6 +581,8 @@ MonoBehaviour:
     isMagic: 1
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
@@ -553,6 +597,8 @@ MonoBehaviour:
     isMagic: 1
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
@@ -567,6 +613,8 @@ MonoBehaviour:
     isMagic: 1
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
@@ -581,6 +629,8 @@ MonoBehaviour:
     isMagic: 1
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
@@ -595,6 +645,8 @@ MonoBehaviour:
     isMagic: 0
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 11400000, guid: 038d20084a8d0654b846630bcf1652d6, type: 2}
@@ -609,6 +661,8 @@ MonoBehaviour:
     isMagic: 0
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
@@ -623,6 +677,8 @@ MonoBehaviour:
     isMagic: 0
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
@@ -637,6 +693,8 @@ MonoBehaviour:
     isMagic: 0
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
@@ -651,6 +709,8 @@ MonoBehaviour:
     isMagic: 0
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
@@ -665,6 +725,8 @@ MonoBehaviour:
     isMagic: 0
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
@@ -679,6 +741,8 @@ MonoBehaviour:
     isMagic: 0
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 11400000, guid: 038d20084a8d0654b846630bcf1652d6, type: 2}
@@ -693,6 +757,8 @@ MonoBehaviour:
     isMagic: 0
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 11400000, guid: 038d20084a8d0654b846630bcf1652d6, type: 2}
@@ -707,6 +773,8 @@ MonoBehaviour:
     isMagic: 0
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
@@ -721,6 +789,8 @@ MonoBehaviour:
     isMagic: 0
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
@@ -735,6 +805,40 @@ MonoBehaviour:
     isMagic: 0
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Steel War Axe
+    prefab: {fileID: 4520243411405831994, guid: cbe4060b577b8c04fb07f9811c48d3a2, type: 3}
+    damage: 45
+    reach: 0.14
+    isMagic: 0
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
+    nameLocked: 1
+    alwaysPaired: 0
+    template: {fileID: 0}
+    mainEuler: {x: 0, y: 0, z: 0}
+    mainOffset: {x: 0, y: 0, z: 0}
+    offhandEuler: {x: 0, y: 0, z: 0}
+    offhandOffset: {x: 0, y: 0, z: 0}
+  - name: Crude Wooden Club
+    prefab: {fileID: 4994951244829932142, guid: 17ef20d9ef42f85468d9ce3907205c5a, type: 3}
+    damage: 46
+    reach: 0.14
+    isMagic: 0
+    ownOffhandPrefab: {fileID: 0}
+    noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
@@ -750,6 +854,8 @@ MonoBehaviour:
     isMagic: 0
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
@@ -764,6 +870,8 @@ MonoBehaviour:
     isMagic: 0
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
@@ -778,6 +886,8 @@ MonoBehaviour:
     isMagic: 0
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
@@ -792,6 +902,8 @@ MonoBehaviour:
     isMagic: 0
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 1
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
@@ -806,6 +918,8 @@ MonoBehaviour:
     isMagic: 0
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
@@ -820,6 +934,8 @@ MonoBehaviour:
     isMagic: 0
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
@@ -834,6 +950,8 @@ MonoBehaviour:
     isMagic: 0
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
@@ -848,6 +966,8 @@ MonoBehaviour:
     isMagic: 0
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 11400000, guid: 038d20084a8d0654b846630bcf1652d6, type: 2}
@@ -862,6 +982,8 @@ MonoBehaviour:
     isMagic: 0
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
@@ -876,6 +998,8 @@ MonoBehaviour:
     isMagic: 0
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
@@ -890,6 +1014,8 @@ MonoBehaviour:
     isMagic: 0
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
@@ -904,6 +1030,8 @@ MonoBehaviour:
     isMagic: 0
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
@@ -919,6 +1047,8 @@ MonoBehaviour:
     isMagic: 1
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
@@ -933,6 +1063,8 @@ MonoBehaviour:
     isMagic: 1
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
@@ -948,6 +1080,8 @@ MonoBehaviour:
     isMagic: 0
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
@@ -962,6 +1096,8 @@ MonoBehaviour:
     isMagic: 0
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
@@ -976,6 +1112,8 @@ MonoBehaviour:
     isMagic: 0
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
@@ -990,6 +1128,8 @@ MonoBehaviour:
     isMagic: 0
     ownOffhandPrefab: {fileID: 0}
     noOffhand: 0
+    leftHandOnly: 0
+    bossOnly: 0
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
@@ -997,7 +1137,7 @@ MonoBehaviour:
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
     offhandOffset: {x: 0, y: 0, z: 0}
-  anyWeaponInLeftHand: 0
+  anyWeaponInLeftHand: 1
   twoHandChance: 0.22
   shieldChance: 0.35
   dualChance: 0.2

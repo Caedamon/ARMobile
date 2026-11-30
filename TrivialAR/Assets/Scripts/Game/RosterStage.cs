@@ -38,6 +38,18 @@ namespace Game
         [Tooltip("Empty space between the top of the head and the bottom of the name label (fighter-local units). Bigger = higher.")]
         [SerializeField] float nameplateGap = 0.15f;
 
+        [Header("Standing poses (the idle of a fighter on the table, by what he holds)")]
+        [Tooltip("The Animation Pack of the arena. Empty = found in the scene (the arena's fighter spawner has it).")]
+        [SerializeField] AnimationPack animationPack;
+        [Tooltip("Two-handed weapons: the two-handed stance from the pack (both hands on the weapon). Tick off to use the normal idle.")]
+        [SerializeField] bool twoHandStance = true;
+        [Tooltip("Sword + shield and dual wield: the raised-guard stance (the unarmed combat idle from the pack, both arms up and apart), so the weapons do not cross each other. Tick off to use the normal idle. Or drag your own clips onto the two fields below.")]
+        [SerializeField] bool guardStance = true;
+        [Tooltip("Your own idle clip for a fighter with a shield (overrides the guard stance). Empty = guard stance.")]
+        [SerializeField] AnimationClip shieldIdle;
+        [Tooltip("Your own idle clip for a dual-wielding fighter (overrides the guard stance). Empty = guard stance.")]
+        [SerializeField] AnimationClip dualIdle;
+
         Vector3 FrontPos { get { return frontSlot != null ? frontSlot.localPosition : DefaultFront; } }
 
         FighterCatalog _catalog;
@@ -137,12 +149,71 @@ namespace Game
 
             var def = PickShowcaseWeapon(d);
             var holder = go.GetComponent<WeaponHolder>();
-            if (def != null && holder != null) holder.Equip(def);
+            if (def != null && holder != null) { holder.Equip(def); ApplyStance(go, def); }
 
             var plate = go.AddComponent<FighterNameplate>();
             plate.gapAboveHead = nameplateGap;
             plate.Build(d);
             return go;
+        }
+
+        // ------------------------------------------------------------------ standing pose
+        // The arena swaps the idle clip by what the fighter holds (FighterAnimation); the table puppets have no such component, so they all stood in the
+        // one-handed idle: a greatsword hung beside the body and a shield or second weapon crossed the first. The pose is chosen here instead.
+        AnimationPack _pack;
+        bool _packSearched;
+
+        AnimationPack Pack()
+        {
+            if (animationPack != null) return animationPack;
+            if (!_packSearched)
+            {
+                _packSearched = true;
+                var spawner = FindFirstObjectByType<ArenaFighterSpawner>(FindObjectsInactive.Include);
+                if (spawner != null) _pack = spawner.animationPack;
+            }
+            return _pack;
+        }
+
+        void ApplyStance(GameObject go, WeaponDefinition def)
+        {
+            var pack = Pack();
+            var anim = go.GetComponent<Animator>();
+            if (pack == null || anim == null || pack.idleOriginal == null || def == null) return;
+
+            AnimationClip clip = null;
+            switch (def.weaponClass)
+            {
+                case WeaponClass.TwoHand:
+                    if (twoHandStance) clip = pack.idleTwoHand;
+                    break;
+                case WeaponClass.OneHandAndShield:
+                case WeaponClass.ShieldOnly:
+                    clip = shieldIdle != null ? shieldIdle : (guardStance ? pack.idleUnarmed : null);
+                    break;
+                case WeaponClass.DualOneHand:
+                    // a large fighter's two-handed weapon with a one-handed one in the other hand is a "dual" loadout that swings like a two-hander
+                    if (def.largeOnly && twoHandStance && pack.idleTwoHand != null) clip = pack.idleTwoHand;
+                    else clip = dualIdle != null ? dualIdle : (guardStance ? pack.idleUnarmed : null);
+                    break;
+            }
+            if (clip == null) return;
+
+            var rac = anim.runtimeAnimatorController;
+            if (rac == null) return;
+            // each puppet gets its own override controller (the one on the prefab is shared by every fighter)
+            AnimatorOverrideController aoc;
+            var existing = rac as AnimatorOverrideController;
+            if (existing != null)
+            {
+                aoc = new AnimatorOverrideController(existing.runtimeAnimatorController);
+                var pairs = new List<KeyValuePair<AnimationClip, AnimationClip>>();
+                existing.GetOverrides(pairs);
+                aoc.ApplyOverrides(pairs);
+            }
+            else aoc = new AnimatorOverrideController(rac);
+            aoc[pack.idleOriginal] = clip;
+            anim.runtimeAnimatorController = aoc;
         }
 
         // Display only: no AI, no movement, no physics. (BattleManager ignores disabled units.)

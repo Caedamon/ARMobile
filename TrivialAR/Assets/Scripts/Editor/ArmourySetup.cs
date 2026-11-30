@@ -146,6 +146,13 @@ namespace KaijuTools
             def.reach = Mathf.Max(0.01f, p.reach);
             def.hideStats = e.group == Group.Shield || e.book;
             def.armouryType = TypeLine(e);
+            def.largeOnly = p.bossOnly;
+            def.bossOnly = p.bossOnly;
+            if (p.bossOnly)
+            {
+                string baseType = !string.IsNullOrEmpty(def.armouryType) ? def.armouryType : Game.WeaponInfoPageView.ClassLabel(def.weaponClass);
+                def.armouryType = baseType + ", boss weapon";
+            }
 
             switch (e.group)
             {

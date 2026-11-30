@@ -23,6 +23,8 @@ namespace Combat
 
         [Tooltip("Large fighters can also use the big loadouts (a two-handed weapon plus a one-handed one). Set when the fighter is spawned.")]
         public bool isLarge = false;
+        [Tooltip("Only a Boss that is also large can pick up the boss gear (Large sword, Large shield). Set when the fighter is spawned.")]
+        public bool isBoss = false;
 
         [Header("Awareness (world meters)")]
         public float searchRadius = 5f;
@@ -80,6 +82,7 @@ namespace Combat
                 if (item == null || !item.IsAvailable) continue;
                 if (item.Claimant != null && item.Claimant != this) continue;
                 if (item.definition != null && item.definition.largeOnly && !isLarge) continue;   // a loadout only the big ones can swing
+                if (item.definition != null && item.definition.bossOnly && !isBoss) continue;     // boss gear: only the boss
 
                 float d = _motor.FlatDistanceTo(item.transform.position);
                 if (d > searchRadius) continue;
@@ -95,7 +98,8 @@ namespace Combat
                 }
 
                 // Stronger weapons are worth a longer walk (damage 28 = neutral).
-                float damageFactor = item.definition != null ? Mathf.Sqrt(Mathf.Max(5f, item.definition.baseDamage) / 28f) : 1f;
+                // (a Legendary piece is worth a longer walk than the same weapon at Low quality)
+                float damageFactor = item.definition != null ? Mathf.Sqrt(Mathf.Max(5f, item.definition.baseDamage * item.DamageMultiplier) / 28f) : 1f;
                 float score = affinity * damageFactor / (d + 0.02f);
 
                 if (enemy != null)
@@ -147,11 +151,15 @@ namespace Combat
             Target = null;
             IsSeeking = false;
 
+            var mainRoll = item != null ? item.MainRoll : null;       // this piece's own quality travels with it
+            var offRoll = item != null ? item.OffhandRoll : null;
             var def = item != null ? item.Take() : null;
             if (def != null)
             {
-                _holder.Equip(def);
-                BattleEvents.AnnounceAction(_ai, "Picked up " + def.displayName + "!");
+                _holder.Equip(def, mainRoll, offRoll);
+                var q = WeaponRoll.QualityOf(mainRoll);
+                string prefix = q == WeaponQuality.Normal ? "" : WeaponQualityConfig.Current.Label(q) + " ";
+                BattleEvents.AnnounceAction(_ai, "Picked up " + prefix + def.displayName + "!");
             }
 
             float idle = _anim != null ? _anim.PlayIdle() : 0.25f;

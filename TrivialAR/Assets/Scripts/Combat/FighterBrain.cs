@@ -615,7 +615,11 @@ namespace Combat
         /// <summary>Multiplier on damage this fighter takes (blocking, or just carrying a shield).</summary>
         public float IncomingDamageFactor(FighterBrain attacker = null)
         {
-            return T.IncomingFactor(_state == State.Block, _holder != null && _holder.HasShield) * SkillTakenFactorFrom(attacker);
+            bool shield = _holder != null && _holder.HasShield;
+            float f = T.IncomingFactor(_state == State.Block, shield);
+            // the quality of THIS shield changes how much it takes away (Normal leaves the number exactly as the tuning asset has it)
+            if (shield) f = WeaponQualityConfig.Current.ScaleShieldFactor(f, _holder.ShieldDefenceMul);
+            return f * SkillTakenFactorFrom(attacker);
         }
 
         void StartDodge(Vector3 fromPos, bool tactical = false)

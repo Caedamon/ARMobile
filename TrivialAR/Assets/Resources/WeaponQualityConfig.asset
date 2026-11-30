@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 291e3b5d0fedaf546a339c47c6e5f622, type: 3}
+  m_Name: WeaponQualityConfig
+  m_EditorClassIdentifier: Assembly-CSharp::Weaponary.WeaponQualityConfig
+  tiers:
+  - label: Low Quality
+    shortLabel: Low
+    colour: {r: 0.65, g: 0.65, b: 0.65, a: 1}
+    pageColour: {r: 0.42, g: 0.42, b: 0.42, a: 1}
+    spawnWeight: 20
+    damageMultiplier: 0.8
+    defenceMultiplier: 0.8
+    auraPrefab: {fileID: 0}
+    groundIntensity: 0
+    wieldedIntensity: 0
+  - label: Normal
+    shortLabel: Normal
+    colour: {r: 1, g: 1, b: 1, a: 1}
+    pageColour: {r: 0, g: 0, b: 0, a: 0}
+    spawnWeight: 60
+    damageMultiplier: 1
+    defenceMultiplier: 1
+    auraPrefab: {fileID: 0}
+    groundIntensity: 0
+    wieldedIntensity: 0
+  - label: Magical
+    shortLabel: Magical
+    colour: {r: 0.4, g: 0.8, b: 1, a: 1}
+    pageColour: {r: 0.1, g: 0.38, b: 0.78, a: 1}
+    spawnWeight: 17
+    damageMultiplier: 1.25
+    defenceMultiplier: 1.25
+    auraPrefab: {fileID: 5608604321000314169, guid: 4e931d6bc8eed7f4aaf75c479f2aaee7, type: 3}
+    groundIntensity: 1
+    wieldedIntensity: 0.35
+  - label: Legendary
+    shortLabel: Legendary
+    colour: {r: 1, g: 0.8, b: 0.2, a: 1}
+    pageColour: {r: 0.68, g: 0.46, b: 0.02, a: 1}
+    spawnWeight: 3
+    damageMultiplier: 1.6
+    defenceMultiplier: 1.6
+    auraPrefab: {fileID: 3472607272777238806, guid: 21745983597569e4d822df7e34c38139, type: 3}
+    groundIntensity: 1
+    wieldedIntensity: 0.4
+  maxBlockReduction: 0.9
+  effectsEnabled: 1
+  debugLogs: 1
+  barHeadroom: 1.6

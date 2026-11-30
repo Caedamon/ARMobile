@@ -29,6 +29,9 @@ namespace Items
         [Range(0f, 1f)] public float randomChance = 0.85f;
         [Tooltip("Set by the arena's fighter spawner when a large fighter is in the fight: then some two-handed loadouts come with a one-handed weapon in the other hand (large fighters only).")]
         public bool giantLoadouts;
+        [Tooltip("Set by the arena's fighter spawner in a Boss fight when the boss is a large fighter: the first weapon on the floor, and then this share of the others, is boss gear (the Large sword / Large shield). Only that boss can pick it up.")]
+        public bool bossLoadouts;
+        [Range(0f, 1f)] public float bossGearChance = 0.35f;
 
         [Header("Layout (local meters)")]
         [Min(0)] public int weaponCount = 5;
@@ -58,6 +61,7 @@ namespace Items
             ClearAll();
             var rng = seed != 0 ? new System.Random(seed) : new System.Random();
             var used = new List<Vector2>();
+            bool bossGearPlaced = false;
 
             for (int i = 0; i < weaponCount; i++)
             {
@@ -66,9 +70,15 @@ namespace Items
                     var p = RandomPoint(rng);
                     if (!FarFromAll(p, used)) continue;
 
-                    var def = Pick(rng);
+                    WeaponDefinition def = null;
+                    if (bossLoadouts && pool != null && pool.HasBossGear && (!bossGearPlaced || rng.NextDouble() < bossGearChance))
+                    {
+                        def = pool.RollBoss(rng);
+                        if (def != null) bossGearPlaced = true;
+                    }
+                    if (def == null) def = Pick(rng);
                     if (def == null) return;       // empty table
-                    Place(def, p);
+                    Place(def, p, rng);
                     used.Add(p);
                     break;
                 }
@@ -112,13 +122,24 @@ namespace Items
             return last;
         }
 
-        void Place(WeaponDefinition def, Vector2 p)
+        // Every piece gets its own quality here: the weapon and, in a set, the shield or second weapon beside it. Fist pairs are one pair: one roll.
+        void Place(WeaponDefinition def, Vector2 p, System.Random rng)
         {
+            var cfg = WeaponQualityConfig.Current;
+            var main = cfg.Roll(rng);
+            WeaponRoll off = null;
+            if (def.offhandVisualPrefab != null)
+            {
+                bool samePair = def.weaponClass == WeaponClass.DualOneHand && def.visualPrefab != null && def.offhandVisualPrefab.name == def.visualPrefab.name;
+                bool fists = def.visualPrefab != null && def.visualPrefab.name.ToLowerInvariant().StartsWith("fist");
+                off = (samePair || fists) ? main : cfg.Roll(rng);
+            }
+
             var go = new GameObject("Pickup_" + def.displayName);
             go.transform.SetParent(transform, false);
             go.transform.localPosition = new Vector3(p.x, hoverHeight, p.y);
             var item = go.AddComponent<WeaponItem>();
-            item.Init(def, weaponWorldScale);
+            item.Init(def, weaponWorldScale, main, off);
             _spawned.Add(go);
         }
 

@@ -145,6 +145,18 @@ namespace Fighters
             bool any = false;
             foreach (var f in fighters) if (IsLargeModel(f)) { any = true; break; }
             ws.giantLoadouts = any;
+
+            // a Boss that is also a large fighter gets the boss gear (Large sword / Large shield) on the floor, for it alone
+            bool bossGear = false;
+            foreach (var f in fighters) if (IsBossFighter(f) && IsLargeModel(f)) { bossGear = true; break; }
+            ws.bossLoadouts = bossGear;
+        }
+
+        // the opponent of a Boss fight (the same test the AI tier and the size bonus use)
+        bool IsBossFighter(FighterData d)
+        {
+            return d != null && d != FighterSession.PlayerFighter && FighterSession.Mode == FightMode.Boss
+                   && d.displayName != null && d.displayName.StartsWith("Boss ");
         }
 
         // Make sure combat and the HUD see the new fighters.
@@ -327,7 +339,7 @@ namespace Fighters
             identity.Apply(d, debugLogs, catalog != null ? catalog.ArchetypeOf(d.modelId) : null);
 
             var seeker = go.GetComponent<Combat.WeaponSeeker>();
-            if (seeker != null) seeker.isLarge = IsLargeModel(d);
+            if (seeker != null) { seeker.isLarge = IsLargeModel(d); seeker.isBoss = side == FighterSide.Enemy && IsBossFighter(d); }
 
             if (realtimeCombat)
             {

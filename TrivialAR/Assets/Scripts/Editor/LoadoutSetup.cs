@@ -50,6 +50,15 @@ namespace KaijuTools
             var log = new StringBuilder();
             Tidy(pool, log);
 
+            // every one-hand weapon now has a hand-placed left-hand pose (WeaponPlacements), so any of them may be dual-wielded; done once, change it on the pool afterwards if you like
+            if (!EditorPrefs.GetBool("ARena.Place1.LeftAny", false))
+            {
+                pool.anyWeaponInLeftHand = true;
+                EditorPrefs.SetBool("ARena.Place1.LeftAny", true);
+                EditorUtility.SetDirty(pool);
+                log.AppendLine("  Any one-hand weapon may now be used in the left hand.");
+            }
+
             var known = new HashSet<GameObject>();
             foreach (var list in new[] { pool.oneHand, pool.twoHand, pool.shields, pool.books, pool.offhandOnly })
                 foreach (var p in list) if (p != null && p.prefab != null) known.Add(p.prefab);
@@ -140,11 +149,15 @@ namespace KaijuTools
             if (p.Contains("/shield") || n.Contains("shield")) return Kind.Shield;
             if (n.Contains("book") || p.Contains("/book") || n.Contains("tome") || n.Contains("grimoire")) return Kind.Book;
             if (n.Contains("offhand") || n.EndsWith("_l") || n.EndsWith("_left")) return Kind.OffhandOnly;
+            if (ForceTwoHand.Contains(n)) return Kind.TwoHand;                          // sitting in a 1H folder, but really two-handed
             if (p.Contains("/fist") || n.StartsWith("fist")) return Kind.OneHand;     // _left was handled above; A, B and C_right are main-hand
             if (p.Contains("/2h") || n.Contains("staff") || n.StartsWith("2h")) return Kind.TwoHand;
             if (p.Contains("/1h") || n.Contains("wand") || p.Contains("/magic") || p.Contains("/mage") || n.StartsWith("1h")) return Kind.OneHand;
             return Kind.Skip;
         }
+
+        // models that live in a one-hand folder or group but are two-handed weapons (lower case prefab names)
+        static readonly HashSet<string> ForceTwoHand = new HashSet<string> { "axe_b", "caveman_club" };
 
         static string StripOffhand(string file)
         {
@@ -168,23 +181,13 @@ namespace KaijuTools
                 isMagic = n.Contains("wand") || n.Contains("staff") || p.Contains("/magic") || p.Contains("/mage") || n.Contains("spell"),
             };
             if (IsSpear(n)) part.template = FindDefinition("Spear");
-            if (n.StartsWith("fist"))
-            {
-                part.alwaysPaired = true; part.noOffhand = true;                                  // worn on both hands, never combined with another weapon
-                part.mainEuler = FistTurn; part.offhandEuler = FistTurn;                          // the models come in with the fingers at the wrist
-                part.mainOffset = FistShift; part.offhandOffset = FistShift;
-            }
+            if (n.StartsWith("fist")) { part.alwaysPaired = true; part.noOffhand = true; }       // worn on both hands, never combined with another weapon
+            if (n.Contains("wand") && !n.Contains("book")) part.leftHandOnly = true;              // wands are off-hand weapons
+            if (n.Contains("large")) part.bossOnly = true;                                         // the Large sword and Large shield are boss gear (large fighters only)
             if (kind == Kind.Shield) { part.damage = 0f; part.reach = 0.10f; }
             if (kind == Kind.Book) { part.damage = 10f; part.reach = 0.10f; }
             return part;
         }
-
-        // The fist weapon models sit the wrong way round (joined at the fingers instead of the wrist). Measured in the editor on
-        // fistweapon_C_left in the hand slot: turned half a round around Z and moved 0.065 outwards along Z. Used for every fist part;
-        // fine tune per part in the pool asset (Main / Offhand Euler and Offset).
-        static readonly Vector3 FistTurn = new Vector3(0f, 0f, 180f);
-        static readonly Vector3 FistShift = new Vector3(0f, 0f, 0.065f);
-        static readonly Vector3 OldFistGuess = new Vector3(180f, 0f, 0f);       // the first guess (Loadouts3): replaced
 
         static bool IsSpear(string n) { return n.Contains("spear") || n.Contains("lance") || n.Contains("pike") || n.Contains("trident") || n.Contains("halberd"); }
 
@@ -226,6 +229,7 @@ namespace KaijuTools
         {
             var lists = new[] { pool.oneHand, pool.twoHand, pool.shields, pool.books, pool.offhandOnly };
             int removed = 0, renamed = 0;
+            var toTwoHand = new List<LoadoutPool.Part>();
             for (int li = 0; li < lists.Length; li++)
             {
                 var list = lists[li];
@@ -233,14 +237,37 @@ namespace KaijuTools
                 {
                     var part = list[i];
                     if (part == null || part.prefab == null) { list.RemoveAt(i); removed++; continue; }
-                    if (part.prefab.name.ToLowerInvariant().StartsWith("fist") && list != pool.offhandOnly
-                        && part.mainOffset == Vector3.zero && part.offhandOffset == Vector3.zero
-                        && ((part.mainEuler == Vector3.zero && part.offhandEuler == Vector3.zero)
-                            || (part.mainEuler == OldFistGuess && part.offhandEuler == OldFistGuess)))
+                    string low = part.prefab.name.ToLowerInvariant();
+                    if (low.StartsWith("fist") && list != pool.offhandOnly
+                        && (part.mainEuler != Vector3.zero || part.offhandEuler != Vector3.zero || part.mainOffset != Vector3.zero || part.offhandOffset != Vector3.zero))
                     {
-                        part.mainEuler = FistTurn; part.offhandEuler = FistTurn;
-                        part.mainOffset = FistShift; part.offhandOffset = FistShift;
-                        log.AppendLine("  Fitted the fist weapon " + part.name + " (turn 180 around Z, 0.065 outwards).");
+                        // the old hand-fitting guesses: WeaponPlacements (from the Barbarian prefab) decides now
+                        part.mainEuler = Vector3.zero; part.offhandEuler = Vector3.zero;
+                        part.mainOffset = Vector3.zero; part.offhandOffset = Vector3.zero;
+                        EditorUtility.SetDirty(pool);
+                    }
+                    if (list == pool.oneHand && ForceTwoHand.Contains(low))
+                    {
+                        // was filed as a one-hand weapon by mistake: move it over to the two-hand list (and give it two-hand stats if it still has the one-hand guesses)
+                        if (Mathf.Approximately(part.damage, GuessDamage(low, false))) part.damage = GuessDamage(low, true);
+                        if (Mathf.Approximately(part.reach, 0.11f)) part.reach = 0.14f;
+                        part.alwaysPaired = false; part.leftHandOnly = false; part.ownOffhandPrefab = null;
+                        list.RemoveAt(i);
+                        toTwoHand.Add(part);
+                        log.AppendLine("  " + part.name + " moved from one-hand to two-hand.");
+                        EditorUtility.SetDirty(pool);
+                        continue;
+                    }
+                    if (low.Contains("large") && !part.bossOnly && list != pool.offhandOnly)
+                    {
+                        part.bossOnly = true;
+                        log.AppendLine("  " + part.name + " is now boss gear (only a large Boss can use it).");
+                        EditorUtility.SetDirty(pool);
+                    }
+                    if (low.Contains("wand") && !low.Contains("book") && list == pool.oneHand && !part.leftHandOnly)
+                    {
+                        part.leftHandOnly = true;
+                        log.AppendLine("  " + part.name + " is now a left-hand (off-hand) weapon.");
                         EditorUtility.SetDirty(pool);
                     }
                     if (list == pool.offhandOnly) continue;
@@ -253,6 +280,7 @@ namespace KaijuTools
                     }
                 }
             }
+            foreach (var moved in toTwoHand) pool.twoHand.Add(moved);
             if (removed > 0) log.AppendLine("  Removed " + removed + " part(s) whose model is gone (they come back below if the prefab was only moved).");
             if (removed > 0 || renamed > 0) EditorUtility.SetDirty(pool);
         }

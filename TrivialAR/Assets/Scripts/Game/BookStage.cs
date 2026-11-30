@@ -237,6 +237,7 @@ namespace Game
         /// <summary>Draws the pages and opens the book. fallen is oldest first (as saved); the book shows the newest first.</summary>
         public void Open(FighterData current, List<FallenFighter> fallen)
         {
+            _previewQuality = WeaponQuality.Normal;      // the Armoury starts on Normal each time the book is opened
             StartCoroutine(OpenRoutine(current, fallen));
         }
 
@@ -633,7 +634,7 @@ namespace Game
                     wp.Fill(spec.weapon, weaponPicture);
                 }
                 var wi = go.GetComponent<WeaponInfoPageView>();
-                if (wi != null && spec.weapon != null) wi.Fill(spec.weapon, _maxDamage, _maxReach, _maxSpeed);
+                if (wi != null && spec.weapon != null) wi.Fill(spec.weapon, _maxDamage, _maxReach, _maxSpeed, _previewQuality, combatTuning);
 
                 foreach (var t in go.GetComponentsInChildren<TMP_Text>(true)) t.ForceMeshUpdate();
                 for (int i = 0; i < Mathf.Max(1, settleFrames); i++) yield return null;
@@ -1028,6 +1029,64 @@ namespace Game
             return _specs != null && page >= 1 && page <= _specs.Count && IsLazyKind(_specs[page - 1].kind);
         }
 
+        // ------------------------------------------------------------------ the quality selector of the Armoury
+        WeaponQuality _previewQuality = WeaponQuality.Normal;
+        bool _qualityRedrawing, _qualityDirty;
+
+        /// <summary>The quality the Armoury pages show their weapons at (a preview only: nothing is stored on any weapon).</summary>
+        public WeaponQuality ArmouryQuality { get { return _previewQuality; } }
+
+        // True while the right-hand page on show is the stats page of a weapon that has something to preview.
+        bool OnWeaponInfoPage
+        {
+            get
+            {
+                if (!IsOpen || _closing || book == null || _specs == null) return false;
+                int i = book.CurrentLeftPageNumber;       // the right page is page number left + 1, which is _specs[left]
+                if (i < 0 || i >= _specs.Count) return false;
+                var spec = _specs[i];
+                return spec.kind == Kind.WeaponInfo && WeaponInfoPageView.HasQualityPreview(spec.weapon);
+            }
+        }
+
+        /// <summary>Shows the weapons of the Armoury at another quality: the page on show is drawn again, the others when you get to them.</summary>
+        public void SetArmouryQuality(WeaponQuality q)
+        {
+            if (q == _previewQuality || !IsOpen || _closing) return;
+            _previewQuality = q;
+
+            // every other stats page that was already drawn shows the old quality: throw them away, they are drawn again when the book comes near
+            int onShow = book != null ? book.CurrentLeftPageNumber + 1 : -1;
+            var stale = new List<int>();
+            foreach (var kv in _codexTex)
+                if (kv.Key != onShow && kv.Key >= 1 && kv.Key <= _specs.Count && _specs[kv.Key - 1].kind == Kind.WeaponInfo) stale.Add(kv.Key);
+            foreach (int p in stale) ReleaseCodexPage(p);
+
+            _qualityDirty = true;
+            if (!_qualityRedrawing) StartCoroutine(RedrawQualityPage());
+        }
+
+        IEnumerator RedrawQualityPage()
+        {
+            _qualityRedrawing = true;
+            while (_qualityDirty && IsOpen && !_closing && _specs != null)
+            {
+                _qualityDirty = false;
+                while (_codexRendering || _heroRedrawing) yield return null;      // one page camera at a time
+                if (_closing || book == null) break;
+                int page = book.CurrentLeftPageNumber + 1;
+                if (page < 1 || page > _specs.Count || _specs[page - 1].kind != Kind.WeaponInfo) break;
+
+                _codexRendering = true;
+                MakeCamera();
+                yield return DrawWeaponPageLazy(_specs[page - 1], page);
+                DisposeCamera();
+                _codexRendering = false;
+                if (!_closing && !IsBusy && book != null) book.SetPageNumber(book.CurrentLeftPageNumber);   // the spread on show picks up the new picture
+            }
+            _qualityRedrawing = false;
+        }
+
         // One Armoury page (the picture or the stats of a single weapon), drawn when the book gets near and kept with the Codex pages.
         IEnumerator DrawWeaponPageLazy(Spec spec, int pageNumber)
         {
@@ -1071,7 +1130,7 @@ namespace Game
                     wp.Fill(spec.weapon, weaponPicture);
                 }
                 var wi = go.GetComponent<WeaponInfoPageView>();
-                if (wi != null && spec.weapon != null) wi.Fill(spec.weapon, _maxDamage, _maxReach, _maxSpeed);
+                if (wi != null && spec.weapon != null) wi.Fill(spec.weapon, _maxDamage, _maxReach, _maxSpeed, _previewQuality, combatTuning);
 
                 foreach (var t in go.GetComponentsInChildren<TMP_Text>(true)) t.ForceMeshUpdate();
                 for (int i = 0; i < Mathf.Max(1, settleFrames); i++) yield return null;
@@ -1097,9 +1156,14 @@ namespace Game
             if (weaponPicture != null) Destroy(weaponPicture);   // it is baked into the page now
 
             var mat = MakePageMaterial(tex, pageNumber);
+            Material oldMat; Texture2D oldTex;     // a page drawn again (another quality): the old picture goes once the new one is on the page
+            _codexMat.TryGetValue(pageNumber, out oldMat);
+            _codexTex.TryGetValue(pageNumber, out oldTex);
             _codexTex[pageNumber] = tex;
             _codexMat[pageNumber] = mat;
             if (book != null && pageNumber <= book.LastPageNumber) book.SetPageData(pageNumber, new PageData { material = mat });
+            if (oldMat != null && oldMat != mat) Destroy(oldMat);
+            if (oldTex != null && oldTex != tex) Destroy(oldTex);
             if (debugLogs) Debug.Log("[Book] Armoury page " + pageNumber + " drawn (" + _codexTex.Count + " kept)");
         }
 
@@ -1674,6 +1738,7 @@ namespace Game
         {
             if (OnHeroSpread && _heroModel != null) return right ? -1 : HeroSpreadView.HitTest(_heroModel, fx, fy);
             if (OnTalentSpread && _talentModel != null) return TalentSpreadView.HitTest(_talentModel, right, fx, fy);
+            if (right && OnWeaponInfoPage) return WeaponInfoPageView.HitTest(_specs[book.CurrentLeftPageNumber].weapon, fx, fy);   // the quality buttons of the Armoury
             return -1;
         }
 
@@ -1684,6 +1749,7 @@ namespace Game
             if (!PagePoint(pos, out lx, out right, out fx, out fy, out on)) return;
             if (WidgetAt(right, fx, fy) != w) return;
             if (debugLogs) Debug.Log("[Book] button " + w + " pressed");
+            if (w >= WeaponInfoPageView.WidgetQuality && w < WeaponInfoPageView.WidgetQuality + 4) { SetArmouryQuality((WeaponQuality)(w - WeaponInfoPageView.WidgetQuality)); return; }
             if (w >= TalentSpreadView.WidgetRow && w < TalentSpreadView.WidgetRow + TalentSpreadView.MaxRows) { if (TalentSelected != null) TalentSelected(w - TalentSpreadView.WidgetRow); return; }
             if (w == TalentSpreadView.WidgetBuy) { Raise(TalentBuy); return; }
             if (w >= HeroSpreadView.WidgetMinus && w < HeroSpreadView.WidgetMinus + 4) Raise2(HeroAdjusted, w - HeroSpreadView.WidgetMinus, -1);

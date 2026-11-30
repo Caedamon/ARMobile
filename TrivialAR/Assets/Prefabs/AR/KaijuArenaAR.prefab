@@ -78,6 +78,9 @@ MonoBehaviour:
     weight: 0.6
   pool: {fileID: 11400000, guid: a3826b2dd2c04064889bf3e5fb7f6f4c, type: 2}
   randomChance: 0.85
+  giantLoadouts: 0
+  bossLoadouts: 0
+  bossGearChance: 0.35
   weaponCount: 5
   areaHalfExtents: {x: 0.35, y: 0.3}
   minSpacing: 0.12

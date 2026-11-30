@@ -41,6 +41,18 @@ namespace Weaponary
         }
         public float LastAttackDuration { get; private set; }
 
+        // ---- quality of the pieces held right now (belongs to these instances, never to the shared WeaponDefinition)
+        public WeaponRoll MainRoll { get; private set; }
+        public WeaponRoll OffhandRoll { get; private set; }
+        public WeaponQuality MainQuality { get { return WeaponRoll.QualityOf(MainRoll); } }
+        public WeaponQuality OffhandQuality { get { return WeaponRoll.QualityOf(OffhandRoll); } }
+
+        /// <summary>How much more (or less) damage the shield held takes away than a Normal one. 1 without a shield.</summary>
+        public float ShieldDefenceMul
+        {
+            get { return HasShield ? WeaponQualityConfig.Current.DefenceMul(OffhandQuality) : 1f; }
+        }
+
         Animator _animator;
         MeleeMotor _motor;
         AnimatorOverrideController _aoc;
@@ -48,8 +60,16 @@ namespace Weaponary
         float _baseAttackRange;
         bool _rangeCaptured;
         GameObject _rightVisual, _leftVisual;
+        QualityAura _rightAura, _leftAura;
         int _lastClipIndex = -1;
         bool _warned;
+
+        void OnDestroy()
+        {
+            if (!gameObject.scene.isLoaded) return;      // the whole scene is going away: everything in it goes with it
+            QualityAura.Detach(_rightAura);
+            QualityAura.Detach(_leftAura);
+        }
 
         void Awake()
         {
@@ -58,23 +78,39 @@ namespace Weaponary
             if (_motor != null) { _baseAttackRange = _motor.attackRange; _rangeCaptured = true; }
         }
 
-        public void Equip(WeaponDefinition def)
+        public void Equip(WeaponDefinition def) { Equip(def, null, null); }
+
+        /// <summary>Equips a weapon with the quality of THIS piece (null = Normal). The definition itself is never changed.</summary>
+        public void Equip(WeaponDefinition def, WeaponRoll mainRoll, WeaponRoll offhandRoll)
         {
             Unequip();
             if (def == null) return;
             Current = def;
+            MainRoll = mainRoll != null ? mainRoll : new WeaponRoll(WeaponQuality.Normal);
+            OffhandRoll = offhandRoll != null ? offhandRoll : new WeaponRoll(WeaponQuality.Normal);
 
             var right = FindSocket(HumanBodyBones.RightHand, rightSocketName);
             if (def.visualPrefab != null && right != null)
             {
                 _rightVisual = Attach(def.visualPrefab, right);
-                _rightVisual.transform.localRotation = Quaternion.Euler(def.mainEuler);
-                _rightVisual.transform.localPosition = CreatorOffset(def.visualPrefab) + def.mainOffset;
+                WeaponPlacements.Place place;
+                if (WeaponPlacements.TryRight(def.visualPrefab.name, out place))
+                {
+                    _rightVisual.transform.localRotation = place.rot;      // placed by hand in the Barbarian prefab (see WeaponPlacements)
+                    _rightVisual.transform.localPosition = place.pos;
+                }
+                else
+                {
+                    _rightVisual.transform.localRotation = Quaternion.Euler(def.mainEuler);
+                    _rightVisual.transform.localPosition = CreatorOffset(def.visualPrefab) + def.mainOffset;
+                }
 
                 var wd = _rightVisual.GetComponent<WeaponDamage>();
                 if (wd == null) wd = _rightVisual.AddComponent<WeaponDamage>();
                 wd.baseDamage = def.baseDamage;
-                wd.weaponScalar = def.damageScalar;
+                // quality changes damage only (never reach); this is the one place it is applied, for every fighter alike
+                wd.weaponScalar = def.damageScalar * WeaponQualityConfig.Current.DamageMultiplier(def, MainRoll, OffhandRoll);
+                _rightAura = QualityAura.Attach(_rightVisual.transform, MainQuality, false);
             }
 
             bool usesOffhand = def.weaponClass == WeaponClass.DualOneHand ||
@@ -86,10 +122,20 @@ namespace Weaponary
                 if (left != null)
                 {
                     _leftVisual = Attach(def.offhandVisualPrefab, left);
-                    _leftVisual.transform.localRotation = Quaternion.Euler(def.offhandEuler);
                     float fit = IsShield(def.offhandVisualPrefab) ? HandFit(left, leftSocketName) : 1f;
                     if (Mathf.Abs(fit - 1f) > 0.001f) _leftVisual.transform.localScale *= fit;
-                    _leftVisual.transform.localPosition = CreatorOffset(def.offhandVisualPrefab) * fit + def.offhandOffset;
+                    WeaponPlacements.Place place;
+                    if (WeaponPlacements.TryLeft(def.offhandVisualPrefab.name, out place))
+                    {
+                        _leftVisual.transform.localRotation = place.rot;   // placed by hand in the Barbarian prefab (see WeaponPlacements)
+                        _leftVisual.transform.localPosition = place.pos * fit;
+                    }
+                    else
+                    {
+                        _leftVisual.transform.localRotation = Quaternion.Euler(def.offhandEuler);
+                        _leftVisual.transform.localPosition = CreatorOffset(def.offhandVisualPrefab) * fit + def.offhandOffset;
+                    }
+                    _leftAura = QualityAura.Attach(_leftVisual.transform, OffhandQuality, false);
                 }
             }
 
@@ -98,6 +144,12 @@ namespace Weaponary
 
         public void Unequip()
         {
+            QualityAura.Detach(_rightAura);      // the effects go back to the pool, they are not destroyed with the model
+            QualityAura.Detach(_leftAura);
+            _rightAura = null;
+            _leftAura = null;
+            MainRoll = null;
+            OffhandRoll = null;
             if (_rightVisual != null) Destroy(_rightVisual);
             if (_leftVisual != null) Destroy(_leftVisual);
             _rightVisual = null;

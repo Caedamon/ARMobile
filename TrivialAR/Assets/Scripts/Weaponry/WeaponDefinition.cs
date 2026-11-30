@@ -27,6 +27,8 @@ namespace Weaponary
         [Min(0.1f)] public float damageScalar = 1f;
         [Tooltip("How close (world meters) the wielder stands to hit. Replaces MeleeMotor.attackRange while equipped.")]
         [Min(0.01f)] public float reach = 0.10f;
+        [Tooltip("Filled in for random loadouts with a second weapon: the part of Base Damage that comes from the left-hand weapon. Its quality scales only this part.")]
+        [Min(0f)] public float offhandDamagePart = 0f;
 
         [Header("Attacks (owned by the weapon)")]
         [Tooltip("One of these is picked per attack (never the same twice in a row).")]
@@ -39,6 +41,8 @@ namespace Weaponary
         [Header("Who can use it")]
         [Tooltip("Only LARGE fighters (Black Knight, Clanker, the Golems) pick this up. Used for a two-handed weapon with a one-handed weapon in the other hand.")]
         public bool largeOnly;
+        [Tooltip("A boss weapon: only a Boss that is also a large fighter picks it up (the Large sword and the Large shield). Never in the ordinary random loadouts.")]
+        public bool bossOnly;
 
         [Header("Armoury page of the Book (only used by the single-weapon entries)")]
         [Tooltip("Replaces the line under the name on the Armoury page (for example 'Magic, one-handed (off-hand)'). Empty = the usual 'One-handed' / 'Two-handed'.")]
