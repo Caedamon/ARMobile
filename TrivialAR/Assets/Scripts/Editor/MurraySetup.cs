@@ -49,6 +49,11 @@ namespace KaijuTools
             new IconRow("ScrollOfShielding",    "Paladin", 29),
             new IconRow("ScrollOfEmpowerment",  "Buff", 1),
             new IconRow("ScrollOfRegeneration", "Buff", 8),
+            new IconRow("TomeOfMight",          "Buff", 40),
+            new IconRow("TomeOfEgo",            "Buff", 21),
+            new IconRow("TomeOfEducation",      "Priest", 38),
+            new IconRow("TomeOfInsight",        "Buff", 43),
+            new IconRow("TomeOfEnlightenment",  "Paladin", 49),
         };
 
         [MenuItem("Tools/Kaiju/Shop/Set Up Murray")]
@@ -72,6 +77,9 @@ namespace KaijuTools
             AssetDatabase.Refresh();
             Debug.Log("[Murray] Portrait.\n" + log);
         }
+
+        /// <summary>Gives the items that are still missing their icon the skill icon from the table above (the tome setup calls this after making the tomes).</summary>
+        public static void FillIcons(StringBuilder log) { SetUpIcons(log); }
 
         /// <summary>Called by Set Up AR Shop.</summary>
         public static void RunInto(StringBuilder log, bool forcePortrait)
@@ -147,18 +155,16 @@ namespace KaijuTools
                 model.transform.position = Vector3.zero;
                 model.transform.rotation = Quaternion.identity;
 
+                // not a T-pose: put the model in a clip of the game's animation pack (its idle), a moment into the clip
+                string poseNote = PoseModel(model);
+                Debug.Log("[Murray] Portrait pose: " + poseNote);
+
                 var rends = model.GetComponentsInChildren<Renderer>();
                 if (rends.Length == 0) { why = "the model has no renderers"; return false; }
+                foreach (var smr in model.GetComponentsInChildren<SkinnedMeshRenderer>()) smr.updateWhenOffscreen = true;     // bounds follow the posed bones
                 Bounds b = rends[0].bounds;
                 foreach (var r in rends) b.Encapsulate(r.bounds);
 
-                // the head: a bone with "head" in its name, else the top of the model
-                float headY = b.max.y - b.size.y * 0.12f;
-                foreach (var t in model.GetComponentsInChildren<Transform>())
-                {
-                    string n = t.name.ToLowerInvariant();
-                    if (n.Contains("head") && !n.Contains("headband") && !n.Contains("end")) { headY = t.position.y; break; }
-                }
                 float h = Mathf.Max(0.01f, b.size.y);
 
                 camGo = new GameObject("PortraitCamera");
@@ -166,14 +172,16 @@ namespace KaijuTools
                 cam = camGo.AddComponent<Camera>();
                 cam.scene = ps;
                 cam.orthographic = true;
-                cam.orthographicSize = h * 0.20f;                  // head and shoulders
+                float size = h * PortraitSize;                     // half the height of the picture: bigger = the camera is further back
+                cam.orthographicSize = size;
                 cam.clearFlags = CameraClearFlags.SolidColor;
                 cam.backgroundColor = new Color(0.20f, 0.18f, 0.15f, 1f);
                 cam.nearClipPlane = 0.01f;
                 cam.farClipPlane = h * 10f;
                 cam.allowHDR = false;
                 cam.allowMSAA = false;
-                camGo.transform.position = new Vector3(b.center.x, headY - h * 0.02f, b.center.z + h * 3f);   // the model faces +Z
+                // the TOP of the picture sits a little above the top of the head, whatever the model's bones are called
+                camGo.transform.position = new Vector3(b.center.x, b.max.y + h * HeadRoom - size, b.center.z + h * 3f);   // the model faces +Z
                 camGo.transform.rotation = Quaternion.LookRotation(Vector3.back, Vector3.up);
 
                 lightGo = new GameObject("PortraitLight");
@@ -231,6 +239,42 @@ namespace KaijuTools
         static void SceneManagerMove(GameObject go, UnityEngine.SceneManagement.Scene s)
         {
             UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(go, s);
+        }
+
+        // Portrait framing. PortraitSize: half the picture height as a share of the model's height (0.30 = the picture shows 60% of him).
+        // HeadRoom: the empty space above the top of his head, as a share of his height.
+        const float PortraitSize = 0.30f;
+        const float HeadRoom = 0.05f;
+
+        // Poses the model with the idle clip of the Animation Pack (found anywhere in the project). Returns what happened (for the Console).
+        static string PoseModel(GameObject model)
+        {
+            AnimationClip clip = null;
+            string from = null;
+            foreach (var guid in AssetDatabase.FindAssets("t:AnimationPack"))
+            {
+                var pack = AssetDatabase.LoadAssetAtPath<Combat.AnimationPack>(AssetDatabase.GUIDToAssetPath(guid));
+                if (pack == null) continue;
+                clip = pack.idleOriginal != null ? pack.idleOriginal : pack.idleUnarmed;
+                if (clip != null) { from = AssetDatabase.GetAssetPath(pack); break; }
+            }
+            if (clip == null)
+            {
+                // no pack: any clip called Idle that is not a pose-only one
+                foreach (var guid in AssetDatabase.FindAssets("Idle t:AnimationClip"))
+                {
+                    var c = AssetDatabase.LoadAssetAtPath<AnimationClip>(AssetDatabase.GUIDToAssetPath(guid));
+                    if (c != null && c.name.IndexOf("idle", System.StringComparison.OrdinalIgnoreCase) >= 0 && !c.name.StartsWith("__preview")) { clip = c; from = AssetDatabase.GetAssetPath(c); break; }
+                }
+            }
+            if (clip == null) return "no idle clip found: the model stays in its T-pose.";
+
+            try
+            {
+                clip.SampleAnimation(model, Mathf.Min(0.35f, clip.length * 0.5f));
+                return "'" + clip.name + "' (from " + from + ").";
+            }
+            catch (System.Exception e) { return "could not sample '" + clip.name + "' (" + e.Message + "): the model stays in its T-pose."; }
         }
 
         static FighterCatalog FindCatalog()

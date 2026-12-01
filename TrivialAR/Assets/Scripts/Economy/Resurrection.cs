@@ -11,7 +11,9 @@ namespace Economy
     /// The Scroll of Resurrection: brings a fallen hero back. The hero returns exactly as he died (level, XP, stats, talents, weapon training,
     /// record), because the grave keeps a copy of the whole fighter taken at the moment of death. Graves from before that copy existed are
     /// rebuilt from what they recorded (name, model, tier, level, wins ...) with stats rolled up to that level.
-    /// The grave stays in the Book as part of the hero's history, marked as resurrected, and the hero carries a list of his deaths.
+    /// The hero's memorial stays in the Book (marked Resurrected) and keeps every record of every death; the hero carries the same history with him.
+    /// When he dies again the new death is added to that same memorial (see GraveLedger), so the history only ever grows.
+    /// What comes back is the whole fighter: identity, quality, attributes, level, experience, talents, titles and weapon proficiencies.
     /// </summary>
     public static class Resurrection
     {
@@ -59,11 +61,19 @@ namespace Economy
             if (hero == null) return null;
 
             if (!Inventory.TryRemove(scroll, owned)) return null;
+
+            // the memorial keeps (and is the source of) the history: the latest death is now marked as undone
+            grave.EnsureHistory();
             grave.resurrected = true;
-            hero.resurrections++;
+            var latest = grave.Latest;
+            if (latest != null) latest.resurrected = true;
+            if (string.IsNullOrEmpty(grave.heroId)) grave.heroId = hero.id;
+            hero.id = grave.heroId;                                   // the same hero: his next death finds this memorial
+            hero.deathHistory = FallenFighter.CopyRecords(grave.deaths);
+            hero.resurrections = grave.TimesResurrected;              // times resurrected, counted from the records
             hero.streak = 0;                                          // the winning streak did not survive the grave
-            if (hero.deathHistory.Count > 0) hero.deathHistory[hero.deathHistory.Count - 1].resurrected = true;
-            Debug.Log("[Shop] " + hero.displayName + " is back from the grave (level " + hero.level + ").");
+            DeathLegacy.Award(hero, grave, LegacyTrigger.OnResurrection);   // "The Returned" and whatever rules are added later
+            Debug.Log("[Shop] " + hero.displayName + " is back from the grave (level " + hero.level + "). Fallen " + grave.TimesFallen + ", resurrected " + hero.resurrections + ".");
             return hero;
         }
 
@@ -73,7 +83,8 @@ namespace Economy
             if (g.hasSnapshot && g.snapshot != null)
             {
                 d = JsonUtility.FromJson<FighterData>(JsonUtility.ToJson(g.snapshot));     // a copy: the grave keeps its own
-                if (d.deathHistory == null) d.deathHistory = new List<DeathNote>();
+                if (d.deathHistory == null) d.deathHistory = new List<DeathRecord>();
+                if (d.titles == null) d.titles = new List<string>();
                 return d;
             }
 
@@ -88,11 +99,7 @@ namespace Economy
             d.bossesDefeated = g.bossesDefeated;
             d.bestStreak = g.bestStreak;
             ProgressionRules.SyncTalentPoints(d);
-            d.deathHistory = new List<DeathNote>();
-            d.deathHistory.Add(new DeathNote
-            {
-                killerName = g.killerName, killerLevel = g.killerLevel, heroLevel = g.level, fights = g.fights, mode = g.mode
-            });
+            d.deathHistory = new List<DeathRecord>();     // filled from the memorial by Perform
             return d;
         }
     }

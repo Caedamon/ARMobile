@@ -17,6 +17,11 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 29946eff213e7af4cb62a5804268a141, type: 2}
   - {fileID: 11400000, guid: 66ec1b3953bf45841981c381cb6cdf8d, type: 2}
   - {fileID: 11400000, guid: 7e4502f3db529e34a881f24d9ff1ef92, type: 2}
+  - {fileID: 11400000, guid: 48cd4374b10c9934db9f5e2b89b988ca, type: 2}
+  - {fileID: 11400000, guid: 8680d2f05d8606c418744e6054020fdb, type: 2}
+  - {fileID: 11400000, guid: 63891290e8c76e74884266155052e027, type: 2}
+  - {fileID: 11400000, guid: 7d90c8136b5fd444194a1b5d37c1fd1d, type: 2}
+  - {fileID: 11400000, guid: 58d5154abae49174481d8aec791ad71b, type: 2}
   skin: {fileID: 11400000, guid: 274698372da12374d85a8bb713085129, type: 2}
   startingGold: 0
   maxGold: 999999999
@@ -38,3 +43,16 @@ MonoBehaviour:
   lastHeroPerFoeFactor: 0.6
   defeatFactor: 0.25
   heroFellFactor: 0.5
+  bossGold: 500
+  groupDeathMatchGold: 500
+  lastHeroGold: 500
+  itemDropChance: 0.2
+  goldDropChance: 0.2
+  goldDropMin: 0.5
+  goldDropMax: 1.5
+  itemDropWeight: 10
+  resurrectionDropWeight: 0.5
+  dropQualityWeights:
+  - 65
+  - 25
+  - 10

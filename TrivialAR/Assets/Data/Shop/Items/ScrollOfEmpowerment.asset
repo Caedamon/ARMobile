@@ -24,6 +24,7 @@ MonoBehaviour:
   - Why spend decades cultivating when you can simply purchase competence?
   - More damage for less effort. A sound business model, if I say so myself.
   - Do try to aim it at the correct person.
+  dropWeight: -1
   forSale: 1
   group: 0
   arPrefab: {fileID: 0}
@@ -34,6 +35,7 @@ MonoBehaviour:
   usageRequirement: 
   effect: 3
   use: 0
+  stat: 0
   variants:
   - offered: 1
     price: 200

@@ -7,7 +7,7 @@ using UnityEngine;
 namespace KaijuTools
 {
     /// <summary>
-    /// Tools > Kaiju > Shop > Set Up Item Texts. Gives the four scrolls that exist (Shielding, Empowerment, Regeneration, Resurrection) their lore text, their
+    /// Tools > Kaiju > Shop > Set Up Item Texts. Gives the four scrolls that exist (and makes the Scroll of Resurrection Legendary) (Shielding, Empowerment, Regeneration, Resurrection) their lore text, their
     /// plain effect text, Murray's comments and the new rule fields. Safe to run again: a field you already filled in is never overwritten
     /// (the effect text is only replaced while it is still the old default of the first shop package). Prices, strengths and qualities are NOT touched.
     /// The rest of the planned catalogue is written down in the project (claude/shop-catalogue.md) and is not made here: those effects do not exist yet.
@@ -20,6 +20,7 @@ namespace KaijuTools
         {
             public string file, lore, effect, oldEffect, requirement;
             public string[] murray;
+            public bool legendaryOnly;      // sold in one quality only: Legendary
             public ItemGroup group;
             public ItemDuration duration;
             public ItemTarget target;
@@ -68,7 +69,7 @@ namespace KaijuTools
             },
             new Texts
             {
-                file = "ScrollOfResurrection", group = ItemGroup.Restoration, duration = ItemDuration.Instant, target = ItemTarget.FallenHero,
+                file = "ScrollOfResurrection", legendaryOnly = true, group = ItemGroup.Restoration, duration = ItemDuration.Instant, target = ItemTarget.FallenHero,
                 requirement = "A fallen hero in Memento Mori.",
                 lore = "A scroll containing an ancient ritual capable of recalling a departed soul and restoring its connection to the physical world. " +
                        "The knowledge required to produce such an artefact is possessed by remarkably few practitioners.",
@@ -112,6 +113,23 @@ namespace KaijuTools
                 if (item.group == ItemGroup.Combat && t.group != ItemGroup.Combat) { item.group = t.group; changed.Append(" group"); }
                 if (item.durationKind == ItemDuration.OneFight && t.duration != ItemDuration.OneFight) { item.durationKind = t.duration; changed.Append(" duration"); }
                 if (item.target == ItemTarget.CurrentHero && t.target != ItemTarget.CurrentHero) { item.target = t.target; changed.Append(" target"); }
+
+                // the Scroll of Resurrection is a Legendary item: it was first made as a Normal one-quality scroll at 10,000 Gold, so move that to Legendary (same price)
+                if (t.legendaryOnly)
+                {
+                    var normal = item.Variant(ItemQuality.Normal);
+                    var legendary = item.Variant(ItemQuality.Legendary);
+                    if (normal.offered && !legendary.offered)
+                    {
+                        legendary.offered = true;
+                        legendary.price = normal.price;
+                        legendary.strength = normal.strength;
+                        legendary.durationSeconds = normal.durationSeconds;
+                        normal.offered = false;
+                        item.Variant(ItemQuality.Magical).offered = false;
+                        changed.Append(" quality(Legendary, " + legendary.price + " Gold)");
+                    }
+                }
 
                 EditorUtility.SetDirty(item);
                 log.AppendLine("  " + t.file + ": " + (changed.Length > 0 ? "set" + changed : "already complete"));

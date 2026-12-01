@@ -1,5 +1,6 @@
 // File: Assets/Scripts/Economy/ShopUI.Ar.cs
 using System;
+using Fighters;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -108,9 +109,9 @@ namespace Economy
 
             if (_arItem == null)
             {
-                var hint = FitTxt(r, "Hint", "Tap a scroll on the shelf", 46f, 26f, _skin.gold, TextAlignmentOptions.Center, FontStyles.Bold);
+                var hint = FitTxt(r, "Hint", "Tap a scroll or book on the shelf", 46f, 26f, _skin.gold, TextAlignmentOptions.Center, FontStyles.Bold);
                 Place(hint.rectTransform, 40f, 150f, ArSheetW - 80f, 70f);
-                var sub = FitTxt(r, "Sub", "Magical and Legendary scrolls glow.\nThe shopkeeper will tell you what he thinks.", 32f, 20f, _skin.mutedText, TextAlignmentOptions.Center);
+                var sub = FitTxt(r, "Sub", "Magical and Legendary items glow.\nThe shopkeeper will tell you what he thinks.", 32f, 20f, _skin.mutedText, TextAlignmentOptions.Center);
                 Place(sub.rectTransform, 40f, 240f, ArSheetW - 80f, 130f);
                 RefreshGoldTexts();
                 return;
@@ -130,11 +131,11 @@ namespace Economy
             var owned = FitTxt(r, "Owned", have > 0 ? "You own " + have : "", 26f, 18f, _skin.mutedText, TextAlignmentOptions.Left);
             Place(owned.rectTransform, 204f, 74f, 470f, 34f);
 
-            var lore = FitTxt(r, "Lore", item.LoreText, 24f, 15f, _skin.mutedText, TextAlignmentOptions.TopLeft, FontStyles.Italic);
+            var lore = FitTxt(r, "Lore", item.LoreText, 26f, 18f, _skin.mutedText, TextAlignmentOptions.TopLeft, FontStyles.Italic);
             lore.textWrappingMode = TextWrappingModes.Normal;
             Place(lore.rectTransform, 204f, 108f, 470f, 94f);
 
-            var desc = FitTxt(r, "Desc", string.IsNullOrEmpty(item.Describe(q)) ? "" : "Effect: " + item.Describe(q), 27f, 18f, _skin.text, TextAlignmentOptions.TopLeft, FontStyles.Bold);
+            var desc = FitTxt(r, "Desc", string.IsNullOrEmpty(item.Describe(q)) ? "" : "Effect: " + item.Describe(q), 29f, 20f, _skin.text, TextAlignmentOptions.TopLeft, FontStyles.Bold);
             desc.textWrappingMode = TextWrappingModes.Normal;
             Place(desc.rectTransform, 24f, 206f, 640f, 88f);
 
@@ -154,6 +155,19 @@ namespace Economy
                     chip.onClick = () => { if (ArQualityChosen != null) ArQualityChosen(chosen); };
                     cx += 200f;
                 }
+            }
+
+            // a book you own can be read right here (the stall is where an AR player does their shopping)
+            if (TomeEffects.IsReadable(item) && Inventory.Count(item, q) > 0)
+            {
+                string why;
+                bool can = TomeEffects.CanRead(FighterSession.PlayerFighter, item, out why);
+                var read = Btn(r, "Read", "Read  (" + Inventory.Count(item, q) + ")", _skin.buttonNormal, _skin.buttonPressed, _skin.buttonDisabled,
+                               24f, 304f, 330f, 84f, 42f, Color.white, new Color(0.55f, 0.12f, 0.10f));
+                read.dimmed = !can;
+                read.Apply();
+                var ri = item; var rq = q;
+                read.onClick = () => TryRead(ri, rq);
             }
 
             // price and Buy

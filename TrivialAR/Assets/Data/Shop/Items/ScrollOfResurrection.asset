@@ -28,6 +28,7 @@ MonoBehaviour:
     to cure!
   - Ten thousand Gold to cheat the grave. The grave itself is considerably cheaper,
     in case you are comparing.
+  dropWeight: -1
   forSale: 1
   group: 2
   arPrefab: {fileID: 0}
@@ -38,8 +39,9 @@ MonoBehaviour:
   usageRequirement: A fallen hero in Memento Mori.
   effect: 1
   use: 1
+  stat: 0
   variants:
-  - offered: 1
+  - offered: 0
     price: 10000
     strength: 0
     durationSeconds: 0
@@ -47,7 +49,7 @@ MonoBehaviour:
     price: 0
     strength: 0
     durationSeconds: 0
-  - offered: 0
-    price: 0
+  - offered: 1
+    price: 10000
     strength: 0
     durationSeconds: 0

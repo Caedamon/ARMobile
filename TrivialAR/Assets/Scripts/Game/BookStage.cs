@@ -369,6 +369,7 @@ namespace Game
             public Kind kind;
             public FighterData fighter;
             public FallenFighter fallen;
+            public bool chronicle;          // the Chronicle of Deaths spread of a hero who fell more than once
             public BookTextPage text;
             public WeaponDefinition weapon;
             public ArchetypeDefinition archetype;
@@ -450,12 +451,24 @@ namespace Game
             int shown = 0;
             if (fallen != null)
             {
-                // two pages for every hero: the memorial on the left, the legacy on the right
-                int maxHeroes = Mathf.Max(1, maxFallenPages / 2);
-                for (int i = fallen.Count - 1; i >= 0 && shown < maxHeroes; i--, shown++)
+                // two pages for every hero: the memorial on the left, the legacy on the right. A hero who fell more than once gets two more: the chronicle of his deaths.
+                // (maxFallenPages is the budget of pages: 12 = the last 6 heroes, fewer when some of them have a chronicle.)
+                int budget = Mathf.Max(2, maxFallenPages);
+                int used = 0;
+                for (int i = fallen.Count - 1; i >= 0; i--)
                 {
+                    bool chronicle = fallen[i].TimesFallen > 1;
+                    int cost = chronicle ? 4 : 2;
+                    if (shown > 0 && used + cost > budget) break;
                     list.Add(new Spec { kind = Kind.GraveLeft, fallen = fallen[i] });
                     list.Add(new Spec { kind = Kind.GraveRight, fallen = fallen[i] });
+                    if (chronicle)
+                    {
+                        list.Add(new Spec { kind = Kind.GraveLeft, fallen = fallen[i], chronicle = true });
+                        list.Add(new Spec { kind = Kind.GraveRight, fallen = fallen[i], chronicle = true });
+                    }
+                    used += cost;
+                    shown++;
                 }
             }
             if (shown == 0) list.Add(new Spec { kind = Kind.Empty });
@@ -587,7 +600,7 @@ namespace Game
                 // the grave pages and the Hero pages are built in code (no prefab); everything else is a prefab
                 if (heroSpread) go = HeroSpreadView.Create(_sheet, spec.kind == Kind.HeroRight, _heroModel, _heroPortrait, pageContentWidth);
                 else if (talentSpread) go = TalentSpreadView.Create(_sheet, spec.kind == Kind.TalentRight, _talentModel);
-                else go = graveSpread ? GraveSpreadView.Create(_sheet, spec.kind == Kind.GraveRight, spec.fallen) : Instantiate(prefab, _sheet);
+                else go = graveSpread ? GraveSpreadView.Create(_sheet, spec.kind == Kind.GraveRight, spec.fallen, spec.chronicle) : Instantiate(prefab, _sheet);
                 go.name = "PageDraw_" + pageNumber;
 
                 // The page prefab has its own Canvas + scaler so you can edit it on its own; here it is just a panel

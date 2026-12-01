@@ -16,6 +16,7 @@ namespace Game
         public int[] pending = new int[4];
         public int pointsLeft;          // stat points not yet placed (what is left after the ones you are trying out)
         public int talentPoints;
+        public int timesFallen, timesResurrected;   // the hero's record of deaths (shown under the talent points once he has died)
         public bool hasPending;
         public bool[] canAdd = new bool[4], canSub = new bool[4];   // which - and + buttons work right now
         public bool canConfirm;                                      // Confirm and Reset
@@ -40,6 +41,8 @@ namespace Game
             m.hasPending = used > 0;
             m.pointsLeft = Mathf.Max(0, f.statPoints - used);
             m.talentPoints = f.talentPoints;
+            m.timesFallen = f.TimesFallen;
+            m.timesResurrected = f.TimesResurrected;
             for (int i = 0; i < 4; i++)
             {
                 m.canAdd[i] = m.pointsLeft > 0 && m.statValues[i] + m.pending[i] < ProgressionRules.StatCap;
@@ -208,7 +211,10 @@ namespace Game
             Txt(rt, "Points", "Points to spend:  " + m.pointsLeft, 46f, pc, TextAlignmentOptions.Center, FontStyles.Bold, 0.08f, 0.166f, 0.92f, 0.226f);
             DrawButton(rt, m, WidgetReset, "Reset", Frame);
             DrawButton(rt, m, WidgetConfirm, "Confirm", Gold);
-            Txt(rt, "Talents", "Talent points:  " + m.talentPoints, 32f, InkSoft, TextAlignmentOptions.Center, FontStyles.Italic, 0.10f, 0.048f, 0.90f, 0.086f);
+            bool hasRecord = m.timesFallen > 0 || m.timesResurrected > 0;
+            Txt(rt, "Talents", "Talent points:  " + m.talentPoints, 32f, InkSoft, TextAlignmentOptions.Center, FontStyles.Italic, 0.10f, hasRecord ? 0.058f : 0.048f, 0.90f, hasRecord ? 0.092f : 0.086f);
+            if (hasRecord)
+                Txt(rt, "DeathRecord", "Times fallen:  " + m.timesFallen + "    -    Times resurrected:  " + m.timesResurrected, 28f, InkSoft, TextAlignmentOptions.Center, FontStyles.Italic, 0.06f, 0.020f, 0.94f, 0.058f);
         }
 
         // A button drawn on the page: a coloured plate with a word, faded when it cannot be used now.

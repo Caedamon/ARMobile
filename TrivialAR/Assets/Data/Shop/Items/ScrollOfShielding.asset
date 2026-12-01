@@ -26,6 +26,7 @@ MonoBehaviour:
   - I wore one of these once. Nobody could hit me. Nobody could find me either, but
     that is a separate matter.
   - The scroll protects you. Your dignity is extra, and not included.
+  dropWeight: -1
   forSale: 1
   group: 0
   arPrefab: {fileID: 0}
@@ -36,6 +37,7 @@ MonoBehaviour:
   usageRequirement: 
   effect: 2
   use: 0
+  stat: 0
   variants:
   - offered: 1
     price: 200

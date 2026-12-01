@@ -12,7 +12,7 @@ namespace Economy
     /// </summary>
     public sealed partial class ShopUI
     {
-        const float MurrayStripH = 196f;
+        const float MurrayStripH = 330f;     // about twice the first version: a real portrait and a dialogue box that can be read
         const float CharsPerSecond = 70f;
         const float IdleMin = 12f, IdleMax = 20f;
 
@@ -28,24 +28,28 @@ namespace Economy
             Place(strip.rectTransform, InnerX, y, InnerW, MurrayStripH - 12f);
             var s = strip.rectTransform;
 
+            // the portrait: 292 x 292 (it was 160 x 160)
             var frameImg = Img(s, "PortraitFrame", _skin.slot, new Color(0.08f, 0.08f, 0.08f, 1f), false);
-            Place(frameImg.rectTransform, 14f, 10f, 160f, 160f);
+            Place(frameImg.rectTransform, 14f, 13f, 292f, 292f);
             if (_skin.slot != null) frameImg.color = Color.Lerp(Color.white, _skin.gold, 0.9f);
 
             _murrayPortrait = Img(frameImg.transform, "Portrait", null, new Color(0.22f, 0.20f, 0.17f, 1f), false);
-            Place(_murrayPortrait.rectTransform, 14f, 14f, 132f, 132f);
+            Place(_murrayPortrait.rectTransform, 22f, 22f, 248f, 248f);
             _murrayPortrait.preserveAspect = true;
-            _murrayInitial = Txt(_murrayPortrait.transform, "Initial", "M", 90f, _skin.gold, TextAlignmentOptions.Center, FontStyles.Bold);
+            _murrayInitial = Txt(_murrayPortrait.transform, "Initial", "M", 160f, _skin.gold, TextAlignmentOptions.Center, FontStyles.Bold);
             Stretch(_murrayInitial.rectTransform);
 
-            _murrayName = FitTxt(s, "MerchantName", "Murray", 42f, 24f, _skin.gold, TextAlignmentOptions.Left, FontStyles.Bold);
-            Place(_murrayName.rectTransform, 192f, 6f, 300f, 50f);
-            _murrayTitle = FitTxt(s, "MerchantTitle", "", 24f, 14f, _skin.mutedText, TextAlignmentOptions.Left, FontStyles.Italic);
-            Place(_murrayTitle.rectTransform, 192f, 52f, 650f, 30f);
+            // the text column: x 326 .. 854
+            _murrayName = FitTxt(s, "MerchantName", "Murray", 56f, 30f, _skin.gold, TextAlignmentOptions.Left, FontStyles.Bold);
+            Place(_murrayName.rectTransform, 326f, 10f, 528f, 66f);
+            _murrayTitle = FitTxt(s, "MerchantTitle", "", 28f, 18f, _skin.mutedText, TextAlignmentOptions.Left, FontStyles.Italic);
+            Place(_murrayTitle.rectTransform, 326f, 76f, 528f, 40f);
 
-            _murrayLine = FitTxt(s, "MerchantLine", "", 30f, 18f, _skin.text, TextAlignmentOptions.TopLeft);
+            // what he says: big (up to 40) and it only shrinks to 26 for a very long line
+            _murrayLine = FitTxt(s, "MerchantLine", "", 40f, 26f, _skin.text, TextAlignmentOptions.TopLeft);
+            _murrayLine.textWrappingMode = TextWrappingModes.Normal;
             _murrayLine.overflowMode = TextOverflowModes.Truncate;
-            Place(_murrayLine.rectTransform, 192f, 84f, 652f, 96f);
+            Place(_murrayLine.rectTransform, 326f, 120f, 528f, 190f);
         }
 
         /// <summary>Called when the shop window opens: a fresh visit with Murray.</summary>
@@ -54,7 +58,7 @@ namespace Economy
             var items = new System.Collections.Generic.List<ShopItemDefinition>();
             var cfg = ShopConfig.Current;
             if (cfg.catalog != null)
-                foreach (var it in cfg.catalog) if (it != null && it.category == ShopCategory.Scrolls && it.OfferedCount > 0) items.Add(it);
+                foreach (var it in cfg.catalog) if (it != null && it.OfferedCount > 0) items.Add(it);      // scrolls and books: he has opinions about all of it
 
             _talk = new Game.MerchantTalk(items);
             if (_murrayName != null) _murrayName.text = _talk.MerchantName;

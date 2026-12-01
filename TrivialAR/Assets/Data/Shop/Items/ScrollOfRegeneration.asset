@@ -24,6 +24,7 @@ MonoBehaviour:
   - Flesh maintenance. Such a tiresome biological necessity.
   - Healing while you fight! In my day we simply bled out with dignity.
   - Regrowing flesh is a deeply unsettling hobby. I admire it from a safe distance.
+  dropWeight: -1
   forSale: 1
   group: 0
   arPrefab: {fileID: 0}
@@ -34,6 +35,7 @@ MonoBehaviour:
   usageRequirement: 
   effect: 4
   use: 0
+  stat: 0
   variants:
   - offered: 1
     price: 250

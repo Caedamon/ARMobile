@@ -20,18 +20,6 @@ namespace Fighters
         public int rank;
     }
 
-    /// <summary>One death of a hero who came back (kept on the hero, see Resurrection).</summary>
-    [Serializable]
-    public sealed class DeathNote
-    {
-        public string killerName = "";
-        public int killerLevel;
-        public int heroLevel;
-        public int fights;
-        public FightMode mode = FightMode.DeathMatch;
-        public bool resurrected;     // true once a Scroll of Resurrection has brought him back from this death
-    }
-
     /// <summary>
     /// Everything that defines one fighter. Plain serializable class on purpose:
     /// the roster UI, the spawner and the save file (JsonUtility) all use it.
@@ -70,9 +58,16 @@ namespace Fighters
         public int streak;        // victories in a row, back to 0 after any defeat
         public int bestStreak;
 
-        // Resurrection (Scroll of Resurrection). Old saves start with none.
-        public int resurrections;
-        public List<DeathNote> deathHistory = new List<DeathNote>();
+        // Death and resurrection history (Scroll of Resurrection). It travels with the hero: it is part of the copy that the grave keeps, so it survives every
+        // resurrection. Old saves start with none. The records themselves (and their frozen epitaphs) are in DeathRecord.
+        public int resurrections;                                         // times resurrected
+        public List<DeathRecord> deathHistory = new List<DeathRecord>();  // one record per death, oldest first
+        public List<string> titles = new List<string>();                  // legacy titles earned (ids, see Game.DeathLegacy); kept through resurrection
+
+        /// <summary>Times fallen: the deaths recorded so far (a living hero who has never died has 0).</summary>
+        public int TimesFallen { get { return deathHistory != null ? deathHistory.Count : 0; } }
+        /// <summary>Times resurrected.</summary>
+        public int TimesResurrected { get { return resurrections; } }
 
         // Weapon proficiency (XP per fighting style). Old saves without this simply start empty.
         public List<ProficiencyEntry> proficiency = new List<ProficiencyEntry>();

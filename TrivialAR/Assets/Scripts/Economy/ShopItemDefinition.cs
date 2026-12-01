@@ -47,7 +47,10 @@ namespace Economy
         Instant              // used straight away (future: permanent stat points, talent points ...)
     }
 
-    /// <summary>Which tab of the shop an item is listed under. Scrolls is the only tab built so far; Books gets its own tab with the first book.</summary>
+    /// <summary>Which of the four attributes a stat tome raises (only used by items whose effect is Permanent Stat).</summary>
+    public enum TomeStat { Might = 0, Ego = 1, Education = 2, Insight = 3 }
+
+    /// <summary>Which tab of the shop an item is listed under: Scrolls (single-use magic) or Books (tomes: permanent improvements, read from the Owned tab or the AR sheet).</summary>
     public enum ShopCategory { Scrolls = 0, Books = 1 }
 
     /// <summary>The numbers of one quality of an item. All of them can be changed in the item asset.</summary>
@@ -113,6 +116,8 @@ namespace Economy
         [Header("What it does")]
         public ItemEffectKind effect = ItemEffectKind.None;
         public ItemUse use = ItemUse.BeforeEncounter;
+        [Tooltip("Stat tomes (Effect = Permanent Stat): the attribute that is raised by 1 when the tome is read. Ignored by every other item.")]
+        public TomeStat stat = TomeStat.Might;
 
         [Header("Qualities (Normal, Magical, Legendary)")]
         public ItemVariant[] variants = DefaultVariants();

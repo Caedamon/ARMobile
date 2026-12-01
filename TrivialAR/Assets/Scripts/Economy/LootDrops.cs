@@ -45,7 +45,7 @@ namespace Economy
                     if (PickItem(cfg, rng, out c) && Inventory.AddNoCommit(c.item, c.quality))
                     {
                         changedInventory = true;
-                        result.lines.Add("Found:  " + c.item.displayName + "  (" + ItemQualities.Label(c.quality) + ")");
+                        result.lines.Add("Found:  " + c.item.FullName(c.quality));          // "Scroll of Shielding (Magical)", or just "Tome of Might" for an item with one quality
                     }
                 }
 

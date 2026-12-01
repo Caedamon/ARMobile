@@ -47,6 +47,7 @@ namespace Game
             _shopUi.ResurrectRequested += OnResurrectRequested;
             _shopUi.ResurrectChosen += OnResurrectChosen;
             _shopUi.ResurrectClosed += OnResurrectClosed;
+            _shopUi.HeroChanged += OnShopHeroChanged;
         }
 
         void ShopShutdown()
@@ -63,6 +64,7 @@ namespace Game
             _shopUi.ResurrectRequested -= OnResurrectRequested;
             _shopUi.ResurrectChosen -= OnResurrectChosen;
             _shopUi.ResurrectClosed -= OnResurrectClosed;
+            _shopUi.HeroChanged -= OnShopHeroChanged;
         }
 
         void ShopOnNewGame()
@@ -112,6 +114,18 @@ namespace Game
         {
             _shopBusy = false;
             if (_state == GameState.Hub) ShowHubUi(FighterSession.PlayerFighter);
+        }
+
+        // A book was read in the shop (a stat or a talent point went up): the hero is saved at once. The hub screens refresh when the shop closes.
+        void OnShopHeroChanged()
+        {
+            var hero = FighterSession.PlayerFighter;
+            if (hero == null) return;
+            if (_save == null) _save = new SaveData();
+            _save.hasFighter = true;
+            _save.fighter = hero;
+            SaveSystem.Save(_save);
+            if (debugLogs) Debug.Log("[Game] A book was read: " + hero.Summary());
         }
 
         // ------------------------------------------------------------------ the shop (hub), AR look

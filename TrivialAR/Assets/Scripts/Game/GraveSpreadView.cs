@@ -9,6 +9,7 @@ namespace Game
     /// The two graveyard pages of one fallen hero in the Book. Left page: the memorial (gravestone, name, title, how they fell).
     /// Right page: the legacy (victories, bosses, streak, mastery, last opponent). Built in code, so there is no prefab to set up;
     /// BookStage calls Create() and draws the result into a page picture like any other page.
+    /// A hero who fell more than once also gets a second spread, the Chronicle of Deaths (chronicle = true): every death with its frozen epitaph.
     /// </summary>
     public static class GraveSpreadView
     {
@@ -19,8 +20,9 @@ namespace Game
         static readonly Color Stone = new Color(0.66f, 0.64f, 0.60f, 1f);
         static readonly Color StoneEdge = new Color(0.30f, 0.28f, 0.25f, 1f);
         static readonly Color Earth = new Color(0.36f, 0.27f, 0.17f, 1f);
+        static readonly Color Resurrected = new Color(0.10f, 0.45f, 0.22f, 1f);
 
-        public static GameObject Create(Transform parent, bool rightPage, FallenFighter f)
+        public static GameObject Create(Transform parent, bool rightPage, FallenFighter f, bool chronicle = false)
         {
             var root = new GameObject(rightPage ? "GraveRight" : "GraveLeft", typeof(RectTransform));
             root.transform.SetParent(parent, false);
@@ -31,7 +33,8 @@ namespace Game
             Img(rt, "FrameLine", Frame, 0.045f, 0.035f, 0.955f, 0.965f);
             Img(rt, "FrameInner", Parchment, 0.051f, 0.041f, 0.949f, 0.959f);
 
-            if (rightPage) BuildRight(rt, f); else BuildLeft(rt, f);
+            if (chronicle) BuildChronicle(rt, f, rightPage);
+            else if (rightPage) BuildRight(rt, f); else BuildLeft(rt, f);
             return root;
         }
 
@@ -62,6 +65,15 @@ namespace Game
 
             var epitaph = Txt(rt, "Epitaph", GraveText.Epitaph(f), 46f, Ink, TextAlignmentOptions.Center, FontStyles.Italic, 0.12f, 0.085f, 0.88f, 0.250f);
             epitaph.textWrappingMode = TextWrappingModes.Normal;
+
+            // a hero who lives again keeps his memorial: it is stamped, not taken away
+            if (f.resurrected)
+            {
+                var stamp = Txt(rt, "ResurrectedStamp", "RESURRECTED", 74f, Resurrected, TextAlignmentOptions.Center, FontStyles.Bold, 0.04f, 0.585f, 0.96f, 0.700f);
+                stamp.rectTransform.localEulerAngles = new Vector3(0f, 0f, 11f);
+                stamp.outlineWidth = 0.18f;
+                stamp.outlineColor = new Color32(250, 244, 226, 255);
+            }
         }
 
         // ------------------------------------------------------------------ right: the legacy
@@ -71,24 +83,65 @@ namespace Game
             Img(rt, "DividerTop", Frame, 0.14f, 0.835f, 0.86f, 0.839f);
 
             string style = string.IsNullOrEmpty(f.bestStyle) || f.bestStyleLevel <= 0 ? "Mastery" : f.bestStyle + " mastery";
-            string[] labels = { "Victories", "Defeated bosses", "Longest streak", style };
+            string[] labels = { "Victories", "Defeated bosses", "Longest streak", style, "Times fallen", "Times resurrected" };
             string[] values = { f.wins.ToString(), f.detailed ? f.bossesDefeated.ToString() : "-", f.detailed ? f.bestStreak.ToString() : "-",
-                                f.detailed && f.bestStyleLevel > 0 ? f.bestStyleLevel.ToString() : "-" };
+                                f.detailed && f.bestStyleLevel > 0 ? f.bestStyleLevel.ToString() : "-",
+                                f.TimesFallen.ToString(), f.TimesResurrected.ToString() };
             for (int i = 0; i < labels.Length; i++)
             {
-                float top = 0.805f - i * 0.082f, bottom = top - 0.07f;
+                float top = 0.805f - i * 0.066f, bottom = top - 0.058f;
                 Txt(rt, "Label" + i, labels[i], 44f, Ink, TextAlignmentOptions.Left, FontStyles.Normal, 0.12f, bottom, 0.74f, top);
-                Txt(rt, "Value" + i, values[i], 46f, Ink, TextAlignmentOptions.Right, FontStyles.Bold, 0.70f, bottom, 0.88f, top);
+                Txt(rt, "Value" + i, values[i], 46f, i == 5 && f.TimesResurrected > 0 ? Resurrected : Ink, TextAlignmentOptions.Right, FontStyles.Bold, 0.70f, bottom, 0.88f, top);
             }
 
-            Img(rt, "DividerMid", Frame, 0.14f, 0.455f, 0.86f, 0.459f);
+            Img(rt, "DividerMid", Frame, 0.14f, 0.392f, 0.86f, 0.396f);
 
-            Txt(rt, "EncounterLabel", "Final encounter", 38f, InkSoft, TextAlignmentOptions.Center, FontStyles.Normal, 0.10f, 0.395f, 0.90f, 0.445f);
-            Txt(rt, "Opponent", GraveText.Opponent(f), 56f, Ink, TextAlignmentOptions.Center, FontStyles.Bold, 0.08f, 0.315f, 0.92f, 0.395f);
-            Txt(rt, "Occasion", GraveText.Occasion(f), 34f, InkSoft, TextAlignmentOptions.Center, FontStyles.Normal, 0.08f, 0.262f, 0.92f, 0.315f);
+            Txt(rt, "EncounterLabel", f.TimesFallen > 1 ? "Latest encounter" : "Final encounter", 36f, InkSoft, TextAlignmentOptions.Center, FontStyles.Normal, 0.10f, 0.340f, 0.90f, 0.386f);
+            Txt(rt, "Opponent", GraveText.Opponent(f), 54f, Ink, TextAlignmentOptions.Center, FontStyles.Bold, 0.08f, 0.268f, 0.92f, 0.340f);
+            Txt(rt, "Occasion", GraveText.Occasion(f), 34f, InkSoft, TextAlignmentOptions.Center, FontStyles.Normal, 0.08f, 0.218f, 0.92f, 0.268f);
 
-            var legend = Txt(rt, "Legend", GraveText.Legend(f), 46f, Ink, TextAlignmentOptions.Center, FontStyles.Italic, 0.12f, 0.085f, 0.88f, 0.215f);
+            var legend = Txt(rt, "Legend", GraveText.Legend(f), 46f, Ink, TextAlignmentOptions.Center, FontStyles.Italic, 0.12f, 0.085f, 0.88f, 0.208f);
             legend.textWrappingMode = TextWrappingModes.Normal;
+        }
+
+        // ------------------------------------------------------------------ the chronicle: every death of a hero who fell more than once
+        // Up to six deaths (the latest six), three to a page. The words are the ones frozen in each record at the time of death.
+        const int ChronicleMax = 6;
+
+        static void BuildChronicle(RectTransform rt, FallenFighter f, bool rightPage)
+        {
+            int total = f.deaths != null ? f.deaths.Count : 0;
+            int first = Mathf.Max(0, total - ChronicleMax);
+            int shown = total - first;
+            int leftCount = (shown + 1) / 2;
+            int from = rightPage ? first + leftCount : first;
+            int count = rightPage ? shown - leftCount : leftCount;
+
+            Txt(rt, "Title", rightPage ? "Chronicle" : "Chronicle of Deaths", 62f, Ink, TextAlignmentOptions.Center, FontStyles.Bold, 0.10f, 0.865f, 0.90f, 0.935f);
+            string sub = rightPage ? "continued" : f.displayName + ":  fallen " + f.TimesFallen + (f.TimesFallen == 1 ? " time" : " times") +
+                                                   ",  returned " + f.TimesResurrected + (f.TimesResurrected == 1 ? " time" : " times");
+            Txt(rt, "Sub", sub, 34f, InkSoft, TextAlignmentOptions.Center, FontStyles.Italic, 0.08f, 0.818f, 0.92f, 0.866f);
+            if (!rightPage && first > 0)
+                Txt(rt, "Earlier", "(" + first + " earlier death" + (first == 1 ? "" : "s") + " not shown)", 28f, InkSoft, TextAlignmentOptions.Center, FontStyles.Normal, 0.08f, 0.785f, 0.92f, 0.822f);
+
+            for (int k = 0; k < count; k++)
+            {
+                var r = f.deaths[from + k];
+                float top = 0.790f - k * 0.238f;
+                if (k > 0) Img(rt, "Divider" + k, Frame, 0.14f, top + 0.008f, 0.86f, top + 0.011f);
+
+                Txt(rt, "Head" + k, "Death " + r.number + "  -  Level " + r.heroLevel + "  -  Battle " + r.BattleNumber, 40f, Ink, TextAlignmentOptions.Center, FontStyles.Bold,
+                    0.08f, top - 0.050f, 0.92f, top);
+                string by = string.IsNullOrEmpty(r.killerName) ? "an unknown foe" : (r.killerIsBoss && !r.killerName.StartsWith("Boss ") ? "Boss " : "") + r.killerName;
+                if (!string.IsNullOrEmpty(r.killerArchetype)) by += "  (" + r.killerArchetype + ")";
+                Txt(rt, "By" + k, by + "  -  " + GraveText.ModeName(r.mode), 32f, InkSoft, TextAlignmentOptions.Center, FontStyles.Normal, 0.06f, top - 0.098f, 0.94f, top - 0.050f);
+                var ep = Txt(rt, "Epitaph" + k, r.epitaph, 36f, Ink, TextAlignmentOptions.Center, FontStyles.Italic, 0.10f, top - 0.190f, 0.90f, top - 0.098f);
+                ep.textWrappingMode = TextWrappingModes.Normal;
+                bool latestAndDead = from + k == total - 1 && !r.resurrected;
+                Txt(rt, "Fate" + k, r.resurrected ? "Resurrected" : (latestAndDead ? "Rests in the Hall of the Fallen" : "Rests"), 30f,
+                    r.resurrected ? Resurrected : InkSoft, TextAlignmentOptions.Center, r.resurrected ? FontStyles.Bold : FontStyles.Normal,
+                    0.10f, top - 0.228f, 0.90f, top - 0.190f);
+            }
         }
 
         // ------------------------------------------------------------------ small UI helpers (same look as the other pages)
@@ -159,7 +212,12 @@ namespace Game
         }
     }
 
-    /// <summary>The words on a hero's graves: how they fell, against whom, and what they leave behind. Same hero = same words every time.</summary>
+    /// <summary>
+    /// The words on a hero's graves: how they fell, against whom, and what they leave behind.
+    /// The epitaph, the closing line and the epithet of a death are generated ONCE, when it happens (Freeze), and stored in its DeathRecord.
+    /// Epitaph(f), Legend(f) and Epithet(f) only read what is stored, so new text variations never change an old memorial.
+    /// (The Generate... methods are the generators; an old memorial without stored text is frozen from them when the save is loaded.)
+    /// </summary>
     public static class GraveText
     {
         // ---- small helpers
@@ -169,6 +227,7 @@ namespace Game
             {
                 uint h = 2166136261;
                 string s = (f.displayName ?? "") + "|" + f.fights + "|" + f.wins;
+                if (f.deaths != null && f.deaths.Count > 1) s += "|d" + f.deaths.Count;      // a later death of the same hero reads differently (the first death keeps its old seed)
                 for (int i = 0; i < s.Length; i++) { h ^= s[i]; h *= 16777619; }
                 return (int)(h & 0x7fffffff);
             }
@@ -208,6 +267,21 @@ namespace Game
             return n;
         }
 
+        public static int SeedPublic(FallenFighter f) { return Seed(f); }
+        public static string WhoPublic(FallenFighter f) { return KillerClean(f).Length > 0 ? Who(f) : "an unknown foe"; }
+
+        public static string ModeName(FightMode m)
+        {
+            switch (m)
+            {
+                case FightMode.Boss: return "Boss Fight";
+                case FightMode.Group: return "Team Battle";
+                case FightMode.GroupDeathMatch: return "Group Death Match";
+                case FightMode.LastHero: return "Last Hero Standing";
+                default: return "Arena Fight to the Death";
+            }
+        }
+
         static string ModeLabel(FallenFighter f)
         {
             if (!f.detailed) return "";
@@ -222,8 +296,19 @@ namespace Game
         }
 
         // ---- the pieces shown on the pages
+        /// <summary>The epithet under the name: the one frozen at death (a hero who is alive again after his first death shows "The Returned").</summary>
         public static string Epithet(FallenFighter f)
         {
+            var living = DeathLegacy.LivingEpithet(f);
+            if (living != null) return living;
+            var r = f.Latest;
+            return r != null && !string.IsNullOrEmpty(r.epithet) ? r.epithet : GenerateEpithet(f);
+        }
+
+        public static string GenerateEpithet(FallenFighter f)
+        {
+            var special = DeathLegacy.PickText(LegacyKind.Epithet, DeathLegacy.Context(f));
+            if (special != null) return special;
             if (!f.detailed) return f.wins == 0 ? "The Unproven" : "The Fallen";
             if (f.bossesDefeated >= 3) return "The Boss Breaker";
             if (f.bestStreak >= 8) return "The Unbroken";
@@ -250,8 +335,17 @@ namespace Game
             return mode.Length == 0 ? battle : battle + "  -  " + mode;
         }
 
+        /// <summary>The epitaph frozen at the time of death.</summary>
         public static string Epitaph(FallenFighter f)
         {
+            var r = f.Latest;
+            return r != null && !string.IsNullOrEmpty(r.epitaph) ? r.epitaph : GenerateEpitaph(f);
+        }
+
+        public static string GenerateEpitaph(FallenFighter f)
+        {
+            var special = DeathLegacy.PickText(LegacyKind.Epitaph, DeathLegacy.Context(f));
+            if (special != null) return special;
             var p = f.Pron();
             string who = Who(f);
             string poss = Poss(p);
@@ -348,8 +442,17 @@ namespace Game
             "The slayer has fallen, but the slain are not forgotten.", "Death finally found a worthy opponent."
         };
 
+        /// <summary>The closing line frozen at the time of death.</summary>
         public static string Legend(FallenFighter f)
         {
+            var r = f.Latest;
+            return r != null && !string.IsNullOrEmpty(r.legend) ? r.legend : GenerateLegend(f);
+        }
+
+        public static string GenerateLegend(FallenFighter f)
+        {
+            var special = DeathLegacy.PickText(LegacyKind.Legend, DeathLegacy.Context(f));
+            if (special != null) return special;
             int seed = Seed(f);
             string line = null;
 
@@ -380,6 +483,27 @@ namespace Game
 
             string killer = KillerClean(f).Length > 0 ? Who(f) : "an unknown foe";
             return line.Replace("{killer}", killer);
+        }
+
+        // ------------------------------------------------------------------ freezing
+        /// <summary>Writes the epitaph, legend and epithet of the LATEST death into its record, unless they are already there. Never changes a text that exists.</summary>
+        public static void Freeze(FallenFighter f)
+        {
+            if (f == null || f.deaths == null || f.deaths.Count == 0) return;
+            FreezeAt(f, f.deaths.Count - 1);
+        }
+
+        /// <summary>The same for the death with this index (the memorial is looked at as it was then).</summary>
+        public static void FreezeAt(FallenFighter f, int index)
+        {
+            if (f == null || f.deaths == null || index < 0 || index >= f.deaths.Count) return;
+            var r = f.deaths[index];
+            if (!string.IsNullOrEmpty(r.epitaph) && !string.IsNullOrEmpty(r.legend) && !string.IsNullOrEmpty(r.epithet)) return;
+
+            var view = index == f.deaths.Count - 1 ? f : f.ViewAt(index);
+            if (string.IsNullOrEmpty(r.epithet)) r.epithet = GenerateEpithet(view);
+            if (string.IsNullOrEmpty(r.epitaph)) r.epitaph = GenerateEpitaph(view);
+            if (string.IsNullOrEmpty(r.legend)) r.legend = GenerateLegend(view);
         }
     }
 }

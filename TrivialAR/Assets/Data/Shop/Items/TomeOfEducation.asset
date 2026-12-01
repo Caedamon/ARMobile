@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24b88ab108d51e941b0117e2a225e607, type: 3}
+  m_Name: TomeOfEducation
+  m_EditorClassIdentifier: Assembly-CSharp::Economy.ShopItemDefinition
+  itemId: tome_education
+  displayName: Tome of Education
+  icon: {fileID: 21300000, guid: e6ddc6cee0d14474585c13f6f9cd260e, type: 3}
+  category: 1
+  sortOrder: 120
+  loreDescription: Teachings preserved from the academies of the Empire, bound for
+    those who prefer to win through preparation.
+  description: Permanently raises your hero's Education by 1 (up to the maximum of
+    15). The book is used up when read.
+  murrayComments:
+  - Knowledge is power! Unlike ignorance, however, knowledge costs money.
+  - 'Reading: the art of paying for somebody else''s mistakes in advance.'
+  - Please do not eat the pages. It voids the warranty.
+  dropWeight: 4
+  forSale: 1
+  group: 1
+  arPrefab: {fileID: 0}
+  durationKind: 2
+  target: 0
+  stackable: 1
+  effectStackable: 1
+  usageRequirement: The hero's Education is below the maximum.
+  effect: 5
+  use: 2
+  stat: 2
+  variants:
+  - offered: 1
+    price: 500
+    strength: 0
+    durationSeconds: 0
+  - offered: 0
+    price: 500
+    strength: 0
+    durationSeconds: 0
+  - offered: 0
+    price: 500
+    strength: 0
+    durationSeconds: 0

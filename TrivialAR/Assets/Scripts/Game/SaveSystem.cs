@@ -32,6 +32,7 @@ namespace Game
                 if (data != null && data.fallen == null) data.fallen = new List<FallenFighter>();   // saves from before the Book
                 if (data != null && data.run == null) data.run = new RunState();                   // saves from before the schedule
                 if (data != null && data.run.cards == null) data.run.cards = new List<FightCard>();
+                GraveLedger.Normalize(data);                                                       // one memorial per hero, death history and frozen epitaphs (see GraveLedger)
                 return data;
             }
             catch (Exception e)
@@ -43,7 +44,11 @@ namespace Game
 
         public static void Save(SaveData data)
         {
-            try { File.WriteAllText(FilePath, JsonUtility.ToJson(data, true)); }
+            try
+            {
+                GraveLedger.Normalize(data);
+                File.WriteAllText(FilePath, JsonUtility.ToJson(data, true));
+            }
             catch (Exception e) { Debug.LogWarning("[Save] Could not write save file: " + e.Message); }
         }
 
