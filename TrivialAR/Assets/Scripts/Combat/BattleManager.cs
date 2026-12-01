@@ -20,6 +20,7 @@ namespace Combat
 
         readonly List<MeleeAI> _units = new();
         int _roundIdx = 0;
+        int _lastLoggedCount = -1;      // the unit count last written to the Console (so the same line is not written again and again)
 
         void Start()
         {
@@ -32,8 +33,12 @@ namespace Combat
             _units.Clear();
             // Skip disabled units (roster display fighters have their AI switched off).
             foreach (var u in FindObjectsByType<MeleeAI>(FindObjectsSortMode.None))
-                if (u != null && u.isActiveAndEnabled && !u.UsesRealtimeBrain) _units.Add(u);
-            if (log) Debug.Log($"[Battle] DiscoverUnits → {_units.Count}");
+                if (u != null && u.isActiveAndEnabled) _units.Add(u);
+            if (log && _units.Count != _lastLoggedCount)
+            {
+                _lastLoggedCount = _units.Count;
+                Debug.Log($"[Battle] DiscoverUnits → {_units.Count}");
+            }
         }
 
         IEnumerator BattleLoop()
@@ -46,7 +51,8 @@ namespace Combat
                 for (int i = _units.Count - 1; i >= 0; i--)
                     if (!_units[i] || _units[i].IsDead) _units.RemoveAt(i);
 
-                if (_units.Count == 0) { yield return null; continue; }
+                // nobody to fight (hub, shop, real-time fighting): look again a few times a second, not every frame
+                if (_units.Count == 0) { yield return new WaitForSecondsRealtime(0.1f); continue; }
 
                 _roundIdx++;
                 if (log) Debug.Log($"[Battle] Round #{_roundIdx}");

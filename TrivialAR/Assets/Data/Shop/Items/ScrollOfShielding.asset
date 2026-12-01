@@ -14,10 +14,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Economy.ShopItemDefinition
   itemId: scroll_shielding
   displayName: Scroll of Shielding
-  description: 'A ward against harm: you take {0}% less damage for one fight.'
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 4003f179e3bd9814382b58306502e653, type: 3}
   category: 0
   sortOrder: 10
+  loreDescription: An enchanted scroll that surrounds its bearer with a protective
+    barrier of condensed Mana, weakening incoming attacks before they reach the body.
+  description: Reduces the damage you take by {0}% for one fight.
+  murrayComments:
+  - A magical shield! For those who have yet to discover the remarkable advantages
+    of not having flesh.
+  - I wore one of these once. Nobody could hit me. Nobody could find me either, but
+    that is a separate matter.
+  - The scroll protects you. Your dignity is extra, and not included.
+  forSale: 1
+  group: 0
+  arPrefab: {fileID: 0}
+  durationKind: 0
+  target: 0
+  stackable: 1
+  effectStackable: 0
+  usageRequirement: 
   effect: 2
   use: 0
   variants:

@@ -34,6 +34,20 @@ namespace Fighters
         public ArchetypeModifier(ArchetypeModifierKind kind, int points) { this.kind = kind; this.points = points; }
     }
 
+    /// <summary>How a value in a character's profile table is coloured.</summary>
+    public enum ProfileTone { Plain, Faint, Good, Bad, Gold }
+
+    /// <summary>One line of a character's profile table in the Codex ("Ego: Immeasurable").</summary>
+    [Serializable]
+    public struct ProfileRow
+    {
+        public string label;
+        public string value;
+        public ProfileTone tone;
+
+        public ProfileRow(string label, string value, ProfileTone tone) { this.label = label; this.value = value; this.tone = tone; }
+    }
+
     /// <summary>
     /// Room for the unique innate abilities that archetypes will get later (a Vampire draining life, a Paladin smiting the undead...).
     /// Nothing implements this yet: make an asset type that derives from it, add it to an archetype's "abilities" list, and let
@@ -73,6 +87,25 @@ namespace Fighters
 
         [Tooltip("The skills of this archetype (Skill assets). Innate ones the fighter has from the start; the rest are learned with talent points. Made by Tools > Kaiju > Skills > Create Skills.")]
         public List<ArchetypeSkill> skills = new List<ArchetypeSkill>();
+
+        [Header("Character entry (a person, not a fighter class: Murray the merchant)")]
+        [Tooltip("Tick for a story character. The page shows the whole lore (nothing hidden), a profile table instead of modifiers and a 'known weaknesses' line. Leave Model Ids empty so no fight ever uses it.")]
+        public bool isCharacter = false;
+        [Tooltip("The model drawn on the left page when Model Ids is empty (a catalog model id, like Skeleton_Minion).")]
+        public string portraitModelId = "";
+        [Tooltip("The line under the name (a class entry shows 'Playable class' / 'Enemy class' there). Empty = the usual one.")]
+        public string classLabel = "";
+        [Tooltip("The page is a '???' until this PlayerPrefs counter is above 0 (Murray: kaiju.merchant.visits, i.e. after the first visit to his shop). Empty = known from the start.")]
+        public string unlockCounterKey = "";
+        [Tooltip("What the undiscovered left page says.")]
+        [TextArea(1, 3)] public string undiscoveredHint = "";
+        [Tooltip("The table on the right page (up to 6 lines).")]
+        public List<ProfileRow> profile = new List<ProfileRow>();
+        public string weaknessLabel = "Known weaknesses";
+        [TextArea(1, 3)] public string weakness = "";
+        [Tooltip("The two small lines at the foot of the left page. {count} is replaced by the unlock counter. Empty = the usual 'Encountered / Defeated'.")]
+        public string footerLeft = "";
+        public string footerRight = "";
 
         /// <summary>The stable id used for saved discovery progress.</summary>
         public string Id { get { return !string.IsNullOrEmpty(archetypeId) ? archetypeId : name; } }

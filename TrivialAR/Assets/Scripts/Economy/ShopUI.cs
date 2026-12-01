@@ -11,7 +11,8 @@ namespace Economy
 {
     /// <summary>
     /// All the shop screens, drawn in code from the sprites of the ShopSkin: the small launcher (Shop button + Gold) on the hub, the shop window,
-    /// the "prepare for battle" window (pick scrolls before a fight) and the "bring back a hero" window (Scroll of Resurrection).
+    /// the "prepare for battle" window (pick scrolls before a fight), the "bring back a hero" window (Scroll of Resurrection), the on-screen
+    /// part of the AR shop (Leave, Gold, the sheet about the scroll you tapped) and the Shop picker on the Settings screen.
     /// It has its own canvases and its own touch handling, and never touches the GameUI. The GameController opens and closes it.
     /// </summary>
     public sealed partial class ShopUI : MonoBehaviour
@@ -37,7 +38,7 @@ namespace Economy
         const float FrameW = 982f;
         const float InnerX = 56f, InnerW = 870f, InnerTop = 216f;
 
-        enum Panel { None, Shop, Prepare, Resurrect }
+        enum Panel { None, Shop, Prepare, Resurrect, Ar }
 
         ShopSkin _skin;
         static ShopSkin _blankSkin;
@@ -56,7 +57,7 @@ namespace Economy
         int _resCount;
 
         Panel _open;
-        RectTransform _shopRoot, _prepareRoot, _resurrectRoot, _dialogRoot;
+        RectTransform _shopRoot, _prepareRoot, _resurrectRoot, _arRoot, _dialogRoot;
         TMP_Text _toast;
         float _toastUntil;
 
@@ -81,6 +82,7 @@ namespace Economy
             BuildCanvases();
             BuildLauncher();
             BuildToast();
+            BuildSettingsOverlay();
             _launchRoot.gameObject.SetActive(false);
             ShopState.Changed += OnStateChanged;
         }
@@ -200,6 +202,7 @@ namespace Economy
             string g = Gold(Wallet.Gold);
             if (_launchGold != null) _launchGold.text = g;
             if (_shopGold != null) _shopGold.text = g;
+            if (_arGold != null) _arGold.text = g;
         }
 
         // ------------------------------------------------------------------ toast (a short message at the top)
@@ -237,6 +240,7 @@ namespace Economy
             if (_shopRoot != null) _shopRoot.gameObject.SetActive(false);
             if (_prepareRoot != null) _prepareRoot.gameObject.SetActive(false);
             if (_resurrectRoot != null) _resurrectRoot.gameObject.SetActive(false);
+            if (_arRoot != null) _arRoot.gameObject.SetActive(false);
             if (_panelCanvas != null) _panelCanvas.gameObject.SetActive(false);
             RefreshLauncher();
         }
@@ -247,6 +251,7 @@ namespace Economy
             if (_shopRoot != null) _shopRoot.gameObject.SetActive(false);
             if (_prepareRoot != null) _prepareRoot.gameObject.SetActive(false);
             if (_resurrectRoot != null) _resurrectRoot.gameObject.SetActive(false);
+            if (_arRoot != null) _arRoot.gameObject.SetActive(false);
             _open = p;
             _panelCanvas.gameObject.SetActive(true);
             root.gameObject.SetActive(true);
@@ -363,6 +368,8 @@ namespace Economy
             if (Screen.safeArea != _lastSafe) ApplySafeArea();
             AdaptScalers();
             UpdateToast();
+            UpdateSettingsOverlay();
+            UpdateMurray();
             HandleInput();
         }
 
@@ -377,6 +384,8 @@ namespace Economy
             if (_open == Panel.Shop) return _shopRoot;
             if (_open == Panel.Prepare) return _prepareRoot;
             if (_open == Panel.Resurrect) return _resurrectRoot;
+            if (_open == Panel.Ar) return _arRoot;
+            if (_settingsRoot != null && _settingsRoot.gameObject.activeInHierarchy) return _settingsRoot;
             if (_launchRoot != null && _launchRoot.gameObject.activeInHierarchy) return _launchRoot;
             return null;
         }

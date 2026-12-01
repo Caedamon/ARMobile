@@ -10,8 +10,8 @@ namespace Economy
     /// <summary>The shop window: a Scrolls tab (what is for sale) and an Owned tab (what you carry).</summary>
     public sealed partial class ShopUI
     {
-        const float ShopFrameH = 1560f;
-        const float ShopRowH = 300f, OwnedRowH = 200f, RowGap = 14f;
+        const float ShopFrameH = 1760f;
+        const float ShopRowH = 392f, OwnedRowH = 200f, RowGap = 14f;
 
         TMP_Text _shopGold, _shopMessage;
         ShopButton _tabScrolls, _tabOwned;
@@ -29,17 +29,19 @@ namespace Economy
             ShowPanel(Panel.Shop, _shopRoot);
             SetTab(0);
             SetShopMessage("", _skin.text);
+            StartMurrayVisit();
         }
 
         void CloseShop()
         {
             CloseAll();
+            MurrayGoodbye();
             if (ShopClosed != null) ShopClosed();
         }
 
         void BuildShop()
         {
-            var frame = BuildFrame("ShopWindow", "Merchant", ShopFrameH, CloseShop, out _shopRoot);
+            var frame = BuildFrame("ShopWindow", Game.MerchantDialogue.Current.merchantName, ShopFrameH, CloseShop, out _shopRoot);
 
             _tabScrolls = Btn(frame, "TabScrolls", "Scrolls", _skin.tabNormal, _skin.tabSelected, null, InnerX, InnerTop + 8f, 190f, 72f, 36f, _skin.text, new Color(0.25f, 0.22f, 0.20f));
             _tabScrolls.onClick = () => SetTab(0);
@@ -53,7 +55,9 @@ namespace Economy
             _shopGold = FitTxt(bar.transform, "Gold", Gold(Wallet.Gold), 40f, 22f, _skin.gold, TextAlignmentOptions.Right, FontStyles.Bold);
             Place(_shopGold.rectTransform, 64f, 8f, 324f, 56f);
 
-            _shopList = BuildList(frame, InnerX, InnerTop + 96f, InnerW, ShopFrameH - InnerTop - 96f - 132f);
+            BuildMurrayStrip(frame, InnerTop + 96f);
+            float listTop = InnerTop + 96f + MurrayStripH;
+            _shopList = BuildList(frame, InnerX, listTop, InnerW, ShopFrameH - listTop - 132f);
 
             _shopMessage = FitTxt(frame, "Message", "", 34f, 20f, _skin.text, TextAlignmentOptions.Center);
             Place(_shopMessage.rectTransform, InnerX, ShopFrameH - 124f, InnerW, 70f);
@@ -149,6 +153,11 @@ namespace Economy
             Place(row.rectTransform, 6f, y, InnerW - 12f, ShopRowH);
             var r = row.rectTransform;
 
+            // the whole left part of the row is a tap area: tapping it asks Murray what he thinks of the item (the quality chips and Buy lie on top of it)
+            var pick = Btn(r, "Pick", null, null, null, null, 0f, 0f, 640f, ShopRowH - 100f, 20f, Color.white, Color.clear);
+            pick.invisible = true; pick.Apply(); pick.clipTo = _shopList.viewport;
+            { var pi = item; var pq = q; pick.onClick = () => { if (_talk != null) MurraySay(_talk.Browse(pi, pq)); }; }
+
             AddSlot(r, item, qc, 20f, 20f, 150f);
 
             string title = item.displayName;
@@ -159,8 +168,13 @@ namespace Economy
             var owned = FitTxt(r, "Owned", have > 0 ? "You own " + have : "", 26f, 18f, _skin.mutedText, TextAlignmentOptions.Left);
             Place(owned.rectTransform, 190f, 62f, 440f, 32f);
 
-            var desc = FitTxt(r, "Desc", item.Describe(q), 27f, 18f, _skin.text, TextAlignmentOptions.TopLeft);
-            Place(desc.rectTransform, 190f, 96f, 440f, 104f);
+            var lore = FitTxt(r, "Lore", item.LoreText, 25f, 16f, _skin.mutedText, TextAlignmentOptions.TopLeft, FontStyles.Italic);
+            lore.textWrappingMode = TextWrappingModes.Normal;
+            Place(lore.rectTransform, 190f, 96f, 440f, 112f);
+
+            var desc = FitTxt(r, "Desc", string.IsNullOrEmpty(item.Describe(q)) ? "" : "Effect: " + item.Describe(q), 27f, 18f, _skin.text, TextAlignmentOptions.TopLeft, FontStyles.Bold);
+            desc.textWrappingMode = TextWrappingModes.Normal;
+            Place(desc.rectTransform, 190f, 214f, 440f, 78f);
 
             // quality buttons (only items that have more than one quality)
             if (item.OfferedCount > 1)
@@ -172,11 +186,12 @@ namespace Economy
                     if (!item.Offers(iq)) continue;
                     bool on = iq == q;
                     var chip = Btn(r, "Chip" + i, ItemQualities.Label(iq), on && _skin.tabSelected != null ? _skin.tabSelected : _skin.tabNormal, _skin.tabSelected, null,
-                                   cx, 216f, 142f, 64f, 28f, ItemQualities.Colour(iq), on ? new Color(0.45f, 0.36f, 0.16f) : new Color(0.25f, 0.22f, 0.20f));
+                                   cx, 306f, 142f, 64f, 28f, ItemQualities.Colour(iq), on ? new Color(0.45f, 0.36f, 0.16f) : new Color(0.25f, 0.22f, 0.20f));
                     chip.clipTo = _shopList.viewport;
                     if (chip.label != null) chip.label.fontStyle = on ? TMPro.FontStyles.Bold : TMPro.FontStyles.Normal;
                     string id = item.Id; var chosenQ = iq;
-                    chip.onClick = () => { _chosen[id] = chosenQ; RefreshShop(); };
+                    var chipItem = item;
+                    chip.onClick = () => { _chosen[id] = chosenQ; RefreshShop(); if (_talk != null) MurraySay(_talk.Browse(chipItem, chosenQ)); };
                     cx += 150f;
                 }
             }
@@ -188,7 +203,7 @@ namespace Economy
             Place(pt.rectTransform, 690f, 32f, 150f, 52f);
 
             var buy = Btn(r, "Buy", check == PurchaseResult.StackFull ? "Full" : "Buy", _skin.buttonNormal, _skin.buttonPressed, _skin.buttonDisabled,
-                          646f, 196f, 190f, 84f, 42f, Color.white, new Color(0.55f, 0.12f, 0.10f));
+                          646f, 288f, 190f, 84f, 42f, Color.white, new Color(0.55f, 0.12f, 0.10f));
             buy.clipTo = _shopList.viewport;
             buy.dimmed = check != PurchaseResult.Ok;
             buy.Apply();
@@ -228,6 +243,7 @@ namespace Economy
             if (check != PurchaseResult.Ok)
             {
                 SetShopMessage(ShopService.Describe(check, item, q), _skin.bad);
+                if (_talk != null) MurraySay(_talk.Purchase(check, item, q));
                 return;
             }
             int price = item.Price(q);
@@ -242,6 +258,7 @@ namespace Economy
         {
             var result = ShopService.Purchase(item, q);
             SetShopMessage(ShopService.Describe(result, item, q), result == PurchaseResult.Ok ? _skin.good : _skin.bad);
+            if (_talk != null) MurraySay(_talk.Purchase(result, item, q));
             RefreshShop();
         }
     }

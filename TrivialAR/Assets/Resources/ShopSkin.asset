@@ -28,6 +28,12 @@ MonoBehaviour:
   goldBar: {fileID: 21300000, guid: 4a7b9c1a75176e64b9747bc065d1276b, type: 3}
   coin: {fileID: 21300000, guid: 54de4ff567e2f9e468364e8663fb71e4, type: 3}
   dialog: {fileID: 21300000, guid: a8c4a3d9626da9543abcc19f462ec446, type: 3}
+  iconMusic: {fileID: 21300000, guid: 4760b2706e6c01142a49fb346b5628e8, type: 3}
+  iconMusicOff: {fileID: 21300000, guid: dba5d60f05df6db418c2c501f3b63b89, type: 3}
+  iconSound: {fileID: 21300000, guid: edffb8969958e4443b0ceb1a5e268634, type: 3}
+  iconSoundOff: {fileID: 21300000, guid: e6e56554bdb4d9a4092929cd205ac310, type: 3}
+  iconArrowLeft: {fileID: 21300000, guid: bc3a22e36a5114c43bd2a80ea2f2089c, type: 3}
+  iconArrowRight: {fileID: 21300000, guid: 4233cfea89e350e40b0bd9b9020f1bba, type: 3}
   ink: {r: 0.16, g: 0.1, b: 0.05, a: 1}
   text: {r: 0.92, g: 0.9, b: 0.84, a: 1}
   mutedText: {r: 0.66, g: 0.64, b: 0.58, a: 1}

@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb6a05155c6dfc9438082102e82b62d9, type: 3}
+  m_Name: Murray
+  m_EditorClassIdentifier: Assembly-CSharp::Fighters.ArchetypeDefinition
+  archetypeId: murray
+  displayName: Murray, the Magnificent
+  classification: 1
+  modelIds: []
+  description: According to Murray, he is an ancient and immensely powerful being
+    whose deeds have shaped the course of history. Unfortunately, all known records
+    of these achievements appear to have been written by Murray himself.
+  modifiers: []
+  abilities: []
+  skills: []
+  isCharacter: 1
+  portraitModelId: Skeleton_Minion
+  classLabel: Merchant of Questionable Morality
+  unlockCounterKey: kaiju.merchant.visits
+  undiscoveredHint: Someone of great importance keeps a shop on the hub. He will
+    insist that you visit.
+  profile:
+  - label: Might
+    value: Classified
+    tone: 1
+  - label: Ego
+    value: Immeasurable
+    tone: 4
+  - label: Education
+    value: Self-proclaimed
+    tone: 0
+  - label: Insight
+    value: Questionable
+    tone: 3
+  - label: Gold
+    value: Never enough
+    tone: 4
+  weaknessLabel: Known weaknesses
+  weakness: Customers who leave without purchasing anything.
+  footerLeft: Visits  {count}
+  footerRight: Defeated  Never

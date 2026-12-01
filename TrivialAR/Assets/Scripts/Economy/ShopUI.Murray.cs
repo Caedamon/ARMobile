@@ -1,0 +1,113 @@
+// File: Assets/Scripts/Economy/ShopUI.Murray.cs
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+using static Economy.ShopWidgets;
+
+namespace Economy
+{
+    /// <summary>
+    /// Murray in the 2D shop: his portrait, his name and title, and a dialogue box under the tabs. What he says comes from Game.MerchantTalk (the AR stall
+    /// uses the same one); this file only draws it, types it out letter by letter and asks for an idle remark now and then.
+    /// </summary>
+    public sealed partial class ShopUI
+    {
+        const float MurrayStripH = 196f;
+        const float CharsPerSecond = 70f;
+        const float IdleMin = 12f, IdleMax = 20f;
+
+        Game.MerchantTalk _talk;
+        TMP_Text _murrayLine, _murrayName, _murrayTitle, _murrayInitial;
+        Image _murrayPortrait;
+        float _lineShownAt, _nextIdleAt;
+        bool _lineActive;
+
+        void BuildMurrayStrip(RectTransform frame, float y)
+        {
+            var strip = Img(frame, "MurrayStrip", _skin.row, new Color(0.16f, 0.15f, 0.15f, 1f), false);
+            Place(strip.rectTransform, InnerX, y, InnerW, MurrayStripH - 12f);
+            var s = strip.rectTransform;
+
+            var frameImg = Img(s, "PortraitFrame", _skin.slot, new Color(0.08f, 0.08f, 0.08f, 1f), false);
+            Place(frameImg.rectTransform, 14f, 10f, 160f, 160f);
+            if (_skin.slot != null) frameImg.color = Color.Lerp(Color.white, _skin.gold, 0.9f);
+
+            _murrayPortrait = Img(frameImg.transform, "Portrait", null, new Color(0.22f, 0.20f, 0.17f, 1f), false);
+            Place(_murrayPortrait.rectTransform, 14f, 14f, 132f, 132f);
+            _murrayPortrait.preserveAspect = true;
+            _murrayInitial = Txt(_murrayPortrait.transform, "Initial", "M", 90f, _skin.gold, TextAlignmentOptions.Center, FontStyles.Bold);
+            Stretch(_murrayInitial.rectTransform);
+
+            _murrayName = FitTxt(s, "MerchantName", "Murray", 42f, 24f, _skin.gold, TextAlignmentOptions.Left, FontStyles.Bold);
+            Place(_murrayName.rectTransform, 192f, 6f, 300f, 50f);
+            _murrayTitle = FitTxt(s, "MerchantTitle", "", 24f, 14f, _skin.mutedText, TextAlignmentOptions.Left, FontStyles.Italic);
+            Place(_murrayTitle.rectTransform, 192f, 52f, 650f, 30f);
+
+            _murrayLine = FitTxt(s, "MerchantLine", "", 30f, 18f, _skin.text, TextAlignmentOptions.TopLeft);
+            _murrayLine.overflowMode = TextOverflowModes.Truncate;
+            Place(_murrayLine.rectTransform, 192f, 84f, 652f, 96f);
+        }
+
+        /// <summary>Called when the shop window opens: a fresh visit with Murray.</summary>
+        void StartMurrayVisit()
+        {
+            var items = new System.Collections.Generic.List<ShopItemDefinition>();
+            var cfg = ShopConfig.Current;
+            if (cfg.catalog != null)
+                foreach (var it in cfg.catalog) if (it != null && it.category == ShopCategory.Scrolls && it.OfferedCount > 0) items.Add(it);
+
+            _talk = new Game.MerchantTalk(items);
+            if (_murrayName != null) _murrayName.text = _talk.MerchantName;
+            if (_murrayTitle != null) _murrayTitle.text = _talk.Title;
+            if (_murrayPortrait != null)
+            {
+                bool has = _talk.Portrait != null;
+                _murrayPortrait.sprite = has ? _talk.Portrait : null;
+                _murrayPortrait.color = has ? Color.white : new Color(0.22f, 0.20f, 0.17f, 1f);
+                if (_murrayInitial != null)
+                {
+                    _murrayInitial.gameObject.SetActive(!has);
+                    _murrayInitial.text = string.IsNullOrEmpty(_talk.MerchantName) ? "M" : _talk.MerchantName.Substring(0, 1);
+                }
+            }
+            MurraySay(_talk.Open());
+        }
+
+        /// <summary>Murray says something (typed out letter by letter). A null or empty line is ignored.</summary>
+        void MurraySay(string line)
+        {
+            if (string.IsNullOrEmpty(line) || _murrayLine == null) return;
+            _murrayLine.text = line;
+            _murrayLine.maxVisibleCharacters = 0;
+            _lineShownAt = Time.unscaledTime;
+            _lineActive = true;
+            _nextIdleAt = Time.unscaledTime + line.Length / CharsPerSecond + Random.Range(IdleMin, IdleMax);
+        }
+
+        void UpdateMurray()
+        {
+            if (_murrayLine == null || _open != Panel.Shop) return;
+
+            if (_lineActive)
+            {
+                int shown = Mathf.FloorToInt((Time.unscaledTime - _lineShownAt) * CharsPerSecond);
+                int total = _murrayLine.text != null ? _murrayLine.text.Length : 0;
+                if (shown >= total) { _murrayLine.maxVisibleCharacters = 99999; _lineActive = false; }
+                else _murrayLine.maxVisibleCharacters = shown;
+            }
+            else if (_talk != null && _dialogRoot == null && Time.unscaledTime >= _nextIdleAt)
+            {
+                MurraySay(_talk.Idle());
+            }
+        }
+
+        /// <summary>His goodbye, as a toast over the hub (the window is already gone).</summary>
+        void MurrayGoodbye()
+        {
+            if (_talk == null) return;
+            string line = _talk.Close();
+            if (!string.IsNullOrEmpty(line)) Toast(_talk.MerchantName + ": " + line, _skin.gold, 4.5f);
+            _talk = null;
+        }
+    }
+}

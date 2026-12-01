@@ -12,6 +12,7 @@ namespace Game
         public string label;
         public string value;
         public CodexRowState state;
+        public ProfileTone tone;            // only for character profiles
     }
 
     /// <summary>Everything a Codex spread shows, already decided. CodexSpreadView only draws this; it knows no rules.</summary>
@@ -27,6 +28,12 @@ namespace Game
         public bool fullyResearched;
         public int encounters;
         public int victories;
+
+        // character entries (Murray)
+        public bool isCharacter;
+        public string hint;                 // the line on the undiscovered left page (null = the usual one)
+        public string footerLeft, footerRight;
+        public string weaknessLabel, weakness;
     }
 
     /// <summary>Turns an archetype (the data) plus what the player knows (the progress) into a CodexPageModel (what the Book shows).</summary>
@@ -38,6 +45,7 @@ namespace Game
         {
             var m = new CodexPageModel();
             if (settings == null) settings = new CodexSettings();
+            if (a != null && a.isCharacter) return BuildCharacter(a);
             m.discovered = k != null && k.discovered;
 
             if (!m.discovered)
@@ -82,6 +90,48 @@ namespace Game
                     m.rows.Add(row);
                 }
             }
+            return m;
+        }
+
+        // A story character: known from a counter (or from the start), the whole lore shown, a profile table, a weakness.
+        static CodexPageModel BuildCharacter(ArchetypeDefinition a)
+        {
+            var m = new CodexPageModel { isCharacter = true };
+            int count = !string.IsNullOrEmpty(a.unlockCounterKey) ? PlayerPrefs.GetInt(a.unlockCounterKey, 0) : 1;
+            m.discovered = count > 0;
+            m.hint = string.IsNullOrEmpty(a.undiscoveredHint) ? null : a.undiscoveredHint;
+
+            if (!m.discovered)
+            {
+                m.title = "???";
+                m.classLabel = "Undiscovered";
+                m.lore = "Nothing is known about this person yet.";
+                m.loreProgress = "";
+                return m;
+            }
+
+            m.title = a.displayName;
+            m.classLabel = !string.IsNullOrEmpty(a.classLabel) ? a.classLabel : ArchetypeRules.ClassLabel(a.classification);
+            m.lore = Escape(a.description ?? "");
+            m.loreProgress = "";
+            m.fullyResearched = false;
+            m.modifiersLocked = false;
+            if (a.profile != null)
+                foreach (var p in a.profile)
+                {
+                    if (string.IsNullOrEmpty(p.label)) continue;
+                    m.rows.Add(new CodexRow
+                    {
+                        label = p.label,
+                        value = p.value,
+                        state = p.tone == ProfileTone.Good ? CodexRowState.Good : (p.tone == ProfileTone.Bad ? CodexRowState.Bad : CodexRowState.Hidden),
+                        tone = p.tone
+                    });
+                }
+            m.weaknessLabel = a.weaknessLabel;
+            m.weakness = a.weakness;
+            m.footerLeft = string.IsNullOrEmpty(a.footerLeft) ? null : a.footerLeft.Replace("{count}", count.ToString());
+            m.footerRight = string.IsNullOrEmpty(a.footerRight) ? null : a.footerRight;
             return m;
         }
 

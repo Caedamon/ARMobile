@@ -14,11 +14,28 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Economy.ShopItemDefinition
   itemId: scroll_resurrection
   displayName: Scroll of Resurrection
-  description: Brings a fallen hero back to life with every level, stat, talent and
-    memory he had earned. Use it when you choose a new fighter.
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 112badba969fb4a4195519be2c3bb5d0, type: 3}
   category: 0
   sortOrder: 40
+  loreDescription: A scroll containing an ancient ritual capable of recalling a departed
+    soul and restoring its connection to the physical world. The knowledge required
+    to produce such an artefact is possessed by remarkably few practitioners.
+  description: Resurrects one fallen hero, who keeps their previous progression.
+    Use it when you choose a new fighter.
+  murrayComments:
+  - Death is temporary. Business is eternal!
+  - Death is a temporary inconvenience. Poverty, however, is considerably more difficult
+    to cure!
+  - Ten thousand Gold to cheat the grave. The grave itself is considerably cheaper,
+    in case you are comparing.
+  forSale: 1
+  group: 2
+  arPrefab: {fileID: 0}
+  durationKind: 3
+  target: 1
+  stackable: 1
+  effectStackable: 0
+  usageRequirement: A fallen hero in Memento Mori.
   effect: 1
   use: 1
   variants:

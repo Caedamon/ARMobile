@@ -49,6 +49,47 @@ namespace Economy
         [Tooltip("Team fights: the hero went down but the team won: this share of what a win pays.")]
         [Range(0f, 1f)] public float heroFellFactor = 0.5f;
 
+        [Header("The finale (4th fight): a flat reward for winning it")]
+        [Tooltip("Winning the Boss fight pays exactly this much Gold (instead of the formula above). 0 = use the formula.")]
+        [Min(0)] public int bossGold = 500;
+        [Tooltip("Same for the Group Death Match finale.")]
+        [Min(0)] public int groupDeathMatchGold = 500;
+        [Tooltip("Same for the Last Hero Standing finale.")]
+        [Min(0)] public int lastHeroGold = 500;
+
+        [Header("Drops (one roll per defeated opponent, just like the Codex lore fragments)")]
+        [Tooltip("Chance that a defeated opponent drops a scroll or tome (0.2 = 20%). Any item in the catalog that is for sale can drop.")]
+        [Range(0f, 1f)] public float itemDropChance = 0.20f;
+        [Tooltip("Chance that a defeated opponent drops a purse of Gold on top of the fight's pay (0.2 = 20%).")]
+        [Range(0f, 1f)] public float goldDropChance = 0.20f;
+        [Tooltip("A purse holds this share of that opponent's normal Gold value, between Min and Max (random).")]
+        [Min(0f)] public float goldDropMin = 0.5f;
+        [Min(0f)] public float goldDropMax = 1.5f;
+        [Tooltip("How likely an ordinary item is to be the dropped one (relative; the item's own Drop Weight overrides it, 0 there = never drops).")]
+        [Min(0f)] public float itemDropWeight = 10f;
+        [Tooltip("The Scroll of Resurrection is the rarest drop of all: keep this far below the other weights.")]
+        [Min(0f)] public float resurrectionDropWeight = 0.5f;
+        [Tooltip("When an item drops, how its quality is rolled: Normal, Magical, Legendary (relative). Only qualities the item is sold in can drop.")]
+        public float[] dropQualityWeights = { 65f, 25f, 10f };
+
+        public int FinaleGold(FightMode mode)
+        {
+            switch (mode)
+            {
+                case FightMode.Boss:            return bossGold;
+                case FightMode.GroupDeathMatch: return groupDeathMatchGold;
+                case FightMode.LastHero:        return lastHeroGold;
+            }
+            return 0;
+        }
+
+        public float QualityDropWeight(ItemQuality q)
+        {
+            int i = (int)q;
+            if (dropQualityWeights == null || i < 0 || i >= dropQualityWeights.Length) return i == 0 ? 1f : 0f;
+            return Mathf.Max(0f, dropQualityWeights[i]);
+        }
+
         // ------------------------------------------------------------------ access
         static ShopConfig _current;
 

@@ -1,3 +1,4 @@
+using Fighters;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -72,7 +73,7 @@ namespace Game
             Img(rt, "Divider", Frame, 0.18f, 0.235f, 0.82f, 0.239f);
             if (!m.discovered)
             {
-                var hint = Txt(rt, "Hint", "Meet one in the arena, or recruit one, to learn who this is.", 38f, InkSoft, TextAlignmentOptions.Center, FontStyles.Italic, 0.12f, 0.085f, 0.88f, 0.220f);
+                var hint = Txt(rt, "Hint", !string.IsNullOrEmpty(m.hint) ? m.hint : "Meet one in the arena, or recruit one, to learn who this is.", 38f, InkSoft, TextAlignmentOptions.Center, FontStyles.Italic, 0.12f, 0.085f, 0.88f, 0.220f);
                 hint.textWrappingMode = TextWrappingModes.Normal;
                 return;
             }
@@ -82,13 +83,14 @@ namespace Game
                 Txt(rt, "SeenLabel", "Seen in the arena as", 30f, InkSoft, TextAlignmentOptions.Center, FontStyles.Normal, 0.10f, 0.188f, 0.90f, 0.228f);
                 Txt(rt, "Seen", seenAs, 42f, Ink, TextAlignmentOptions.Center, FontStyles.Bold, 0.08f, 0.128f, 0.92f, 0.188f);
             }
-            Txt(rt, "Met", "Encountered  " + m.encounters, 34f, InkSoft, TextAlignmentOptions.Center, FontStyles.Normal, 0.08f, 0.070f, 0.50f, 0.125f);
-            Txt(rt, "Beaten", "Defeated  " + m.victories, 34f, InkSoft, TextAlignmentOptions.Center, FontStyles.Normal, 0.50f, 0.070f, 0.92f, 0.125f);
+            Txt(rt, "Met", m.isCharacter ? (m.footerLeft ?? "") : "Encountered  " + m.encounters, 34f, InkSoft, TextAlignmentOptions.Center, FontStyles.Normal, 0.08f, 0.070f, 0.50f, 0.125f);
+            Txt(rt, "Beaten", m.isCharacter ? (m.footerRight ?? "") : "Defeated  " + m.victories, 34f, InkSoft, TextAlignmentOptions.Center, FontStyles.Normal, 0.50f, 0.070f, 0.92f, 0.125f);
         }
 
         // ------------------------------------------------------------------ right: what is known
         static void BuildRight(RectTransform rt, CodexPageModel m)
         {
+            if (m.isCharacter && m.discovered) { BuildRightCharacter(rt, m); return; }
             Txt(rt, "Title", "Lore", 66f, m.discovered ? Ink : InkFaint, TextAlignmentOptions.Center, FontStyles.Normal, 0.10f, 0.855f, 0.90f, 0.935f);
             Img(rt, "DividerTop", Frame, 0.14f, 0.838f, 0.86f, 0.842f);
 
@@ -132,6 +134,44 @@ namespace Game
             }
             if (rows == 0)
                 Txt(rt, "NoMods", "No special strengths or weaknesses", 38f, InkSoft, TextAlignmentOptions.Center, FontStyles.Italic, 0.12f, 0.20f, 0.88f, 0.322f);
+        }
+
+        // ------------------------------------------------------------------ right page of a character (Murray): the whole lore, a profile table, a weakness
+        static void BuildRightCharacter(RectTransform rt, CodexPageModel m)
+        {
+            Txt(rt, "Title", "Lore", 66f, Ink, TextAlignmentOptions.Center, FontStyles.Normal, 0.10f, 0.855f, 0.90f, 0.935f);
+            Img(rt, "DividerTop", Frame, 0.14f, 0.838f, 0.86f, 0.842f);
+
+            var lore = Txt(rt, "Lore", m.lore, 40f, Ink, TextAlignmentOptions.TopLeft, FontStyles.Normal, 0.12f, 0.575f, 0.88f, 0.825f);
+            lore.textWrappingMode = TextWrappingModes.Normal;
+            lore.fontSizeMin = 20f;
+            lore.richText = true;
+
+            Img(rt, "DividerMid", Frame, 0.14f, 0.566f, 0.86f, 0.570f);
+            Txt(rt, "ModifiersLabel", "Attributes", 44f, InkSoft, TextAlignmentOptions.Center, FontStyles.Normal, 0.10f, 0.510f, 0.90f, 0.562f);
+
+            int rows = 0;
+            foreach (var r in m.rows)
+            {
+                if (rows >= 6) break;
+                float top = 0.502f - rows * 0.058f, bottom = top - 0.053f;
+                Color c = r.tone == ProfileTone.Good ? Good : r.tone == ProfileTone.Bad ? Bad : r.tone == ProfileTone.Gold ? Gold : r.tone == ProfileTone.Faint ? InkFaint : Ink;
+                Txt(rt, "ProfLabel" + rows, r.label, 44f, Ink, TextAlignmentOptions.Left, FontStyles.Normal, 0.14f, bottom, 0.46f, top);
+                var v = Txt(rt, "ProfValue" + rows, r.value, 46f, c, TextAlignmentOptions.Right, FontStyles.Bold, 0.44f, bottom, 0.86f, top);
+                if (r.tone == ProfileTone.Faint) v.fontStyle = FontStyles.Italic | FontStyles.Bold;
+                rows++;
+            }
+
+            float below = 0.502f - rows * 0.058f - 0.004f;      // just under the table
+            if (!string.IsNullOrEmpty(m.weakness))
+            {
+                Img(rt, "DividerWeak", Frame, 0.14f, below - 0.002f, 0.86f, below + 0.002f);
+                Txt(rt, "WeakLabel", string.IsNullOrEmpty(m.weaknessLabel) ? "Known weaknesses" : m.weaknessLabel, 40f, InkSoft, TextAlignmentOptions.Center, FontStyles.Normal,
+                    0.10f, below - 0.058f, 0.90f, below - 0.008f);
+                var w = Txt(rt, "Weak", m.weakness, 40f, Bad, TextAlignmentOptions.Top, FontStyles.Italic, 0.12f, 0.060f, 0.88f, Mathf.Max(0.10f, below - 0.062f));
+                w.textWrappingMode = TextWrappingModes.Normal;
+                w.fontSizeMin = 18f;
+            }
         }
 
         // ------------------------------------------------------------------ small UI helpers (same look as the other pages)

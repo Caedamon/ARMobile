@@ -1,0 +1,139 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f263cba41f265cc45906984de3121ef4, type: 3}
+  m_Name: MerchantDialogue
+  m_EditorClassIdentifier: Assembly-CSharp::Game.MerchantDialogue
+  merchantName: Murray
+  title: Merchant of Questionable Morality
+  portrait: {fileID: 21300000, guid: 682ba0d74d17d0644b785c953103e4d6, type: 3}
+  modelId: Skeleton_Minion
+  events:
+  - evt: 0
+    lines:
+    - BEHOLD! You stand before Murray, future ruler of all creation! Would you care
+      to purchase something?
+    - Welcome, welcome! Mind the bones. They are mine, and I intend to use them again.
+    - A customer! Splendid. My conquest of the realm will not fund itself.
+    - Enter, mortal, and tremble! Then browse. Then pay.
+    - You stand in the presence of greatness. The prices, sadly, are also great.
+  - evt: 1
+    lines:
+    - Ah, you've survived! How unexpectedly inconvenient for my resurrection business.
+    - You again! Still breathing, I see. A shame for the funeral side of my plans.
+    - Back so soon? Your survival is bad for my undertaking. Your shopping is excellent
+      for my treasury.
+  - evt: 2
+    lines:
+    - One day, all shall kneel before me. Until then, everything is reasonably priced.
+    - Of course all my items are legit!
+    - I was once a terrifying warlord, you know. The details are... classified. Mostly
+      because I forgot them.
+    - The Empire fell, but I remain. Admittedly, I was already dead, so it was easier.
+    - Cultivation? Decades of meditation? Please. Just buy a scroll.
+    - I have commanded armies. In my head, mostly, but they were very obedient armies.
+    - No refunds. Not even for the recently deceased.
+    - I would offer you a chair, but I need them all for my future throne room.
+    - Gold. Shiny, heavy, wonderful Gold. Do keep handing it to me.
+  - evt: 3
+    lines:
+    - Ah, the {item}! A fine eye you have.
+    - That option works wonders!
+    - '{item}, hm? Popular with the living.'
+    - Look it over. Touch nothing you cannot afford.
+    - Considering is free. Owning is not.
+  - evt: 4
+    lines:
+    - Have you tried the {item} yet? I highly recommend it!
+    - Between us? The {item} is dreadfully underrated. I recommend it purely for
+      the profit.
+    - A discerning customer would consider the {item}. A wealthy one would buy two.
+  - evt: 5
+    lines:
+    - Splendid! Your Gold is now my Gold. How efficient!
+    - A fine contribution to my war chest.
+    - Pleasure doing business! Mine especially.
+  - evt: 6
+    lines:
+    - An excellent investment in your continued existence.
+    - Simple. Reliable. Much like my plans, if you ignore the part where they never
+      work.
+    - A sound choice, for a person of modest ambitions.
+  - evt: 7
+    lines:
+    - Ah! Magic. The preferred solution of those lacking natural talent.
+    - A shimmer of magic! It adds a certain sparkle to the sale.
+    - Magic! The Empire built its glory on it, then promptly lost it. Be careful.
+  - evt: 8
+    lines:
+    - A magnificent artefact! Almost worthy of my own greatness.
+    - Legendary! I owned one of those once. Or dreamed it. Worth every coin either
+      way.
+    - Careful with that one. It has opinions.
+  - evt: 9
+    lines:
+    - Death is but a minor inconvenience for those with sufficient funds!
+    - Cheating death for a price. I respect that. I tried it myself.
+    - Handle with care. I know how it feels to be brought back. Personally.
+  - evt: 10
+    lines:
+    - Afraid of getting hurt? How delightfully mortal of you.
+    - A ward against harm. Wise. Pain is only fun for the one doing the hitting.
+    - Protection! Because your skin is so very... unreliable.
+  - evt: 11
+    lines:
+    - Flesh maintenance. Such a tiresome biological necessity.
+    - Regrowing flesh! Disgusting. I do not miss it for a second.
+    - Your body does all the work. I merely take the credit, and the Gold.
+  - evt: 12
+    lines:
+    - Power! Now you are speaking my language.
+    - Hit harder, win faster, spend sooner. I approve of every step of that plan.
+    - Strength in a scroll. Why lift anything heavy when you can simply buy it?
+  - evt: 13
+    lines:
+    - More muscle? An overrated concept. I manage perfectly well without any.
+    - A permanent improvement! An investment worthy of an overlord.
+    - Knowledge that lasts. The scholars of the old Empire would be proud. Briefly,
+      before they turned on you.
+  - evt: 14
+    lines:
+    - Improving upon nature's mistakes, are we?
+    - Upgrading your champion? Bold. Do remember who funded it.
+  - evt: 15
+    lines:
+    - Your ambition is admirable. Your financial situation is not.
+    - I accept Gold. Not promises, not courage, and certainly not exposure.
+    - That is {price} Gold. You have {gold}. Mathematics is a cruel mistress.
+    - Come back when your purse is as heavy as my ambitions.
+  - evt: 16
+    lines:
+    - You cannot carry any more of those! Even I have limits. Mostly pocket-related.
+    - Your bag is full of those already. Greedy! I approve.
+  - evt: 17
+    lines:
+    - Another contribution towards my inevitable world domination!
+    - My treasury thanks you. My future subjects thank you. Mostly my treasury.
+    - A pleasure! Do spend wisely. Or rather, spend here.
+  - evt: 18
+    lines:
+    - FEAR MY WRATH! ...And do come again.
+    - Leaving empty-handed? Cowardice! ...Come back with Gold.
+    - Hmph! Window shoppers. The overlord notes your name.
+  - evt: 19
+    lines:
+    - My condolences. Might I interest you in a resurrection scroll?
+    - Another one for the graveyard! I shall hold a minute of silence. At a very
+      reasonable price.
+  - evt: 20
+    lines:
+    - Welcome back! Try to make it last this time.
+    - Back from the dead! I shall take the credit.

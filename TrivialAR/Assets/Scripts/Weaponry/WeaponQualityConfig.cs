@@ -47,6 +47,8 @@ namespace Weaponary
 
         [Header("Effects")]
         public bool effectsEnabled = true;
+        [Tooltip("One knob for how strong all quality effects are: more particles, a little bigger. 1 = as built, 2 = about twice as many and 40% bigger. Works at once, no rebuild needed.")]
+        [Range(0.5f, 4f)] public float effectStrength = 2f;
         [Tooltip("Writes a line to the Console for every piece that spawns with a quality, and says whether its effect was made (or why not).")]
         public bool debugLogs = false;
 

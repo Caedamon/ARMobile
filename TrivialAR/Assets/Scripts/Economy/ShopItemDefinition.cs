@@ -22,8 +22,22 @@ namespace Economy
         TalentPoint,
         FighterQualityUpgrade,
         WeaponScroll,
-        CodexFragment
+        CodexFragment,
+
+        // names for the planned catalogue (see claude/shop-catalogue.md in the project). Nothing implements these yet: such items are made with Shop Availability OFF
+        LifeSteal, SpeedBoost, DodgeBoost, DeathDefiance,
+        RefundAttributePoints, RefundTalentPoints, ExperienceBoost, ProficiencyBoost, GoldBoost,
+        RevealModifiers, WeaponSpawn
     }
+
+    /// <summary>What the item is for (information, and how the shop can be sorted or filtered later).</summary>
+    public enum ItemGroup { Combat, Attributes, Restoration, Experience, Knowledge, Weapons }
+
+    /// <summary>How long the effect lasts.</summary>
+    public enum ItemDuration { OneFight, ThreeFights, Permanent, Instant }
+
+    /// <summary>What the item is used on.</summary>
+    public enum ItemTarget { CurrentHero, FallenHero, Archetype, WeaponCategory, WeaponProficiency, Player }
 
     /// <summary>When and how an item is used.</summary>
     public enum ItemUse
@@ -33,8 +47,8 @@ namespace Economy
         Instant              // used straight away (future: permanent stat points, talent points ...)
     }
 
-    /// <summary>Which tab of the shop an item is listed under. Only Scrolls for now.</summary>
-    public enum ShopCategory { Scrolls = 0 }
+    /// <summary>Which tab of the shop an item is listed under. Scrolls is the only tab built so far; Books gets its own tab with the first book.</summary>
+    public enum ShopCategory { Scrolls = 0, Books = 1 }
 
     /// <summary>The numbers of one quality of an item. All of them can be changed in the item asset.</summary>
     [Serializable]
@@ -60,12 +74,41 @@ namespace Economy
         [Tooltip("Stable id used in the save file. Never change it after players own the item.")]
         public string itemId = "";
         public string displayName = "Scroll";
-        [TextArea(2, 5)]
-        [Tooltip("{0} is replaced by the strength in percent (25), {1} by the duration in seconds (empty when the effect lasts the whole fight).")]
-        public string description = "";
+        [Tooltip("An existing skill icon (nothing is copied). Every quality of an item uses the same icon.")]
         public Sprite icon;
+        [Tooltip("Scrolls: single-use magic. Books: consumable knowledge and permanent improvements.")]
         public ShopCategory category = ShopCategory.Scrolls;
         public int sortOrder = 0;
+
+        [Header("Texts: lore, effect and Murray are kept apart on purpose")]
+        [TextArea(2, 5)]
+        [Tooltip("What it IS, in the universe: the factual description. Never sarcastic: the player must be able to understand what they buy.")]
+        public string loreDescription = "";
+        [TextArea(2, 5)]
+        [Tooltip("What it DOES, in plain words, including how long it lasts. {0} is replaced by the strength in percent (25), {1} by the duration in seconds (empty when the effect lasts the whole fight).")]
+        public string description = "";
+        [TextArea(1, 3)]
+        [Tooltip("Murray's completely unnecessary opinion. One is picked when the item is looked at (never the same twice in a row). Three or more per item is the plan.")]
+        public string[] murrayComments = new string[0];
+
+        [Header("Shop")]
+        [Tooltip("How likely this item is to be the one a defeated opponent drops (relative to the others). -1 = the Shop Config's default; 0 = never drops. The Scroll of Resurrection always uses the (much lower) Shop Config value.")]
+        public float dropWeight = -1f;
+        [Tooltip("Off = the item exists as data but is not sold yet (its effect is not built). Items that are off are invisible in both shops.")]
+        public bool forSale = true;
+        public ItemGroup group = ItemGroup.Combat;
+        [Tooltip("Optional: a model for the AR shelf (a generic scroll or book model). Not used yet: the stall uses its own scroll model.")]
+        public GameObject arPrefab;
+
+        [Header("Rules (information for now; the effect code and the shop service enforce what they enforce)")]
+        public ItemDuration durationKind = ItemDuration.OneFight;
+        public ItemTarget target = ItemTarget.CurrentHero;
+        [Tooltip("Can several be owned? (Owning 20 Scrolls of Shielding is fine.)")]
+        public bool stackable = true;
+        [Tooltip("Can several of them be ACTIVE at once? (20 Shielding scrolls at the same time is not.)")]
+        public bool effectStackable = false;
+        [Tooltip("What must be true to use it, in words (for example: the archetype's lore must be fully discovered).")]
+        public string usageRequirement = "";
 
         [Header("What it does")]
         public ItemEffectKind effect = ItemEffectKind.None;
@@ -100,7 +143,29 @@ namespace Economy
             return variants[Mathf.Clamp((int)q, 0, 2)];
         }
 
-        public bool Offers(ItemQuality q) { var v = Variant(q); return v != null && v.offered; }
+        /// <summary>Is this quality for sale? An item with Shop Availability off offers nothing, so both shops simply skip it.</summary>
+        public bool Offers(ItemQuality q) { var v = Variant(q); return forSale && v != null && v.offered; }
+
+        public string LoreText { get { return loreDescription ?? ""; } }
+
+        /// <summary>One of Murray's own comments on this item (null if it has none). Never the one before, when there is a choice.</summary>
+        public string PickComment(System.Random rng, ref int lastIndex)
+        {
+            if (murrayComments == null) return null;
+            int n = 0;
+            for (int i = 0; i < murrayComments.Length; i++) if (!string.IsNullOrWhiteSpace(murrayComments[i])) n++;
+            if (n == 0) return null;
+            int pick = rng.Next(n);
+            if (n > 1 && pick == lastIndex) pick = (pick + 1 + rng.Next(n - 1)) % n;
+            lastIndex = pick;
+            for (int i = 0, seen = 0; i < murrayComments.Length; i++)
+            {
+                if (string.IsNullOrWhiteSpace(murrayComments[i])) continue;
+                if (seen == pick) return murrayComments[i];
+                seen++;
+            }
+            return null;
+        }
 
         public int OfferedCount
         {

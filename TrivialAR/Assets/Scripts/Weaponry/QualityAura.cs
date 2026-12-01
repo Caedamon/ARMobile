@@ -159,6 +159,7 @@ namespace Weaponary
         void Fit(Vector3 weaponSize, float intensity)
         {
             Capture();
+            float strength = Mathf.Max(0.1f, WeaponQualityConfig.Current.effectStrength);
             float longest = Mathf.Max(0.0001f, Mathf.Max(weaponSize.x, Mathf.Max(weaponSize.y, weaponSize.z)));
             Vector3 box = weaponSize;
             // a thin weapon still needs a little volume to glow around
@@ -170,11 +171,11 @@ namespace Weaponary
                 var ps = _systems[i];
                 if (ps == null) continue;
                 var main = ps.main;
-                main.startSize = Scale(_baseSize[i], longest * Mathf.Lerp(0.6f, 1f, Mathf.Clamp01(intensity)));
+                main.startSize = Scale(_baseSize[i], longest * Mathf.Lerp(0.6f, 1f, Mathf.Clamp01(intensity)) * Mathf.Sqrt(strength));
                 main.startSpeed = Scale(_baseSpeed[i], longest);
 
                 var emission = ps.emission;
-                emission.rateOverTime = Scale(_baseRate[i], intensity);
+                emission.rateOverTime = Scale(_baseRate[i], intensity * strength);
 
                 var shape = ps.shape;
                 shape.enabled = true;

@@ -14,10 +14,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Economy.ShopItemDefinition
   itemId: scroll_empowerment
   displayName: Scroll of Empowerment
-  description: 'Your blows land harder: you deal {0}% more damage for one fight.'
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: ced7fa224ab2d564ea8341743b205b29, type: 3}
   category: 0
   sortOrder: 20
+  loreDescription: Inscribed with techniques derived from martial cultivation, this
+    scroll temporarily enhances the destructive power of its bearer's attacks.
+  description: Increases the damage you deal by {0}% for one fight.
+  murrayComments:
+  - Why spend decades cultivating when you can simply purchase competence?
+  - More damage for less effort. A sound business model, if I say so myself.
+  - Do try to aim it at the correct person.
+  forSale: 1
+  group: 0
+  arPrefab: {fileID: 0}
+  durationKind: 0
+  target: 0
+  stackable: 1
+  effectStackable: 0
+  usageRequirement: 
   effect: 3
   use: 0
   variants:

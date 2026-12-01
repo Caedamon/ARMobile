@@ -32,6 +32,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 5a6630a39987d8a498c7a6b39de92819, type: 2}
   - {fileID: 11400000, guid: 370d103443207f940b28df281f4d2835, type: 2}
   - {fileID: 11400000, guid: e3b2190dcac793f4aada4e14bf31284f, type: 2}
+  - {fileID: 11400000, guid: 277705cc548028145821ce677803f4f0, type: 2}
   codex:
     fragmentChanceOnVictory: 0.4
     fragmentChanceAsHero: 0.25

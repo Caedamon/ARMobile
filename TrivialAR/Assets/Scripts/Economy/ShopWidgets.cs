@@ -20,6 +20,7 @@ namespace Economy
         public RectTransform clipTo;       // buttons inside a scrolling list only count while they are inside its window
         public bool interactable = true;   // false: does not react at all
         public bool dimmed;                // looks disabled but still reacts (so the tap can say why it did not work)
+        public bool invisible;             // draws nothing (only a faint flash while pressed): a tap area laid over something else
         bool _down;
 
         public void SetPressed(bool on) { _down = on; Apply(); }
@@ -27,6 +28,7 @@ namespace Economy
         public void Apply()
         {
             if (image == null) return;
+            if (invisible) { image.sprite = null; image.color = new Color(1f, 1f, 1f, _down ? 0.07f : 0f); return; }
             bool off = !interactable || dimmed;
             Sprite s = off && disabled != null ? disabled : (_down && pressed != null ? pressed : normal);
             image.sprite = s;
@@ -119,7 +121,7 @@ namespace Economy
             t.enableAutoSizing = true;
             t.fontSizeMax = max;
             t.fontSizeMin = min;
-            t.overflowMode = TextOverflowModes.Ellipsis;
+            t.overflowMode = TextOverflowModes.Truncate;      // the default font has no '…' character (Ellipsis made TMP warn for every text)
             return t;
         }
 

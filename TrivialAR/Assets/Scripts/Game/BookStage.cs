@@ -1179,6 +1179,11 @@ namespace Game
                     prefab = model.playerPrefab != null ? model.playerPrefab : model.enemyPrefab;
                     if (prefab != null) break;
                 }
+            if (prefab == null && codexCatalog != null && !string.IsNullOrEmpty(a.portraitModelId))      // a character (Murray) has no model ids of its own
+            {
+                var pm = codexCatalog.Find(a.portraitModelId);
+                if (pm != null) prefab = pm.enemyPrefab != null ? pm.enemyPrefab : pm.playerPrefab;
+            }
             if (prefab == null) { Debug.LogWarning("[Book] No model found for the archetype '" + a.displayName + "' (check its Model Ids and the Codex Catalog on the book).", this); return null; }
 
             string problem;
@@ -1191,6 +1196,7 @@ namespace Game
 
         string SeenAs(ArchetypeDefinition a)
         {
+            if (a.isCharacter) return "";
             if (codexCatalog == null || a.modelIds == null) return "";
             bool hero = false, foe = false;
             foreach (var id in a.modelIds)

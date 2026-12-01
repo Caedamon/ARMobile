@@ -34,6 +34,10 @@ namespace Economy
         [Tooltip("The 'Are you sure?' box.")]
         public Sprite dialog;
 
+        [Header("Settings screen icons (Interface/Options)")]
+        [Tooltip("Small pixel icons. Music note / crossed note, speaker / crossed speaker, and the two arrows of the 'Shop: 2D / AR' picker.")]
+        public Sprite iconMusic, iconMusicOff, iconSound, iconSoundOff, iconArrowLeft, iconArrowRight;
+
         [Header("Colours")]
         public Color ink = new Color(0.16f, 0.10f, 0.05f, 1f);
         public Color text = new Color(0.92f, 0.90f, 0.84f, 1f);
