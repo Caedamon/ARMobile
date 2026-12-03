@@ -534,12 +534,20 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 6135136774426218196, guid: 37afcd9d86de3d3499f512d9637b6c42, type: 3}
+      propertyPath: debugLogs
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6135136774426218196, guid: 37afcd9d86de3d3499f512d9637b6c42, type: 3}
       propertyPath: arShopPrefab
       value: 
       objectReference: {fileID: 3072465877417049067, guid: 188b3432848cace4eac0b236ba48c4c7, type: 3}
     - target: {fileID: 6135136774426218196, guid: 37afcd9d86de3d3499f512d9637b6c42, type: 3}
-      propertyPath: deviceDebugOverlay
+      propertyPath: newGameResetsShop
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6135136774426218196, guid: 37afcd9d86de3d3499f512d9637b6c42, type: 3}
+      propertyPath: deviceDebugOverlay
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6893003347545578057, guid: 37afcd9d86de3d3499f512d9637b6c42, type: 3}
       propertyPath: m_LocalPosition.x

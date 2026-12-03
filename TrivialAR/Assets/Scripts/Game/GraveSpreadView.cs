@@ -307,8 +307,8 @@ namespace Game
 
         public static string GenerateEpithet(FallenFighter f)
         {
-            var special = DeathLegacy.PickText(LegacyKind.Epithet, DeathLegacy.Context(f));
-            if (special != null) return special;
+            var legacy = DeathLegacy.PickText(LegacyKind.Epithet, DeathLegacy.Context(f));      // a rule for repeated deaths wins over the normal text
+            if (legacy != null) return legacy;
             if (!f.detailed) return f.wins == 0 ? "The Unproven" : "The Fallen";
             if (f.bossesDefeated >= 3) return "The Boss Breaker";
             if (f.bestStreak >= 8) return "The Unbroken";
@@ -344,8 +344,8 @@ namespace Game
 
         public static string GenerateEpitaph(FallenFighter f)
         {
-            var special = DeathLegacy.PickText(LegacyKind.Epitaph, DeathLegacy.Context(f));
-            if (special != null) return special;
+            var legacy = DeathLegacy.PickText(LegacyKind.Epitaph, DeathLegacy.Context(f));      // a rule for repeated deaths wins over the normal text
+            if (legacy != null) return legacy;
             var p = f.Pron();
             string who = Who(f);
             string poss = Poss(p);
@@ -451,8 +451,8 @@ namespace Game
 
         public static string GenerateLegend(FallenFighter f)
         {
-            var special = DeathLegacy.PickText(LegacyKind.Legend, DeathLegacy.Context(f));
-            if (special != null) return special;
+            var legacy = DeathLegacy.PickText(LegacyKind.Legend, DeathLegacy.Context(f));      // a rule for repeated deaths wins over the normal text
+            if (legacy != null) return legacy;
             int seed = Seed(f);
             string line = null;
 
