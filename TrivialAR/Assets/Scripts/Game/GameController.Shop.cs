@@ -87,8 +87,9 @@ namespace Game
                 {
                     mode = ShopUI.LauncherMode.Roster;
                     scrolls = Resurrection.ScrollsOwned;
-                    listed = Resurrection.HasCandidates(_save);
-                    usable = scrolls > 0;
+                    bool waiting = _save != null && _save.reserve != null && _save.reserve.Count > 0;   // inactive heroes of the roster can be made active from the Book
+                    listed = Resurrection.HasCandidates(_save) || waiting;
+                    usable = scrolls > 0 || waiting;
                 }
             }
             _shopUi.SetLauncher(mode, listed, usable, scrolls);
@@ -244,10 +245,27 @@ namespace Game
 
         string GoldSuffix() { return string.IsNullOrEmpty(_goldLine) ? "" : "\n" + _goldLine; }
 
-        // ------------------------------------------------------------------ Scroll of Resurrection (fighter selection screen)
+        // ------------------------------------------------------------------ Scroll of Resurrection and the roster
+        // The Resurrect button of the fighter selection screen opens the Book on the Hall of the Fallen. Each memorial of a hero who is still dead has a
+        // Resurrect button (any time the Book is open, also from the hub); the Roster page (first in that section) lists the living heroes:
+        // one active, the others inactive, at most SaveData.RosterMax in all. "Make active" swaps one in for free.
+        // Without a Book prefab the old 2D list is used.
         void OnResurrectRequested()
         {
             if (_state != GameState.Roster || _shopBusy || _shopUi == null) return;
+            bool waiting = _save != null && _save.reserve != null && _save.reserve.Count > 0;
+            if (!Resurrection.HasCandidates(_save) && !waiting) { _shopUi.Toast("Nobody can be brought back.", Color.white); return; }
+
+            ClearCandidateSelection();
+            if (bookStagePrefab != null)
+            {
+                _openOnGraveyard = true;
+                PlaceBook(false, default(Vector2));
+                if (_state == GameState.Book) return;
+                _openOnGraveyard = false;
+            }
+
+            // no Book: the old window
             if (Resurrection.ScrollsOwned <= 0)
             {
                 _shopUi.Toast("You need a Scroll of Resurrection. The shop is on the hub.", Color.white);
@@ -255,8 +273,6 @@ namespace Game
             }
             var graves = Resurrection.Candidates(_save);
             if (graves.Count == 0) { _shopUi.Toast("Nobody can be brought back.", Color.white); return; }
-
-            ClearCandidateSelection();
             _shopBusy = true;
             _ui.HideAll();
             _shopUi.ShowResurrect(graves);
@@ -268,26 +284,169 @@ namespace Game
             if (_state == GameState.Roster) _ui.ShowRoster();
         }
 
+        // the old 2D window (no Book prefab)
         void OnResurrectChosen(FallenFighter grave)
         {
             _shopBusy = false;
             if (_state != GameState.Roster) return;
+            DoResurrect(grave);
+        }
+
+        // ---- the Book: Resurrect on a memorial, Make active on the Roster page
+        void ShopOnBookPlaced()
+        {
+            if (_book == null) return;
+            _book.ResurrectPressed += OnBookResurrect;
+            _book.ReservePressed += OnBookReserve;
+            if (_save != null && _save.reserve == null) _save.reserve = new List<FighterData>();
+            _book.SetFallenOptions(Resurrection.ScrollsOwned, BuildRosterModels());
+        }
+
+        // One Roster spread per living hero: the active one first, then the inactive ones in saved order.
+        List<RosterHeroModel> BuildRosterModels()
+        {
+            var list = new List<RosterHeroModel>();
+            var active = FighterSession.PlayerFighter;
+            if (active != null) list.Add(BuildRosterModel(active, true, -1));
+            if (_save != null && _save.reserve != null)
+                for (int i = 0; i < _save.reserve.Count; i++)
+                    if (_save.reserve[i] != null) list.Add(BuildRosterModel(_save.reserve[i], false, i));
+            return list;
+        }
+
+        RosterHeroModel BuildRosterModel(FighterData h, bool active, int reserveIndex)
+        {
+            var m = new RosterHeroModel { hero = h, active = active, reserveIndex = reserveIndex };
+            var arch = catalog != null ? catalog.ArchetypeOf(h.modelId) : null;
+            m.classLine = (arch != null ? arch.displayName + "  -  " : "") + FighterTiers.Label(h.tier) + "  -  Level " + h.level;
+
+            // the memorial of a hero who has died before (one per hero, see GraveLedger)
+            if (_save != null && _save.fallen != null && !string.IsNullOrEmpty(h.id))
+                foreach (var g in _save.fallen)
+                    if (g != null && g.heroId == h.id) m.memorial = g;
+
+            // title: the epithet on their memorial (frozen there), else the latest title they earned
+            if (m.memorial != null) m.title = GraveText.Epithet(m.memorial);
+            else if (h.titles != null && h.titles.Count > 0) m.title = DeathLegacy.TitleText(h.titles[h.titles.Count - 1]);
+
+            var talents = TalentPageModel.Build(h, arch, 0);
+            if (talents != null)
+                foreach (var n in talents.nodes)
+                    if (n.rank > 0) m.talents.Add(new RosterHeroModel.Talent { name = n.name, rank = n.rank });
+
+            foreach (var key in ProgressionRules.ProfKeys)
+            {
+                int lv = ProgressionRules.ProfLevel(h, key);
+                if (lv > m.bestStyleLevel) { m.bestStyleLevel = lv; m.bestStyle = ProgressionRules.StyleLabel(key); }
+            }
+            return m;
+        }
+
+        void ShopOnBookLeft()
+        {
+            if (_book == null) return;
+            _book.ResurrectPressed -= OnBookResurrect;
+            _book.ReservePressed -= OnBookReserve;
+            _book.InputBlocked = false;
+        }
+
+        bool BookReady() { return _state == GameState.Book && _book != null && !_bookClosing && _book.IsOpen && _shopUi != null && _save != null; }
+
+        int RosterCount()
+        {
+            int n = FighterSession.PlayerFighter != null ? 1 : 0;
+            if (_save != null && _save.reserve != null) n += _save.reserve.Count;
+            return n;
+        }
+
+        void OnBookResurrect(FallenFighter grave)
+        {
+            if (!BookReady() || grave == null || grave.resurrected) return;
+            if (Resurrection.ScrollsOwned <= 0)
+            {
+                _shopUi.Toast(MerchantDialogue.Current.merchantName + ": The dead are not raised on goodwill. A Scroll of Resurrection, if you please; I keep a few at the shop.", new Color(1f, 0.82f, 0.25f, 1f), 4.5f);
+                return;
+            }
+            if (RosterCount() >= SaveData.RosterMax)
+            {
+                _shopUi.Toast("Your roster is full (" + SaveData.RosterMax + " heroes). There is no room for another.", new Color(1f, 0.45f, 0.35f, 1f), 4f);
+                return;
+            }
+            var current = FighterSession.PlayerFighter;
+            int scrolls = Resurrection.ScrollsOwned;
+            string q = "Bring back " + grave.displayName + " (level " + grave.level + ")?\nOne Scroll of Resurrection is used up (you have " + scrolls + ")." +
+                       (current != null ? "\n" + grave.displayName + " takes the field; " + current.displayName + " waits in your roster." : "");
+            ConfirmOverBook(q, "Resurrect", () => CloseBookThen(() => DoResurrect(grave)));
+        }
+
+        void OnBookReserve(int index)
+        {
+            if (!BookReady() || _save.reserve == null || index < 0 || index >= _save.reserve.Count || _save.reserve[index] == null) return;
+            var next = _save.reserve[index];
+            var current = FighterSession.PlayerFighter;
+            string q = "Make " + next.displayName + " (level " + next.level + ") your active hero?" +
+                       (current != null ? "\n" + current.displayName + " waits in your roster." : "");
+            ConfirmOverBook(q, "Make active", () => CloseBookThen(() => SwapIn(next)));
+        }
+
+        // A Yes / Cancel question over the Book; the Book ignores touches and its buttons are hidden while it is up.
+        void ConfirmOverBook(string question, string yesLabel, System.Action yes)
+        {
+            _book.InputBlocked = true;
+            _ui.HideAll();
+            _shopUi.ConfirmOverBook(question, yesLabel, yes, () =>
+            {
+                if (_state != GameState.Book || _book == null) return;
+                _book.InputBlocked = false;
+                _ui.ShowBook(_book.PageLabel, _book.CanTurnBack, _book.CanTurnForward);
+                RefreshBookUi();
+            });
+        }
+
+        // Closes the Book, puts back what was there before it (hub or selection screen), then does the rest.
+        void CloseBookThen(System.Action after)
+        {
+            if (_state != GameState.Book || _book == null) return;
+            _bookClosing = true;
+            _book.InputBlocked = false;
+            _ui.SetBookControls("", false, false);
+            _book.Close(() =>
+            {
+                if (_state != GameState.Book) return;
+                var from = _bookFrom;
+                LeaveBook();
+                _bookFrom = GameState.Hub;
+                _state = from;
+                after();
+            });
+        }
+
+        // Uses a scroll on the grave. The revived hero becomes the active one; a hero who was active waits in the roster.
+        void DoResurrect(FallenFighter grave)
+        {
+            var current = FighterSession.PlayerFighter;
+            if (current != null && RosterCount() >= SaveData.RosterMax) { ReturnAfterBook(); return; }   // checked before the question too
 
             var hero = Resurrection.Perform(_save, grave, catalog, _rng);
             if (hero == null)
             {
-                _ui.ShowRoster();
+                ReturnAfterBook();
                 if (_shopUi != null) _shopUi.Toast("The scroll did not work.", new Color(1f, 0.45f, 0.35f, 1f));
                 return;
             }
 
+            if (current != null)
+            {
+                if (_save.reserve == null) _save.reserve = new List<FighterData>();
+                _save.reserve.Add(current);
+            }
             FighterSession.PlayerFighter = hero;
             CodexRecruitHero();
             _save.hasFighter = true;
             _save.fighter = hero;
-            _save.run = new RunState();
+            if (current == null) _save.run = new RunState();      // a new start after a death (as before); a swap at the hub keeps the schedule
             SaveSystem.Save(_save);
-            if (debugLogs) Debug.Log("[Game] Resurrected: " + hero.Summary());
+            if (debugLogs) Debug.Log("[Game] Resurrected: " + hero.Summary() + (current != null ? "  (" + current.displayName + " is now inactive)" : ""));
             MerchantTalk.NoteHeroResurrected();
             EnterHub();
             if (_shopUi != null)
@@ -295,6 +454,31 @@ namespace Game
                 string line = MerchantTalk.Line(MerchantEvent.PlayerResurrectsHero);
                 if (!string.IsNullOrEmpty(line)) _shopUi.Toast(MerchantDialogue.Current.merchantName + ": " + line, new Color(1f, 0.82f, 0.25f, 1f), 4.5f);
             }
+        }
+
+        // An inactive hero of the roster becomes the active one; the active one (if any) takes their place in the roster.
+        void SwapIn(FighterData next)
+        {
+            int index = _save.reserve != null ? _save.reserve.IndexOf(next) : -1;
+            if (index < 0) { ReturnAfterBook(); return; }
+            var current = FighterSession.PlayerFighter;
+            _save.reserve.RemoveAt(index);
+            if (current != null) _save.reserve.Insert(index, current);
+            FighterSession.PlayerFighter = next;
+            CodexRecruitHero();
+            _save.hasFighter = true;
+            _save.fighter = next;
+            SaveSystem.Save(_save);
+            if (debugLogs) Debug.Log("[Game] Active hero: " + next.Summary() + (current != null ? "  (" + current.displayName + " is now inactive)" : ""));
+            EnterHub();
+            if (_shopUi != null) _shopUi.Toast(next.displayName + " takes the field.", new Color(1f, 0.82f, 0.25f, 1f));
+        }
+
+        // Nothing changed: back to the screen the Book was opened from.
+        void ReturnAfterBook()
+        {
+            if (_state == GameState.Roster) _ui.ShowRoster();
+            else if (_state == GameState.Hub) ShowHubUi(FighterSession.PlayerFighter);
         }
     }
 }

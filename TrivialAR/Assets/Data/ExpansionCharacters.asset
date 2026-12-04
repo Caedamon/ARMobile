@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a93fd4dc7fc0994286e140c0fdc43d7, type: 3}
+  m_Name: ExpansionCharacters
+  m_EditorClassIdentifier: Assembly-CSharp::Fighters.ExpansionCharacters
+  characters:
+  - id: 4GTN
+    prefab: {fileID: 5887727340681387950, guid: 71417118e0024eb47a1278dfc192f3eb, type: 3}
+    large: 1
+    available: 0
+    store: 0
+    price: 0
+  - id: 4GTN_Forgotten
+    prefab: {fileID: 1742374279070641513, guid: d6541d44939a6be4f943fe03e6b1b280, type: 3}
+    large: 1
+    available: 0
+    store: 0
+    price: 0
+  - id: Monstrosity
+    prefab: {fileID: 3529939285668630511, guid: 09b9a5c43bed4f745b08b3ab242ffbf0, type: 3}
+    large: 1
+    available: 0
+    store: 0
+    price: 0
+  - id: OrcBrute
+    prefab: {fileID: 2024984575054563020, guid: a6566d40e900f6e4a8fc5e7e81fa59cc, type: 3}
+    large: 1
+    available: 0
+    store: 0
+    price: 0
+  - id: Cleric
+    prefab: {fileID: 3576110301350718250, guid: c2017a82df4bb9445a2fae58224cf347, type: 3}
+    large: 0
+    available: 0
+    store: 0
+    price: 0
+  - id: Lorekeeper
+    prefab: {fileID: 6187783379259812729, guid: 060bf1a4915c3d842b993d9bc6fc265c, type: 3}
+    large: 0
+    available: 0
+    store: 0
+    price: 0

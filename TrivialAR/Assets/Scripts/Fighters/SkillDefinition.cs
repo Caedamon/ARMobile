@@ -151,6 +151,23 @@ namespace Fighters
         public bool immuneToFear = false;
         [Tooltip("OnHit stacks start again from zero when the fighter hits somebody else than last time (Combat Analysis).")]
         public bool stacksResetOnNewTarget = false;
+        [Tooltip("Passive: this fighter cannot be flinched or interrupted at all (hits still push it back a little).")]
+        public bool unflinching = false;
+
+        [Header("Top talent rank (rank 2): set these to give rank 2 its own numbers instead of the usual +50%. 0 = not used")]
+        [Tooltip("Rank 2 chance (Reassemble 0.5). 0 = same as rank 1.")]
+        [Range(0f, 1f)] public float topRankChance = 0f;
+        [Tooltip("Rank 2: health left after surviving a fatal blow, as a fraction of maximum (Last Stand 0.5). 0 = same as rank 1.")]
+        public float topRankFatalLeavesHealth = 0f;
+        [Tooltip("Rank 2: seconds of fighting on after a fatal blow (Lingering Death 6). 0 = same as rank 1.")]
+        public float topRankFatalGraceSeconds = 0f;
+        [Tooltip("Rank 2: extra damage while the condition holds (Predatory Instinct 0.25 against wounded targets). 0 = same as rank 1.")]
+        public float topRankDamageDealt = 0f;
+        [Tooltip("Rank 2: cannot be flinched or interrupted at all (Unstoppable).")]
+        public bool topRankUnflinching = false;
+
+        /// <summary>Rank 2 of this skill is defined by the 'Top talent rank' fields (see TalentRules.TopRankVersion), not by the +50% rule.</summary>
+        public bool HasTopRank { get { return topRankChance > 0f || topRankFatalLeavesHealth > 0f || topRankFatalGraceSeconds > 0f || topRankDamageDealt > 0f || topRankUnflinching; } }
 
         [Header("Feedback in a fight")]
         public bool showPopup = true;

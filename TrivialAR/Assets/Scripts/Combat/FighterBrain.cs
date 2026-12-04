@@ -677,7 +677,7 @@ namespace Combat
             if (dir.sqrMagnitude < 1e-6f) dir = -transform.forward;
             dir.Normalize();
 
-            bool resist = _state == State.Roar || (_state == State.Attack && Random.value < Ego() * T.egoPoisePerPoint + T.profPoisePerLevel * ProfLevelFor(ProgressionRules.TwoHand) + TierPoise + ArchPoiseAdd + SkillPoiseAdd);
+            bool resist = _state == State.Roar || SkillUnflinching || (_state == State.Attack && Random.value < Ego() * T.egoPoisePerPoint + T.profPoisePerLevel * ProfLevelFor(ProgressionRules.TwoHand) + TierPoise + ArchPoiseAdd + SkillPoiseAdd);
             float kb = knockbackModelMeters * Scale() * (resist ? 0.4f : 1f);
             _kbDir = dir;
             _kbRemaining = kb;

@@ -4,6 +4,7 @@ Android AR auto-battler. Unity 6000.3.28f1, URP, AR Foundation / ARCore 6.3.5, T
 Input System package ONLY (never the legacy Input class).
 
 ## Read first
+- **Read `PROJECT_MAP.md` (project root) first.** It maps every script, animation clip per rig, model, prop, sound, prefab and editor menu. Search it, then the folder itself, before saying an asset, clip or system does not exist.
 Docs/ holds the design notes (shop, Murray, death history, icon map). Read the one that matches the task before changing related code.
 
 ## Code layout and rules

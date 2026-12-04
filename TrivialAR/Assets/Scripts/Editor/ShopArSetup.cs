@@ -358,7 +358,7 @@ namespace KaijuTools
             if (fixedCount > 0) log.AppendLine("  Gave textures to " + fixedCount + " model(s) that came in without (materials in Assets/Materials/ArShop).");
         }
 
-        static int FixMaterials(List<string> modelPaths, StringBuilder log)
+        internal static int FixMaterials(List<string> modelPaths, StringBuilder log)   // also used by RosterCampSetup
         {
             int fixedCount = 0;
             foreach (var path in modelPaths)

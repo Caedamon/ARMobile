@@ -80,6 +80,7 @@ namespace Combat
         float SkillMoveMul { get { var s = Skills; return s != null ? s.MoveFactor() : 1f; } }
         float SkillDodgeAdd { get { var s = Skills; return s != null ? s.DodgeAdd() : 0f; } }
         float SkillPoiseAdd { get { var s = Skills; return s != null ? s.PoiseAdd() : 0f; } }
+        bool SkillUnflinching { get { var s = Skills; return s != null && s.Unflinching(); } }
         float SkillStaggerMul { get { var s = Skills; return s != null ? s.StaggerFactor() : 1f; } }
     }
 }

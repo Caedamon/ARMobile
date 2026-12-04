@@ -108,8 +108,12 @@ namespace Fighters
                     int rank = TalentRules.RankOf(data, entry);   // 0 = the fighter does not have this skill
                     if (rank <= 0 && !SkillRules.GiveEverySkillForTesting) continue;
                     bool dup = false;
-                    foreach (var s in _slots) if (s.def == entry.skill) { dup = true; break; }
-                    if (!dup) _slots.Add(new Slot { def = entry.skill, rankMul = TalentRules.RankMultiplier(Mathf.Max(1, rank)) });
+                    foreach (var s in _slots) if (s.def.Id == entry.skill.Id) { dup = true; break; }
+                    if (dup) continue;
+                    var def = entry.skill;
+                    float rankMul = TalentRules.RankMultiplier(Mathf.Max(1, rank));
+                    if (rank >= TalentRules.MaxRank && def.HasTopRank) { def = TalentRules.TopRankVersion(def); rankMul = 1f; }   // rank 2 has its own numbers
+                    _slots.Add(new Slot { def = def, rankMul = rankMul });
                 }
             }
 
@@ -306,6 +310,8 @@ namespace Fighters
         public float MoveFactor() { return HasAny ? Mathf.Max(0.4f, 1f + Gather(false).move) : 1f; }
         public float DodgeAdd() { return HasAny ? Gather(true).dodge : 0f; }
         public float PoiseAdd() { return HasAny ? Gather(true).poise : 0f; }
+        /// <summary>A passive skill makes this fighter impossible to flinch or interrupt (Unstoppable rank 2).</summary>
+        public bool Unflinching() { foreach (var s in _slots) if (s.def.unflinching && s.def.trigger == SkillTrigger.Passive) return true; return false; }
         public float StaggerFactor() { return HasAny ? Mathf.Clamp(1f - Gather(true).stagger, 0.2f, 1.5f) : 1f; }
 
         bool HasAny { get { return _slots.Count > 0 || _externals.Count > 0; } }

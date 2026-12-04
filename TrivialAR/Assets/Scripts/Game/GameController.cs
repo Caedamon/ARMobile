@@ -117,11 +117,14 @@ namespace Game
         GameObject _bookObject;
         GameObject _hiddenStage;
         bool _bookClosing;
+        GameState _bookFrom = GameState.Hub;   // where the Book was opened from: the hub, or the fighter selection (to resurrect / pick from the roster)
+        bool _openOnGraveyard;                 // the Book opens on the Hall of the Fallen (the Resurrect button of the selection screen)
         Canvas _hudCanvas;                 // the scene's existing fight HUD (portraits + health bars)
         SaveData _save;
 
         List<FighterData> _candidates = new List<FighterData>();
         int _selectedCandidate = -1;
+        bool _showingRosterHeroes;         // the selection screen shows the waiting heroes of the roster in the circle (the Roster button)
 
         ArenaFighterSpawner _arena;
         bool _fightEnding;
@@ -205,6 +208,7 @@ namespace Game
             _ui.BookNextClicked += OnBookNext;
             _ui.BookCloseClicked += OnBookClose;
             _ui.BookTabClicked += OnBookTab;
+            _ui.RosterToggleClicked += OnRosterToggle;
             _ui.StatsRedirect = OnStatsRedirect;
 
             // Remove any overlay that was saved into a prefab by accident, then add a fresh one.
@@ -240,6 +244,7 @@ namespace Game
             _ui.BookNextClicked -= OnBookNext;
             _ui.BookCloseClicked -= OnBookClose;
             _ui.BookTabClicked -= OnBookTab;
+            _ui.RosterToggleClicked -= OnRosterToggle;
             _ui.StatsRedirect = null;
         }
 
@@ -340,7 +345,33 @@ namespace Game
             _selectedCandidate = -1;
 
             _roster.ShowCandidates(_candidates);
+            _showingRosterHeroes = false;
+            var waiting = WaitingHeroes();
+            _roster.ShowRosterCamp(waiting);   // the roster heroes pass the time around the edge
             _ui.ShowRoster();
+            _ui.SetRosterToggle(false, waiting.Count);
+        }
+
+        // The inactive heroes of the roster (the selection screen has no active one).
+        List<FighterData> WaitingHeroes()
+        {
+            var list = new List<FighterData>();
+            if (_save != null && _save.reserve != null)
+                foreach (var h in _save.reserve)
+                    if (h != null) list.Add(h);
+            return list;
+        }
+
+        // The Roster button: the waiting heroes step into the circle (and the recruits away), or back again ("Pick new hero").
+        void OnRosterToggle()
+        {
+            if (_state != GameState.Roster || _roster == null || _shopBusy) return;
+            var waiting = WaitingHeroes();
+            if (!_showingRosterHeroes && waiting.Count == 0) return;
+            ClearCandidateSelection();
+            _showingRosterHeroes = !_showingRosterHeroes;
+            _roster.SetRosterMode(_showingRosterHeroes);
+            _ui.SetRosterToggle(_showingRosterHeroes, waiting.Count);
         }
 
         void HandleRosterTap()
@@ -352,9 +383,12 @@ namespace Game
             var cam = Camera.main;
             if (cam != null && _roster.TryPick(pos, cam, out int idx))
             {
+                var tapped = _roster.DataAt(idx);
+                if (tapped == null) return;
                 _selectedCandidate = idx;
                 _roster.Select(idx);
-                _ui.ShowRosterCard(_candidates[idx]);
+                _ui.ShowRosterCard(tapped);
+                _ui.SetPickLabel(_showingRosterHeroes ? "Make active" : "Pick this fighter");
             }
             else
             {
@@ -378,6 +412,17 @@ namespace Game
         void OnPick()
         {
             if (_state != GameState.Roster) return;
+
+            // a waiting hero of the roster becomes the active one (the same swap as "Make active" in the Book)
+            if (_showingRosterHeroes)
+            {
+                var hero = _roster != null ? _roster.DataAt(_selectedCandidate) : null;
+                if (hero == null || _save == null || _save.reserve == null || !_save.reserve.Contains(hero)) return;
+                _showingRosterHeroes = false;
+                SwapIn(hero);
+                return;
+            }
+
             if (_selectedCandidate < 0 || _selectedCandidate >= _candidates.Count) return;
 
             var chosen = _candidates[_selectedCandidate];
@@ -414,9 +459,9 @@ namespace Game
 
         void PlaceBook(bool useScreenPoint, Vector2 screenPos)
         {
-            if (_state != GameState.Hub) return;
+            if (_state != GameState.Hub && _state != GameState.Roster) return;
             var fighter = FighterSession.PlayerFighter;
-            if (fighter == null) return;
+            if (fighter == null && _state == GameState.Hub) return;    // on the selection screen there is no hero: the Book still shows the Hall of the Fallen and the roster
             if (bookStagePrefab == null)
             {
                 Debug.LogError("[Game] No Book prefab assigned. Run Tools > Kaiju > Game > Create Book Prefabs.", this);
@@ -455,6 +500,7 @@ namespace Game
                 _hiddenStage.SetActive(false);
             }
 
+            _bookFrom = _state;
             _state = GameState.Book;
             _bookClosing = false;
             _book.Opened += RefreshBookUi;
@@ -466,13 +512,14 @@ namespace Game
             _book.TalentBuy += OnTalentBuy;
             _book.PageChanged += RefreshBookUi;
             _book.Failed += OnBookFailed;
+            ShopOnBookPlaced();      // the Resurrect buttons on the memorials and the Roster page (GameController.Shop.cs)
             _ui.ShowBook("Opening the book...", false, false);
             _ui.SetBookTabButtonsVisible(!_book.WantsWorldTabs);   // the book has its own side tabs (they come back if those could not be built)
 
             if (debugLogs) Debug.Log("[Game] Book placed at " + point + ". Fallen: " + (_save != null && _save.fallen != null ? _save.fallen.Count : 0));
             CodexRecruitHero();
             _book.SetCodex(Codex);
-            ProgressionRules.SyncTalentPoints(fighter);   // older heroes get the talent points they never had (once)
+            if (fighter != null) ProgressionRules.SyncTalentPoints(fighter);   // older heroes get the talent points they never had (once)
             System.Array.Clear(_heroPending, 0, _heroPending.Length);
             _book.SetHero(BuildHeroModel());
             _talentSelected = FirstBuyableTalent();
@@ -534,8 +581,16 @@ namespace Game
         }
 
         // The hub stage was only hidden while the book was open, so just show it and the hub menu again.
+        // (Opened from the fighter selection, the Book goes back there instead.)
         void BackToHub()
         {
+            if (_state == GameState.Book && _bookFrom == GameState.Roster)
+            {
+                _bookFrom = GameState.Hub;
+                _state = GameState.Roster;
+                _ui.ShowRoster();
+                return;
+            }
             _state = GameState.Hub;
             ShowHubUi(FighterSession.PlayerFighter);
         }
@@ -561,8 +616,10 @@ namespace Game
                 _book.TalentBuy -= OnTalentBuy;
                 _book.PageChanged -= RefreshBookUi;
                 _book.Failed -= OnBookFailed;
+                ShopOnBookLeft();
             }
             _book = null;
+            _openOnGraveyard = false;
             _bookClosing = false;
             _openOnHero = false;
             System.Array.Clear(_heroPending, 0, _heroPending.Length);   // points you were only trying out are not spent
@@ -611,7 +668,9 @@ namespace Game
 
         void OnBookOpenedHero()
         {
-            if (!_openOnHero || _book == null) return;
+            if (_book == null) return;
+            if (_openOnGraveyard) { _openOnGraveyard = false; _book.JumpTo(BookStage.Section.Graveyard); return; }
+            if (!_openOnHero) return;
             _openOnHero = false;
             _book.JumpTo(BookStage.Section.Hero);
         }

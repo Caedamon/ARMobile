@@ -74,7 +74,7 @@ namespace KaijuTools
             new Def("Divine Protection", "Upon falling below 30% health, reduces incoming damage by 30% for 5 seconds. Once per battle.",
                 d => { d.trigger = SkillTrigger.HealthBelow; d.triggerValue = 0.30f; d.duration = 5f; d.damageTaken = -0.30f; d.maxUsesPerBattle = 1; }),
             new Def("Last Stand", "Survives an otherwise fatal attack with 1 HP. Once per battle.",
-                d => { d.trigger = SkillTrigger.FatalDamage; d.maxUsesPerBattle = 1; }),
+                d => { d.trigger = SkillTrigger.FatalDamage; d.maxUsesPerBattle = 1; d.topRankFatalLeavesHealth = 0.50f; }),
             new Def("Guardian's Oath", "Receives a defensive bonus while fighting alongside an ally.",
                 d => { d.trigger = SkillTrigger.Passive; d.condition = SkillCondition.AllyNearby; d.conditionValue = 10f; d.damageTaken = -0.10f; d.showPopup = false; }),
             new Def("Purifying Strike", "Every fifth successful attack deals additional damage against undead.",
@@ -94,7 +94,7 @@ namespace KaijuTools
             new Def("Forgotten Technique", "Weapon proficiency contributes more to damage (+50% of the proficiency bonus).",
                 d => { d.trigger = SkillTrigger.Passive; d.proficiencyDamage = 0.50f; d.showPopup = false; }),
             new Def("Predatory Instinct", "Prioritises wounded (below 50% health) living opponents in group encounters.",
-                d => { d.trigger = SkillTrigger.Passive; d.condition = SkillCondition.TargetHealthBelow; d.conditionValue = 0.50f; d.alsoTargetLiving = true; d.targetPreference = -0.30f; d.showPopup = false; }),
+                d => { d.trigger = SkillTrigger.Passive; d.condition = SkillCondition.TargetHealthBelow; d.conditionValue = 0.50f; d.alsoTargetLiving = true; d.targetPreference = -0.30f; d.topRankDamageDealt = 0.25f; d.showPopup = false; }),
 
             // ---- Robot One (the Automaton)
             new Def("Mechanical Body", "Immune to life-stealing effects.",
@@ -112,7 +112,7 @@ namespace KaijuTools
             new Def("Deathless Endurance", "Reduces incoming physical damage by 10%.",
                 d => { d.trigger = SkillTrigger.Passive; d.damageTaken = -0.10f; d.showPopup = false; }),
             new Def("Reassemble", "Upon receiving fatal damage, has a small chance to recover with 15% health. Once per battle.",
-                d => { d.trigger = SkillTrigger.FatalDamage; d.chance = 0.30f; d.maxUsesPerBattle = 1; d.fatalLeavesHealth = 0.15f; }),
+                d => { d.trigger = SkillTrigger.FatalDamage; d.chance = 0.30f; d.maxUsesPerBattle = 1; d.fatalLeavesHealth = 0.15f; d.topRankChance = 0.50f; d.topRankFatalLeavesHealth = 0.25f; }),
             new Def("Tireless", "Gains increased attack speed during prolonged combat (+4% every 8 seconds, up to five times).",
                 d => { d.trigger = SkillTrigger.Periodic; d.triggerValue = 8f; d.duration = 60f; d.maxStacks = 5; d.attackSpeed = 0.04f; d.showPopup = false; }),
 
@@ -158,7 +158,7 @@ namespace KaijuTools
             new Def("Oathbreaker", "Deals 25% additional damage against Paladins.",
                 d => { d.trigger = SkillTrigger.Passive; d.condition = SkillCondition.TargetModelMark; d.conditionText = "Paladin_with"; d.damageDealt = 0.25f; d.showPopup = false; }),
             new Def("Defiance of Death", "Survives an otherwise fatal attack with 20% health, but then burns (2.5% maximum health per second for 6 seconds). Once per battle.",
-                d => { d.trigger = SkillTrigger.FatalDamage; d.maxUsesPerBattle = 1; d.fatalLeavesHealth = 0.20f; d.duration = 6f; d.selfDamagePerSecond = 0.025f; }),
+                d => { d.trigger = SkillTrigger.FatalDamage; d.maxUsesPerBattle = 1; d.fatalLeavesHealth = 0.20f; d.duration = 6f; d.selfDamagePerSecond = 0.025f; d.topRankFatalLeavesHealth = 0.50f; }),
 
             // ---- Caveman
             new Def("Primal Strength", "Deals 20% additional damage with unarmed attacks and blunt weapons.",
@@ -190,7 +190,7 @@ namespace KaijuTools
             new Def("Mindless Obedience", "Immune to future fear or morale-related effects. (There are none in the game yet.)",
                 d => { d.trigger = SkillTrigger.Passive; d.immuneToFear = true; d.showPopup = false; }),
             new Def("Lingering Death", "Continues fighting for 4 seconds after receiving otherwise fatal damage. Once per battle.",
-                d => { d.trigger = SkillTrigger.FatalDamage; d.maxUsesPerBattle = 1; d.fatalGraceSeconds = 4f; }),
+                d => { d.trigger = SkillTrigger.FatalDamage; d.maxUsesPerBattle = 1; d.fatalGraceSeconds = 4f; d.topRankFatalGraceSeconds = 6f; }),
             new Def("Brittle Bones", "Receives 25% additional damage from blunt weapons and fists.",
                 d => { d.trigger = SkillTrigger.Passive; d.damageTakenBlunt = 0.25f; d.showPopup = false; }),
 
@@ -210,7 +210,7 @@ namespace KaijuTools
             new Def("Crushing Blow", "Every fourth successful attack deals 150% damage.",
                 d => { d.trigger = SkillTrigger.OnAttack; d.everyNth = 4; d.damageDealt = 0.50f; }),
             new Def("Unstoppable", "Immune to most staggering and knockback effects (flinches 80% shorter, very hard to interrupt).",
-                d => { d.trigger = SkillTrigger.Passive; d.staggerReduction = 0.80f; d.poise = 0.50f; d.showPopup = false; }),
+                d => { d.trigger = SkillTrigger.Passive; d.staggerReduction = 0.80f; d.poise = 0.50f; d.showPopup = false;  d.topRankUnflinching = true;}),
             new Def("Martial Supremacy", "Gains 20% increased damage against opponents with inferior weapon proficiency.",
                 d => { d.trigger = SkillTrigger.Passive; d.condition = SkillCondition.SelfBetterProficiency; d.damageDealt = 0.20f; d.showPopup = false; }),
             new Def("Unbroken Resolve", "Gains increased damage resistance (-25% damage taken) below 25% health.",
@@ -369,6 +369,8 @@ namespace KaijuTools
             d.lifeSteal = d.damageOverTime = d.reflect = d.fatalLeavesHealth = 0f;
             d.lifeStealImmune = d.alsoTargetLiving = d.stacksResetOnNewTarget = false;
             d.conditionText = ""; d.perAllySameModel = false; d.maxCount = 0;
+            d.topRankChance = d.topRankFatalLeavesHealth = d.topRankFatalGraceSeconds = d.topRankDamageDealt = 0f;
+            d.topRankUnflinching = d.unflinching = false;
             d.critChance = d.critDamage = d.critDamageTaken = d.healingTaken = d.damageTakenBlunt = d.damageTakenSharp = 0f;
             d.proficiencyDamage = d.pickupSpeed = d.shieldPercentMax = d.damageSpread = d.targetPreference = d.drawsAggro = 0f;
             d.selfDamagePerSecond = d.fatalGraceSeconds = 0f;

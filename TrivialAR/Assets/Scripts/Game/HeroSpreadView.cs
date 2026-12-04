@@ -16,7 +16,7 @@ namespace Game
         public int[] pending = new int[4];
         public int pointsLeft;          // stat points not yet placed (what is left after the ones you are trying out)
         public int talentPoints;
-        public int timesFallen, timesResurrected;   // the hero's record of deaths (shown under the talent points once he has died)
+        public int timesFallen, timesResurrected;   // the hero's record of deaths (shown on their Roster spread, not on this page)
         public bool hasPending;
         public bool[] canAdd = new bool[4], canSub = new bool[4];   // which - and + buttons work right now
         public bool canConfirm;                                      // Confirm and Reset
@@ -211,10 +211,8 @@ namespace Game
             Txt(rt, "Points", "Points to spend:  " + m.pointsLeft, 46f, pc, TextAlignmentOptions.Center, FontStyles.Bold, 0.08f, 0.166f, 0.92f, 0.226f);
             DrawButton(rt, m, WidgetReset, "Reset", Frame);
             DrawButton(rt, m, WidgetConfirm, "Confirm", Gold);
-            bool hasRecord = m.timesFallen > 0 || m.timesResurrected > 0;
-            Txt(rt, "Talents", "Talent points:  " + m.talentPoints, 32f, InkSoft, TextAlignmentOptions.Center, FontStyles.Italic, 0.10f, hasRecord ? 0.058f : 0.048f, 0.90f, hasRecord ? 0.092f : 0.086f);
-            if (hasRecord)
-                Txt(rt, "DeathRecord", "Times fallen:  " + m.timesFallen + "    -    Times resurrected:  " + m.timesResurrected, 28f, InkSoft, TextAlignmentOptions.Center, FontStyles.Italic, 0.06f, 0.020f, 0.94f, 0.058f);
+            // (the hero's deaths and resurrections are on their Roster spread, not here: there is no room under the buttons)
+            Txt(rt, "Talents", "Talent points:  " + m.talentPoints, 32f, InkSoft, TextAlignmentOptions.Center, FontStyles.Italic, 0.10f, 0.048f, 0.90f, 0.086f);
         }
 
         // A button drawn on the page: a coloured plate with a word, faded when it cannot be used now.

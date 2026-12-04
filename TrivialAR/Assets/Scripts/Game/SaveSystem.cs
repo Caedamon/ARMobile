@@ -10,12 +10,14 @@ namespace Game
     public sealed class SaveData
     {
         public int version = 2;
+        public const int RosterMax = 4;                 // the roster: the active hero (fighter) plus the inactive ones (reserve), at most this many living heroes
         public bool hasFighter;                         // JsonUtility can't store "null", so use a flag
         public FighterData fighter = new FighterData();
         public int totalWins;
         public List<FallenFighter> fallen = new List<FallenFighter>();   // the graveyard (oldest first)
         public RunState run = new RunState();                           // the fight schedule in progress (3 fights + finale)
         public int runsWon;                                             // finished schedules (finale won)
+        public List<FighterData> reserve = new List<FighterData>();     // the inactive heroes of the roster (the active one is `fighter`); at most RosterMax - 1
     }
 
     /// <summary>One JSON file in Application.persistentDataPath.</summary>
@@ -32,6 +34,7 @@ namespace Game
                 if (data != null && data.fallen == null) data.fallen = new List<FallenFighter>();   // saves from before the Book
                 if (data != null && data.run == null) data.run = new RunState();                   // saves from before the schedule
                 if (data != null && data.run.cards == null) data.run.cards = new List<FightCard>();
+                if (data != null && data.reserve == null) data.reserve = new List<FighterData>();          // saves from before the Reserve
                 GraveLedger.Normalize(data);                                                       // one memorial per hero, death history and frozen epitaphs (see GraveLedger)
                 return data;
             }

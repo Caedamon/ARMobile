@@ -28,6 +28,9 @@ namespace Fighters
         [Tooltip("The archetypes (classes): lore for the Codex pages and small stat modifiers. Optional: without it every fighter fights as before.")]
         public ArchetypeLibrary archetypes;
 
+        [Tooltip("The buyable expansion characters (Tools > Kaiju > Fighters > Register Expansion Characters). While one is unavailable it is never rolled, even if its model is in this catalog.")]
+        public ExpansionCharacters expansion;
+
         /// <summary>The archetype of a model id, or null.</summary>
         public ArchetypeDefinition ArchetypeOf(string modelId)
         {
@@ -63,6 +66,7 @@ namespace Fighters
             foreach (var m in models)
             {
                 if (m == null) continue;
+                if (expansion != null && expansion.BlocksRandom(m.id)) continue;   // expansion-only: never among the random recruits (or opponents)
                 var prefab = side == FighterSide.Player ? m.playerPrefab : m.enemyPrefab;
                 if (prefab != null) list.Add(m);
             }

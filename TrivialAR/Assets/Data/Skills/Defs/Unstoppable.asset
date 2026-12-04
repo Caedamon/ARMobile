@@ -68,6 +68,12 @@ MonoBehaviour:
   fatalGraceSeconds: 0
   immuneToFear: 0
   stacksResetOnNewTarget: 0
+  unflinching: 0
+  topRankChance: 0
+  topRankFatalLeavesHealth: 0
+  topRankFatalGraceSeconds: 0
+  topRankDamageDealt: 0
+  topRankUnflinching: 1
   showPopup: 0
   popupText: 
   popupCooldown: 3

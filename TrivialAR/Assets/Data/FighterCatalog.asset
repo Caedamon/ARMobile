@@ -90,3 +90,4 @@ MonoBehaviour:
     enemyPrefab: {fileID: 5370580764246496844, guid: d6aa69195d39c3e4ab7ad8c04059da22, type: 3}
     large: 0
   archetypes: {fileID: 11400000, guid: 02416cd270e9c1042aaacf2250959a24, type: 2}
+  expansion: {fileID: 11400000, guid: 2b617051342f2e64c902b97d6acd25f2, type: 2}

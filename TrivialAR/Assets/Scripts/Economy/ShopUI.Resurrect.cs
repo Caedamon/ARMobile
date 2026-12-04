@@ -1,4 +1,5 @@
 // File: Assets/Scripts/Economy/ShopUI.Resurrect.cs
+using System;
 using System.Collections.Generic;
 using Fighters;
 using Game;
@@ -24,6 +25,22 @@ namespace Economy
             _list.ScrollTo(0f);
             ShowPanel(Panel.Resurrect, _resurrectRoot);
             RefreshResurrect();
+        }
+
+        /// <summary>
+        /// A Yes / Cancel question over the 3D Book (Resurrect on a memorial, "Take the field" on the Reserve page). Only the question box is shown,
+        /// not a shop window; the panel canvas is put away again afterwards unless a shop window was already open.
+        /// </summary>
+        public void ConfirmOverBook(string question, string yesLabel, Action yes, Action no)
+        {
+            if (_panelCanvas == null) { if (no != null) no(); return; }
+            _panelCanvas.gameObject.SetActive(true);
+            ShowConfirm(question, yesLabel, () => { EndConfirmOverBook(); if (yes != null) yes(); }, () => { EndConfirmOverBook(); if (no != null) no(); });
+        }
+
+        void EndConfirmOverBook()
+        {
+            if (_open == Panel.None && _panelCanvas != null) _panelCanvas.gameObject.SetActive(false);
         }
 
         void BuildResurrect()

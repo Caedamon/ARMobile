@@ -17,6 +17,36 @@ namespace Fighters
 
         public static float RankMultiplier(int rank) { return 1f + RankBonus * (Mathf.Max(1, rank) - 1); }
 
+        /// <summary>The highest rank this skill can reach: MaxRank, or 1 for a skill where a higher rank would change nothing (Last Stand, Fleshless ...).</summary>
+        public static int MaxRankOf(SkillDefinition skill)
+        {
+            if (skill == null) return 0;
+            return TalentText.GrowsWithRank(skill) ? MaxRank : 1;
+        }
+
+        static readonly System.Collections.Generic.Dictionary<SkillDefinition, SkillDefinition> _topRank = new System.Collections.Generic.Dictionary<SkillDefinition, SkillDefinition>();
+
+        /// <summary>
+        /// The skill as it works at the top rank when it has 'Top talent rank' numbers: a copy with those numbers filled in (made once per skill, kept for the session).
+        /// Returns the skill itself when it has none.
+        /// </summary>
+        public static SkillDefinition TopRankVersion(SkillDefinition d)
+        {
+            if (d == null || !d.HasTopRank) return d;
+            SkillDefinition top;
+            if (_topRank.TryGetValue(d, out top) && top != null) return top;
+            top = Object.Instantiate(d);
+            top.name = d.name;
+            top.hideFlags = HideFlags.DontSave;
+            if (d.topRankChance > 0f) top.chance = d.topRankChance;
+            if (d.topRankFatalLeavesHealth > 0f) top.fatalLeavesHealth = d.topRankFatalLeavesHealth;
+            if (d.topRankFatalGraceSeconds > 0f) top.fatalGraceSeconds = d.topRankFatalGraceSeconds;
+            if (d.topRankDamageDealt > 0f) top.damageDealt = d.topRankDamageDealt;
+            if (d.topRankUnflinching) top.unflinching = true;
+            _topRank[d] = top;
+            return top;
+        }
+
         /// <summary>What the fighter bought for this skill (0 = nothing; innate skills are rank 1 without buying).</summary>
         public static int BoughtRank(FighterData f, string skillId)
         {
@@ -30,7 +60,8 @@ namespace Fighters
         {
             if (s.skill == null) return 0;
             int bought = BoughtRank(f, s.skill.Id);
-            return s.innate ? Mathf.Max(1, bought) : bought;
+            int rank = s.innate ? Mathf.Max(1, bought) : bought;
+            return Mathf.Min(rank, MaxRankOf(s.skill));
         }
 
         public static int CostOf(FighterData f, ArchetypeSkill s)
@@ -42,7 +73,7 @@ namespace Fighters
         {
             if (f == null || s.skill == null) return false;
             int rank = RankOf(f, s);
-            return rank < MaxRank && f.talentPoints >= CostOf(f, s);
+            return rank < MaxRankOf(s.skill) && f.talentPoints >= CostOf(f, s);
         }
 
         /// <summary>Spends the points and raises the rank. Returns false (and changes nothing) if it cannot be bought.</summary>

@@ -54,6 +54,10 @@ namespace Game
         [SerializeField] Color heroTabColor = new Color(0.72f, 0.60f, 0.14f, 1f);
         [SerializeField] string armouryName = "Armoury";
         [SerializeField] string codexName = "Codex";
+        [Tooltip("Name of the Roster section (your living heroes): on its bookmark.")]
+        [SerializeField] string rosterName = "Roster";
+        [Tooltip("Colour of the Roster bookmark.")]
+        [SerializeField] Color rosterTabColor = new Color(0.62f, 0.32f, 0.10f, 1f);
 
         [Header("Codex (archetype pages, set by Tools > Kaiju > Book > Set Up Codex)")]
         [Tooltip("The archetypes in the order they are shown: two pages each (portrait on the left, lore and modifiers on the right).")]
@@ -140,8 +144,6 @@ namespace Game
         [SerializeField] bool flipPagesHorizontally = false;
         [Tooltip("Frames to wait after filling a page before drawing it (lets the text settle). 1 is safe.")]
         [SerializeField] int settleFrames = 1;
-        [Tooltip("The graveyard shows the most recent fallen fighters, TWO pages each (so 12 = the last 6 heroes). Each page picture costs about 3 MB of memory.")]
-        [SerializeField] int maxFallenPages = 12;
 
         [Header("Timing")]
         [SerializeField] float openSeconds = 1.2f;
@@ -175,12 +177,12 @@ namespace Game
         [SerializeField] float pageTurnSoundDelay = 0f;
 
         [Header("Side tabs (bookmarks)")]
-        [Tooltip("Bookmarks on the edge of the open book, one under the other: Hero, Index, Arena Rules, Stats, Armoury, Codex, Memento Mori. Each belongs to the first page of its section: on the left edge once you have turned to or past that page, on the right edge before. They turn over with the page. Tap one to go there. Untick to use the buttons under the book instead.")]
+        [Tooltip("Bookmarks on the edge of the open book, one under the other: Hero, Index, Arena Rules, Stats, Armoury, Codex, Roster, Memento Mori. Each belongs to the first page of its section: on the left edge once you have turned to or past that page, on the right edge before. They turn over with the page. Tap one to go there. Untick to use the buttons under the book instead.")]
         [SerializeField] bool worldTabs = true;
         [Tooltip("Tab colours, in this order: Index, Arena Rules, Stats, Armoury, Codex, Memento Mori (each stays with its name). The Hero tab has its own colour above. Fewer than six colours: the defaults are used.")]
         [SerializeField] Color[] tabColors = DefaultTabColors();
 
-        const int SectionCount = 7;
+        const int SectionCount = 8;
         static Color[] DefaultTabColors()
         {
             return new[]
@@ -260,7 +262,7 @@ namespace Game
         }
 
         // the same order as the pages of the book (and so the bookmarks, top to bottom)
-        public enum Section { Hero, Index, HowToPlay, Stats, Armoury, Codex, Graveyard }
+        public enum Section { Hero, Index, HowToPlay, Stats, Armoury, Codex, Roster, Graveyard }
 
         readonly int[] _sectionPage = new int[SectionCount];
 
@@ -362,7 +364,7 @@ namespace Game
             Raise(PageChanged);
         }
 
-        enum Kind { Fighter, Grave, Empty, Blank, Index, Text, WeaponPicture, WeaponInfo, GraveLeft, GraveRight, CodexLeft, CodexRight, HeroLeft, HeroRight, TalentLeft, TalentRight }
+        enum Kind { Fighter, Grave, Empty, Blank, Index, Text, WeaponPicture, WeaponInfo, GraveLeft, GraveRight, CodexLeft, CodexRight, HeroLeft, HeroRight, TalentLeft, TalentRight, RosterLeft, RosterRight }
 
         struct Spec
         {
@@ -373,6 +375,7 @@ namespace Game
             public BookTextPage text;
             public WeaponDefinition weapon;
             public ArchetypeDefinition archetype;
+            public RosterHeroModel roster;  // a Roster spread (null on a Roster spread = nobody is alive)
         }
 
         // The Hero pages come first and are the ONLY thing in their section (pages 1-2 now; the talent pages join them later). Then your fighter (left) with the
@@ -447,19 +450,34 @@ namespace Game
             _codexFirst = weaponCount > 0 ? _sectionPage[(int)Section.Armoury] : (codexEntries > 0 ? _sectionPage[(int)Section.Codex] : 0);
             _codexLast = (weaponCount > 0 || codexEntries > 0) ? list.Count : 0;
 
+            // the Roster: one spread for every living hero (the active one first), with its own bookmark
+            _sectionPage[(int)Section.Roster] = 0;
+            if (_roster != null)
+            {
+                _sectionPage[(int)Section.Roster] = list.Count + 1;
+                foreach (var r in _roster)
+                {
+                    if (r == null || r.hero == null) continue;
+                    list.Add(new Spec { kind = Kind.RosterLeft, roster = r });
+                    list.Add(new Spec { kind = Kind.RosterRight, roster = r });
+                }
+                if (list.Count + 1 == _sectionPage[(int)Section.Roster])
+                {
+                    list.Add(new Spec { kind = Kind.RosterLeft });     // nobody alive: the spread says so
+                    list.Add(new Spec { kind = Kind.RosterRight });
+                }
+            }
+
             _sectionPage[(int)Section.Graveyard] = list.Count + 1;
             int shown = 0;
             if (fallen != null)
             {
-                // two pages for every hero: the memorial on the left, the legacy on the right. A hero who fell more than once gets two more: the chronicle of his deaths.
-                // (maxFallenPages is the budget of pages: 12 = the last 6 heroes, fewer when some of them have a chronicle.)
-                int budget = Mathf.Max(2, maxFallenPages);
-                int used = 0;
+                // EVERY fallen hero, newest first: the memorial on the left, the legacy on the right. A hero who fell more than once gets two more: the chronicle of his deaths.
+                // These pages are drawn on demand like the Codex (see below), so a long graveyard costs no more memory than a short one.
                 for (int i = fallen.Count - 1; i >= 0; i--)
                 {
+                    if (fallen[i] == null) continue;
                     bool chronicle = fallen[i].TimesFallen > 1;
-                    int cost = chronicle ? 4 : 2;
-                    if (shown > 0 && used + cost > budget) break;
                     list.Add(new Spec { kind = Kind.GraveLeft, fallen = fallen[i] });
                     list.Add(new Spec { kind = Kind.GraveRight, fallen = fallen[i] });
                     if (chronicle)
@@ -467,12 +485,18 @@ namespace Game
                         list.Add(new Spec { kind = Kind.GraveLeft, fallen = fallen[i], chronicle = true });
                         list.Add(new Spec { kind = Kind.GraveRight, fallen = fallen[i], chronicle = true });
                     }
-                    used += cost;
                     shown++;
                 }
             }
             if (shown == 0) list.Add(new Spec { kind = Kind.Empty });
             Pad(list);
+            // the Roster and memorial pages join the pages drawn on demand (they lie right after the Codex)
+            int tailFirst = _sectionPage[(int)Section.Roster] > 0 ? _sectionPage[(int)Section.Roster] : _sectionPage[(int)Section.Graveyard];
+            if (list.Count >= tailFirst)
+            {
+                if (_codexLast <= 0) _codexFirst = tailFirst;
+                _codexLast = list.Count;
+            }
             return list;
         }
 
@@ -595,12 +619,14 @@ namespace Game
             bool heroSpread = (spec.kind == Kind.HeroLeft || spec.kind == Kind.HeroRight) && _heroModel != null;
             if (heroSpread && _heroPortrait == null) _heroPortrait = TakeHeroPortrait(spec.fighter);
             bool talentSpread = (spec.kind == Kind.TalentLeft || spec.kind == Kind.TalentRight) && _talentModel != null;
-            if (prefab != null || graveSpread || heroSpread || talentSpread)
+            bool rosterSpread = spec.kind == Kind.RosterLeft || spec.kind == Kind.RosterRight;
+            if (prefab != null || graveSpread || heroSpread || talentSpread || rosterSpread)
             {
                 // the grave pages and the Hero pages are built in code (no prefab); everything else is a prefab
                 if (heroSpread) go = HeroSpreadView.Create(_sheet, spec.kind == Kind.HeroRight, _heroModel, _heroPortrait, pageContentWidth);
                 else if (talentSpread) go = TalentSpreadView.Create(_sheet, spec.kind == Kind.TalentRight, _talentModel);
-                else go = graveSpread ? GraveSpreadView.Create(_sheet, spec.kind == Kind.GraveRight, spec.fallen, spec.chronicle) : Instantiate(prefab, _sheet);
+                else if (rosterSpread) go = GraveSpreadView.CreateRoster(_sheet, spec.kind == Kind.RosterRight, spec.roster);
+                else go = graveSpread ? GraveSpreadView.Create(_sheet, spec.kind == Kind.GraveRight, spec.fallen, spec.chronicle, _resurrectScrolls) : Instantiate(prefab, _sheet);
                 go.name = "PageDraw_" + pageNumber;
 
                 // The page prefab has its own Canvas + scaler so you can edit it on its own; here it is just a panel
@@ -752,6 +778,36 @@ namespace Game
         /// <summary>The buttons / rows on the Talent pages. TalentSelected(row), TalentBuy.</summary>
         public event Action<int> TalentSelected;
         public event Action TalentBuy;
+
+        // ------------------------------------------------------------------ the Roster section, and the Resurrect button on each memorial
+        int _resurrectScrolls = -1;           // -1 = no Resurrect buttons on the memorials
+        List<RosterHeroModel> _roster;        // the living heroes, the active one first; null = no Roster section
+
+        /// <summary>Call before Open. resurrectScrolls: Scrolls of Resurrection owned (-1 = draw no Resurrect buttons). roster: one spread per living hero (null = no Roster section).</summary>
+        public void SetFallenOptions(int resurrectScrolls, List<RosterHeroModel> roster)
+        {
+            _resurrectScrolls = resurrectScrolls;
+            _roster = roster;
+        }
+
+        /// <summary>The Resurrect button on a memorial was tapped (the grave on show).</summary>
+        public event Action<FallenFighter> ResurrectPressed;
+        /// <summary>"Make active" was tapped on a Roster page (index into SaveData.reserve).</summary>
+        public event Action<int> ReservePressed;
+
+        /// <summary>While true the book ignores touches (a confirmation window is open over it).</summary>
+        public bool InputBlocked { get; set; }
+
+        // The spec of the left page on show, or false.
+        bool LeftSpecOnShow(out Spec spec)
+        {
+            spec = default(Spec);
+            if (!IsOpen || _closing || book == null || _specs == null) return false;
+            int i = book.CurrentLeftPageNumber - 1;
+            if (i < 0 || i >= _specs.Count) return false;
+            spec = _specs[i];
+            return true;
+        }
 
         /// <summary>What the Hero pages show. Call before Open, and again (UpdateHero) whenever it changes.</summary>
         public void SetHero(HeroPageModel model) { _heroModel = model; }
@@ -983,6 +1039,11 @@ namespace Game
                 yield return DrawWeaponPageLazy(spec, pageNumber);
                 yield break;
             }
+            if (spec.kind == Kind.GraveLeft || spec.kind == Kind.GraveRight || spec.kind == Kind.RosterLeft || spec.kind == Kind.RosterRight)
+            {
+                yield return DrawGravePageLazy(spec, pageNumber);
+                yield break;
+            }
             if (spec.archetype == null) yield break;
             bool right = spec.kind == Kind.CodexRight;
 
@@ -1034,7 +1095,8 @@ namespace Game
 
         static bool IsLazyKind(Kind k)
         {
-            return k == Kind.CodexLeft || k == Kind.CodexRight || k == Kind.WeaponPicture || k == Kind.WeaponInfo;
+            return k == Kind.CodexLeft || k == Kind.CodexRight || k == Kind.WeaponPicture || k == Kind.WeaponInfo ||
+                   k == Kind.GraveLeft || k == Kind.GraveRight || k == Kind.RosterLeft || k == Kind.RosterRight;
         }
 
         bool IsLazyPage(int page)
@@ -1101,6 +1163,51 @@ namespace Game
         }
 
         // One Armoury page (the picture or the stats of a single weapon), drawn when the book gets near and kept with the Codex pages.
+        // A Roster / memorial / chronicle page, drawn when the book gets near it (the graveyard holds every fallen hero, so it can be long).
+        IEnumerator DrawGravePageLazy(Spec spec, int pageNumber)
+        {
+            EnsureRenderTexture(pageTextureSize);
+            bool right = spec.kind == Kind.GraveRight || spec.kind == Kind.RosterRight;
+            GameObject go;
+            if (spec.kind == Kind.RosterLeft || spec.kind == Kind.RosterRight) go = GraveSpreadView.CreateRoster(_sheet, right, spec.roster);
+            else if (spec.fallen != null) go = GraveSpreadView.Create(_sheet, right, spec.fallen, spec.chronicle, _resurrectScrolls);
+            else yield break;
+            go.name = "GraveDraw_" + pageNumber;
+            var pageRt = (RectTransform)go.transform;
+            pageRt.anchorMin = Vector2.zero;
+            pageRt.anchorMax = new Vector2(pageContentWidth, 1f);
+            pageRt.offsetMin = Vector2.zero;
+            pageRt.offsetMax = Vector2.zero;
+            pageRt.localScale = Vector3.one;
+
+            foreach (var t in go.GetComponentsInChildren<TMP_Text>(true)) t.ForceMeshUpdate();
+            for (int i = 0; i < Mathf.Max(1, settleFrames); i++) yield return null;
+            foreach (var t in go.GetComponentsInChildren<TMP_Text>(true)) t.ForceMeshUpdate();
+            Canvas.ForceUpdateCanvases();
+
+            _cam.targetTexture = _rt;
+            _cam.Render();
+
+            int size = pageTextureSize;
+            var tex = new Texture2D(size, size, TextureFormat.RGBA32, true);
+            var prev = RenderTexture.active;
+            RenderTexture.active = _rt;
+            tex.ReadPixels(new Rect(0, 0, size, size), 0, 0);
+            tex.Apply(true, true);
+            RenderTexture.active = prev;
+            _cam.targetTexture = null;
+            tex.wrapMode = TextureWrapMode.Clamp;
+            tex.filterMode = FilterMode.Bilinear;
+            tex.anisoLevel = 4;
+            Destroy(go);
+
+            var mat = MakePageMaterial(tex, pageNumber);
+            _codexTex[pageNumber] = tex;
+            _codexMat[pageNumber] = mat;
+            if (book != null && pageNumber <= book.LastPageNumber) book.SetPageData(pageNumber, new PageData { material = mat });
+            if (debugLogs) Debug.Log("[Book] Hall of the Fallen page " + pageNumber + " drawn (" + _codexTex.Count + " kept)");
+        }
+
         IEnumerator DrawWeaponPageLazy(Spec spec, int pageNumber)
         {
             bool picture = spec.kind == Kind.WeaponPicture;
@@ -1333,10 +1440,11 @@ namespace Game
         public bool HasWorldTabs { get { return _tabRoot != null; } }
 
         // The saved tab colours are the six old ones, in the order Index, Arena Rules, Stats, Armoury, Codex, Memento Mori; the Hero tab has its own colour.
-        static readonly int[] ColorOf = { -1, 0, 1, 2, 3, 4, 5 };   // bookmark (page order) -> place in the saved list
+        static readonly int[] ColorOf = { -1, 0, 1, 2, 3, 4, -1, 5 };   // bookmark (page order) -> place in the saved list (-1: Hero and Roster have their own colour)
         Color TabColor(int i)
         {
             if (i == (int)Section.Hero) return heroTabColor;
+            if (i == (int)Section.Roster) return rosterTabColor;
             var list = tabColors != null && tabColors.Length >= 6 ? tabColors : DefaultTabColors();
             return list[ColorOf[i]];
         }
@@ -1351,6 +1459,7 @@ namespace Game
                 case 3: return statsName;
                 case 4: return armouryName;
                 case 5: return codexName;
+                case 6: return rosterName;
                 default: return graveyardTitle;
             }
         }
@@ -1661,6 +1770,7 @@ namespace Game
         void HandlePointer()
         {
             if (book == null) return;
+            if (InputBlocked) { if (_press != Press.None) CancelPress(); return; }
             Vector2 pos; bool held, down, up;
             bool any = ReadPointer(out pos, out held, out down, out up);
 
@@ -1758,6 +1868,12 @@ namespace Game
             if (OnHeroSpread && _heroModel != null) return right ? -1 : HeroSpreadView.HitTest(_heroModel, fx, fy);
             if (OnTalentSpread && _talentModel != null) return TalentSpreadView.HitTest(_talentModel, right, fx, fy);
             if (right && OnWeaponInfoPage) return WeaponInfoPageView.HitTest(_specs[book.CurrentLeftPageNumber].weapon, fx, fy);   // the quality buttons of the Armoury
+            Spec left;
+            if (LeftSpecOnShow(out left))
+            {
+                if (!right && left.kind == Kind.GraveLeft && !left.chronicle && _resurrectScrolls >= 0) return GraveSpreadView.HitTestMemorial(left.fallen, fx, fy);
+                if (!right && left.kind == Kind.RosterLeft) return GraveSpreadView.HitTestRoster(left.roster, fx, fy);
+            }
             return -1;
         }
 
@@ -1768,6 +1884,13 @@ namespace Game
             if (!PagePoint(pos, out lx, out right, out fx, out fy, out on)) return;
             if (WidgetAt(right, fx, fy) != w) return;
             if (debugLogs) Debug.Log("[Book] button " + w + " pressed");
+            if (w == GraveSpreadView.WidgetResurrect)
+            {
+                Spec left;
+                if (LeftSpecOnShow(out left) && left.fallen != null && ResurrectPressed != null) ResurrectPressed(left.fallen);
+                return;
+            }
+            if (w >= GraveSpreadView.WidgetReserve && w < GraveSpreadView.WidgetReserve + GraveSpreadView.ReserveMax) { if (ReservePressed != null) ReservePressed(w - GraveSpreadView.WidgetReserve); return; }
             if (w >= WeaponInfoPageView.WidgetQuality && w < WeaponInfoPageView.WidgetQuality + 4) { SetArmouryQuality((WeaponQuality)(w - WeaponInfoPageView.WidgetQuality)); return; }
             if (w >= TalentSpreadView.WidgetRow && w < TalentSpreadView.WidgetRow + TalentSpreadView.MaxRows) { if (TalentSelected != null) TalentSelected(w - TalentSpreadView.WidgetRow); return; }
             if (w == TalentSpreadView.WidgetBuy) { Raise(TalentBuy); return; }

@@ -341,7 +341,7 @@ namespace Economy
             if (_dialogRoot != null) { Destroy(_dialogRoot.gameObject); _dialogRoot = null; }
         }
 
-        void ShowConfirm(string question, string yesLabel, Action yes)
+        void ShowConfirm(string question, string yesLabel, Action yes, Action no = null)
         {
             CloseDialog();
             _dialogRoot = NewRect("Dialog", _panelSafe);
@@ -356,8 +356,8 @@ namespace Economy
             var q = FitTxt(rt, "Question", question, 44f, 26f, _skin.text, TextAlignmentOptions.Center, FontStyles.Bold);
             Place(q.rectTransform, 50f, 40f, 760f, 220f);
 
-            var no = Btn(rt, "No", "Cancel", _skin.buttonNormal, _skin.buttonPressed, _skin.buttonDisabled, 70f, 295f, 330f, 100f, 42f, Color.white, new Color(0.3f, 0.3f, 0.35f));
-            no.onClick = CloseDialog;
+            var cancel = Btn(rt, "No", "Cancel", _skin.buttonNormal, _skin.buttonPressed, _skin.buttonDisabled, 70f, 295f, 330f, 100f, 42f, Color.white, new Color(0.3f, 0.3f, 0.35f));
+            cancel.onClick = () => { CloseDialog(); if (no != null) no(); };
             var ok = Btn(rt, "Yes", yesLabel, _skin.buttonNormal, _skin.buttonPressed, _skin.buttonDisabled, 460f, 295f, 330f, 100f, 42f, Color.white, new Color(0.55f, 0.12f, 0.10f));
             ok.onClick = () => { CloseDialog(); if (yes != null) yes(); };
         }

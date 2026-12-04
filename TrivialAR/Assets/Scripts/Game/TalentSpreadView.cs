@@ -12,6 +12,8 @@ namespace Game
         public sealed class Node
         {
             public string id, name, description;
+            /// <summary>At rank 1 (and only if there is a rank 2): what the next rank gives, with the real numbers. Empty otherwise.</summary>
+            public string nextRank;
             public Sprite icon;
             public int rank, maxRank, cost;
             public bool innate, canBuy;
@@ -20,6 +22,8 @@ namespace Game
         public string archetypeName;
         public int talentPoints;
         public int selected;
+        /// <summary>Every skill is at its highest rank: nothing left to spend points on, so the points are not shown.</summary>
+        public bool allMastered;
         public readonly List<Node> nodes = new List<Node>();
 
         public Node Selected { get { return selected >= 0 && selected < nodes.Count ? nodes[selected] : null; } }
@@ -32,20 +36,25 @@ namespace Game
             foreach (var s in arch.skills)
             {
                 if (s.skill == null) continue;
+                int rank = TalentRules.RankOf(f, s), maxRank = TalentRules.MaxRankOf(s.skill);
+                string next = rank == 1 && maxRank > 1 ? TalentText.Effects(s.skill, 2) : "";
                 m.nodes.Add(new Node
                 {
                     id = s.skill.Id,
                     name = s.skill.displayName,
-                    description = s.skill.description,
+                    description = TalentText.DescriptionAt(s.skill, rank),   // rank 2: the numbers in the text are the rank 2 numbers
+                    nextRank = next.Length > 0 ? "Next rank: " + next : "",
                     icon = s.skill.icon,
-                    rank = TalentRules.RankOf(f, s),
-                    maxRank = TalentRules.MaxRank,
+                    rank = rank,
+                    maxRank = maxRank,
                     cost = TalentRules.CostOf(f, s),
                     innate = s.innate,
                     canBuy = TalentRules.CanBuy(f, s)
                 });
             }
             if (m.nodes.Count == 0) return null;
+            m.allMastered = true;
+            foreach (var n in m.nodes) if (n.rank < n.maxRank) { m.allMastered = false; break; }
             m.selected = Mathf.Clamp(selected, 0, m.nodes.Count - 1);
             return m;
         }
@@ -120,7 +129,7 @@ namespace Game
             Txt(rt, "Title", "Talents", 66f, Ink, TextAlignmentOptions.Center, FontStyles.Normal, 0.10f, 0.885f, 0.90f, 0.945f);
             Txt(rt, "Class", m.archetypeName, 40f, InkSoft, TextAlignmentOptions.Center, FontStyles.Italic, 0.10f, 0.842f, 0.90f, 0.886f);
             Color pc = m.talentPoints > 0 ? Gold : InkFaint;
-            Txt(rt, "Points", "Talent points:  " + m.talentPoints, 44f, pc, TextAlignmentOptions.Center, FontStyles.Bold, 0.08f, 0.790f, 0.92f, 0.842f);
+            if (!m.allMastered) Txt(rt, "Points", "Talent points:  " + m.talentPoints, 44f, pc, TextAlignmentOptions.Center, FontStyles.Bold, 0.08f, 0.790f, 0.92f, 0.842f);
 
             int n = Mathf.Min(MaxRows, m.nodes.Count);
             for (int i = 0; i < n; i++)
@@ -177,15 +186,16 @@ namespace Game
 
             DrawPips(rt, "BigPip", s.rank, s.maxRank, 0.40f, 0.552f, 0.60f, 0.585f);
 
-            var d = Txt(rt, "Description", s.description, 38f, Ink, TextAlignmentOptions.Top, FontStyles.Normal, 0.12f, 0.300f, 0.88f, 0.535f);
+            bool hasNext = !string.IsNullOrEmpty(s.nextRank);
+            var d = Txt(rt, "Description", s.description, 38f, Ink, TextAlignmentOptions.Top, FontStyles.Normal, 0.12f, hasNext ? 0.310f : 0.200f, 0.88f, 0.535f);
             d.textWrappingMode = TextWrappingModes.Normal;
 
-            string rankLine;
-            if (s.rank >= s.maxRank) rankLine = "Maximum rank";
-            else if (s.rank <= 0) rankLine = "Learning it gives you rank 1";
-            else rankLine = "Rank " + (s.rank + 1) + ": the numbers are " + Mathf.RoundToInt(TalentRules.RankBonus * 100f * s.rank) + "% bigger";
-            var rl = Txt(rt, "RankLine", rankLine, 34f, InkSoft, TextAlignmentOptions.Center, FontStyles.Italic, 0.10f, 0.225f, 0.90f, 0.285f);
-            rl.textWrappingMode = TextWrappingModes.Normal;
+            // rank 1 of 2: one line with what the upgrade gives (rank 0 and the top rank show only the description)
+            if (hasNext)
+            {
+                var nl = Txt(rt, "NextRank", s.nextRank, 34f, InkSoft, TextAlignmentOptions.Center, FontStyles.Italic, 0.10f, 0.195f, 0.90f, 0.300f);
+                nl.textWrappingMode = TextWrappingModes.Normal;
+            }
 
             // the button
             string label;

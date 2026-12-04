@@ -499,6 +499,7 @@ namespace Game
             _card.SetActive(true);
             _pickBtn.SetActive(true);
             _backBtn.SetActive(true);
+            SetRosterToggleHidden(true);    // Back takes its place at the bottom (GameUIRosterToggle.cs)
         }
 
         public void HideRosterCard()
@@ -507,6 +508,7 @@ namespace Game
             _card.SetActive(false);
             _pickBtn.SetActive(false);
             _backBtn.SetActive(false);
+            SetRosterToggleHidden(false);
         }
 
         void SetStat(int i, int value)
