@@ -100,7 +100,7 @@ namespace Economy
         [Tooltip("Off = the item exists as data but is not sold yet (its effect is not built). Items that are off are invisible in both shops.")]
         public bool forSale = true;
         public ItemGroup group = ItemGroup.Combat;
-        [Tooltip("Optional: a model for the AR shelf (a generic scroll or book model). Not used yet: the stall uses its own scroll model.")]
+        [Tooltip("Optional: a model for the AR shelf (a scroll or book model). Empty = the stall's own scroll model, or its book models for items in the Books category.")]
         public GameObject arPrefab;
 
         [Header("Rules (information for now; the effect code and the shop service enforce what they enforce)")]

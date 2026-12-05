@@ -188,7 +188,7 @@ namespace Economy
         // ------------------------------------------------------------------ buying
         void TryBuyAr()
         {
-            if (_arItem == null) { SetArMessage("Tap a scroll first.", _skin.mutedText); return; }
+            if (_arItem == null) { SetArMessage("Tap a scroll or book first.", _skin.mutedText); return; }
             var item = _arItem; var q = _arQuality;
             var check = ShopService.CanBuy(item, q);
             if (check != PurchaseResult.Ok)

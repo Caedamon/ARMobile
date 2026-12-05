@@ -18,7 +18,8 @@ namespace Game
     ///     marker objects (the keeper's spot, one anchor per shelf, the till lid) that this script fills in.
     ///  2. No prefab: the stall is built from plain boxes and cylinders, so the AR shop works before any model is imported.
     ///
-    /// The stall stocks one scroll per item and quality of the shop catalog on the shelves. Tapping a scroll selects it (it lifts and bobs, the
+    /// The stall stocks one scroll per item and quality of the shop catalog on the shelves. Books (tomes, category Books) stand upright on a shelf
+    /// of their own as book models, so they read as books and not as more scrolls. Tapping a scroll selects it (it lifts and bobs, the
     /// screen sheet shows its details, the shopkeeper comments). Tapping the shopkeeper makes him talk. Everything is drawn in code; no colliders
     /// or physics are needed: a tap picks the scroll nearest to the finger on the screen.
     /// </summary>
@@ -39,7 +40,7 @@ namespace Game
         [Header("Shopkeeper")]
         [Tooltip("The model id in the Fighter Catalog. When there is none by this name, the first model with 'Skeleton' in its id is used.")]
         public string keeperModelId = "Skeleton_Minion";
-        [Tooltip("1 = the same size as a fighter on the table. Make him a bit bigger or smaller to fit the counter. The setup tool sets this to follow the stall's scale (stall 0.24 = 4).")]
+        [Tooltip("1 = the same size as a fighter on the table. Make him a bit bigger or smaller to fit the counter. The setup tool sets this to follow the stall's scale (stall 0.12 = 2).")]
         public float keeperScale = 1f;
 
         [Header("Scrolls")]
@@ -60,13 +61,25 @@ namespace Game
         [Tooltip("How high a selected scroll lifts.")]
         public float selectedLift = 0.22f;
 
+        [Header("Books (tomes)")]
+        [Tooltip("Models for the books, used in turn (e.g. the KayKit book_brown, book_grey, book_tan). An item's own AR Prefab wins. Empty = a book made from boxes.")]
+        public GameObject[] bookModels;
+        [Tooltip("Which shelf the books stand on, counted from the top (0). The scrolls share the other shelves. With only one shelf they share it.")]
+        public int bookShelf = 1;
+        [Tooltip("Height of a standing book in the stall's own units (the KayKit books are 0.5 and fit the bookcase as they are).")]
+        public float bookHeight = 0.5f;
+        [Tooltip("Room between two books on the shelf, in the same units.")]
+        public float bookGap = 0.06f;
+        [Tooltip("Turns every book around its upright axis, in degrees. Use 180 if the books show their pages instead of their spines.")]
+        public float bookYaw = 0f;
+
         [Header("Speech bubble and look")]
         [Tooltip("Metres per canvas pixel of the speech bubble, for a stall at scale 0.06 (0.00035 = about 13 cm wide). It grows and shrinks with the stall's scale.")]
         public float bubblePixelSize = 0.00035f;
         public Color bubblePaper = new Color(1f, 0.97f, 0.88f, 1f);
         public Color bubbleInk = new Color(0.16f, 0.11f, 0.08f, 1f);
         [Tooltip("Scale given to a stall built from boxes (the models of the prefab version come with their own scale).")]
-        public float fallbackScale = 0.24f;
+        public float fallbackScale = 0.12f;
 
         /// <summary>A scroll was selected (by a tap, or from the quality chips).</summary>
         public event Action<ShopItemDefinition, ItemQuality> ScrollSelected;
@@ -84,6 +97,8 @@ namespace Game
         {
             public ShopItemDefinition item;
             public ItemQuality quality;
+            public bool isBook;
+            public float width;               // a book's thickness along the shelf (scrolls use scrollLength)
             public Transform root, visual;
             public Vector3 restPos;
             public float lift, hopT, phase;
@@ -155,22 +170,84 @@ namespace Game
             foreach (var a in shelfAnchors) if (a != null) anchors.Add(a);
             if (anchors.Count == 0) return;
 
+            var scrollItems = new List<ShopItemDefinition>();
+            var bookItems = new List<ShopItemDefinition>();
+            foreach (var it in items) (IsBook(it) ? bookItems : scrollItems).Add(it);
+
+            // the books get a shelf of their own (when there is more than one), the scrolls take turns on the rest
+            int booksOn = anchors.Count > 1 && bookItems.Count > 0 ? Mathf.Clamp(bookShelf, 0, anchors.Count - 1) : -1;
+            var scrollShelves = new List<int>();
+            for (int i = 0; i < anchors.Count; i++) if (i != booksOn) scrollShelves.Add(i);
+
             var perShelf = new List<Scroll>[anchors.Count];
             for (int i = 0; i < perShelf.Length; i++) perShelf[i] = new List<Scroll>();
 
-            for (int i = 0; i < items.Count; i++)
+            for (int i = 0; i < scrollItems.Count; i++)
             {
-                int shelf = i % anchors.Count;
+                int shelf = scrollShelves[i % scrollShelves.Count];
                 for (int q = 0; q < 3; q++)
                 {
                     var quality = (ItemQuality)q;
-                    if (!items[i].Offers(quality)) continue;
-                    var s = MakeScroll(items[i], quality, anchors[shelf]);
+                    if (!scrollItems[i].Offers(quality)) continue;
+                    var s = MakeScroll(scrollItems[i], quality, anchors[shelf], 0);
                     perShelf[shelf].Add(s);
                     _scrolls.Add(s);
                 }
             }
+
+            var bookList = new List<Scroll>();
+            int bookShelfIndex = booksOn >= 0 ? booksOn : 0;
+            for (int i = 0; i < bookItems.Count; i++)
+            {
+                for (int q = 0; q < 3; q++)
+                {
+                    var quality = (ItemQuality)q;
+                    if (!bookItems[i].Offers(quality)) continue;
+                    var s = MakeScroll(bookItems[i], quality, anchors[bookShelfIndex], i);
+                    if (booksOn >= 0) bookList.Add(s); else perShelf[bookShelfIndex].Add(s);   // one shelf only: they stand among the scrolls
+                    _scrolls.Add(s);
+                }
+            }
+
             for (int i = 0; i < anchors.Count; i++) LayoutShelf(perShelf[i]);
+            LayoutBooks(bookList);
+        }
+
+        static bool IsBook(ShopItemDefinition item) { return item != null && item.category == ShopCategory.Books; }
+
+        // The books stand side by side like on a real bookcase, filling the compartments evenly (left one first).
+        void LayoutBooks(List<Scroll> list)
+        {
+            int n = list.Count;
+            if (n == 0) return;
+
+            float pitch = 0.05f;
+            foreach (var b in list) pitch = Mathf.Max(pitch, b.width + bookGap);
+            int comps = Mathf.Max(1, compartments);
+            float gap = comps > 1 ? postGap : 0f;
+            float cw = (shelfWidth - gap * (comps - 1)) / comps;
+            int cap = Mathf.Max(1, Mathf.FloorToInt(cw * 0.9f / pitch));
+            int perComp = Mathf.Max(1, Mathf.Min(cap, Mathf.CeilToInt(n / (float)comps)));
+            int perRow = perComp * comps;
+            int rows = Mathf.CeilToInt(n / (float)perRow);
+            const float rowGap = 0.4f;
+
+            for (int index = 0; index < n; index++)
+            {
+                int r = index / perRow;
+                int inRow = Mathf.Min(perRow, n - r * perRow);
+                int k = index % perRow;
+                int c = k / perComp;
+                int j = k % perComp;
+                int cnt = Mathf.Min(perComp, inRow - c * perComp);
+                float centre = -shelfWidth * 0.5f + cw * 0.5f + c * (cw + gap);
+                var s = list[index];
+                s.restPos = new Vector3(centre + (j - (cnt - 1) * 0.5f) * pitch, 0f, (r - (rows - 1) * 0.5f) * rowGap);
+                s.root.localPosition = s.restPos;
+                float yaw = ((index * 37) % 11 - 5) * 0.8f;                   // not quite straight, but the same every time
+                s.root.localRotation = Quaternion.Euler(0f, yaw, 0f);
+                s.phase = index * 1.7f;
+            }
         }
 
         void LayoutShelf(List<Scroll> list)
@@ -215,17 +292,30 @@ namespace Game
             }
         }
 
-        Scroll MakeScroll(ShopItemDefinition item, ItemQuality quality, Transform anchor)
+        Scroll MakeScroll(ShopItemDefinition item, ItemQuality quality, Transform anchor, int bookIndex)
         {
-            var s = new Scroll { item = item, quality = quality };
-            var root = new GameObject("Scroll_" + item.Id + "_" + quality);
+            var s = new Scroll { item = item, quality = quality, isBook = IsBook(item) };
+            var root = new GameObject((s.isBook ? "Book_" : "Scroll_") + item.Id + "_" + quality);
             root.transform.SetParent(anchor, false);
             s.root = root.transform;
 
             var visual = new GameObject("Visual").transform;
             visual.SetParent(s.root, false);
             s.visual = visual;
-            if (scrollModel != null) { FitModel(visual); AddSeal(visual, item); } else BuildPaperScroll(visual, item, quality);
+            if (s.isBook)
+            {
+                GameObject model = item.arPrefab;
+                if (model == null && bookModels != null && bookModels.Length > 0) model = bookModels[bookIndex % bookModels.Length];
+                if (model != null) FitBook(visual, model); else BuildPlainBook(visual, item);
+                AddBookBand(visual, item);
+                Bounds bb;
+                s.width = LocalBounds(visual, visual, out bb) ? bb.size.x : bookHeight * 0.4f;
+            }
+            else
+            {
+                GameObject model = item.arPrefab != null ? item.arPrefab : scrollModel;
+                if (model != null) { FitModel(visual, model); AddSeal(visual, item); } else BuildPaperScroll(visual, item, quality);
+            }
 
             s.aura = QualityAura.Attach(s.visual, ItemQualities.AsWeaponQuality(quality), true);
             return s;
@@ -289,10 +379,10 @@ namespace Game
         }
 
         // a model for every scroll: the longest side along the shelf, scaled to scrollLength, standing on the shelf
-        void FitModel(Transform visual)
+        void FitModel(Transform visual, GameObject model)
         {
-            var m = Instantiate(scrollModel, visual);
-            m.name = scrollModel.name;
+            var m = Instantiate(model, visual);
+            m.name = model.name;
             m.transform.localPosition = Vector3.zero;
             m.transform.localRotation = Quaternion.identity;
             foreach (var c in m.GetComponentsInChildren<Collider>()) Destroy(c);
@@ -307,6 +397,41 @@ namespace Game
             m.transform.localScale = m.transform.localScale * (scrollLength / b.size.x);
             if (!LocalBounds(visual, m.transform, out b)) return;
             m.transform.localPosition += new Vector3(-b.center.x, -b.min.y, -b.center.z);
+        }
+
+        // A book model standing upright as it was made (the KayKit books stand: thin side along X, spine to the front or back),
+        // scaled to bookHeight and standing on the shelf.
+        void FitBook(Transform visual, GameObject model)
+        {
+            var m = Instantiate(model, visual);
+            m.name = model.name;
+            m.transform.localPosition = Vector3.zero;
+            m.transform.localRotation = Quaternion.Euler(0f, bookYaw, 0f);
+            foreach (var c in m.GetComponentsInChildren<Collider>()) Destroy(c);
+
+            Bounds b;
+            if (!LocalBounds(visual, m.transform, out b) || b.size.y < 1e-5f) return;
+            m.transform.localScale = m.transform.localScale * (bookHeight / b.size.y);
+            if (!LocalBounds(visual, m.transform, out b)) return;
+            m.transform.localPosition += new Vector3(-b.center.x, -b.min.y, -b.center.z);
+        }
+
+        // no book model: a cover in the item's colour round a block of pages
+        void BuildPlainBook(Transform visual, ShopItemDefinition item)
+        {
+            float h = bookHeight, t = h * 0.36f, w = h * 0.7f;
+            Color c = RibbonColour(item);
+            Prim(PrimitiveType.Cube, visual, "Cover", new Vector3(0f, h * 0.5f, 0f), Quaternion.Euler(0f, bookYaw, 0f), new Vector3(t, h, w), new Color(c.r * 0.6f, c.g * 0.6f, c.b * 0.6f));
+            Prim(PrimitiveType.Cube, visual, "Pages", new Vector3(0f, h * 0.5f, 0f), Quaternion.Euler(0f, bookYaw, 0f), new Vector3(t * 0.82f, h * 0.94f, w * 1.02f), new Color(0.93f, 0.88f, 0.72f));
+        }
+
+        // Books are told apart like the scrolls: a band in the item's colour round the middle (seen on the spine and both covers).
+        void AddBookBand(Transform visual, ShopItemDefinition item)
+        {
+            Bounds b;
+            if (!LocalBounds(visual, visual, out b)) return;
+            Prim(PrimitiveType.Cube, visual, "Band", new Vector3(b.center.x, b.min.y + b.size.y * 0.62f, b.center.z), Quaternion.identity,
+                 new Vector3(b.size.x * 1.08f, Mathf.Max(0.03f, b.size.y * 0.08f), b.size.z * 1.04f), RibbonColour(item));
         }
 
         // the box around everything under 'content', measured in the local space of 'space'
@@ -403,7 +528,10 @@ namespace Game
                     float u = s.hopT / 0.5f;
                     if (u >= 1f) s.hopT = 0f; else hop = Mathf.Sin(u * Mathf.PI) * 0.25f;
                 }
-                s.root.localPosition = s.restPos + Vector3.up * (s.lift + bob + hop);
+                if (s.isBook)   // a book is pulled out towards the customer (it would go through the shelf above if it rose like a scroll)
+                    s.root.localPosition = s.restPos + new Vector3(0f, s.lift * 0.15f + (bob + hop) * 0.3f, -s.lift);
+                else
+                    s.root.localPosition = s.restPos + Vector3.up * (s.lift + bob + hop);
                 s.visual.localScale = Vector3.one * Mathf.Lerp(s.visual.localScale.x, sel ? 1.18f : 1f, 1f - Mathf.Exp(-12f * dt));
             }
         }

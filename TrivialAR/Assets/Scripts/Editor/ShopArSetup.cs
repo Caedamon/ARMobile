@@ -28,7 +28,7 @@ namespace KaijuTools
         const string PrefabPath = PrefabDir + "/ArShopStall.prefab";
         const string FlipKey = "kaiju.arshop.flipFacing";
 
-        const float StallScale = 0.24f;      // one model unit (a metre) becomes 24 cm on the table: the stall is bigger than the fighters on purpose
+        const float StallScale = 0.12f;      // one model unit (a metre) becomes 12 cm on the table: twice the fighters' scale (it was 0.24, four times, which was too big)
         const float FighterLikeScale = 0.06f; // the scale at which a fighter (0.05) looks right next to a 1 m high counter; the shopkeeper grows by StallScale / this
         const float FloorTop = 0.05f;        // the top of the floor tiles, in model units
 
@@ -210,6 +210,15 @@ namespace KaijuTools
             var scroll = FindModel("map_rolled");
             if (scroll != null) stage.scrollModel = scroll; else missing.Add("map_rolled");
 
+            // the books (tomes) stand on a shelf of their own, in these covers in turn
+            var books = new List<GameObject>();
+            foreach (var name in new[] { "book_brown", "book_grey", "book_tan" })
+            {
+                var b = FindModel(name);
+                if (b != null) books.Add(b); else missing.Add(name);
+            }
+            stage.bookModels = books.ToArray();
+
             // on the counter
             PutOptional(root.transform, "journal_open", missing, 0.9f, 0.4f, counterTop, face);
             PutOptional(root.transform, "candle_triple", missing, -0.9f, 0.55f, counterTop, face);
@@ -338,7 +347,7 @@ namespace KaijuTools
         static readonly string[] ShopModelNames =
         {
             "bar_straight_A", "bar_straight_B", "bar_straight_C", "bookcase_double", "bookcase_single", "bookcase_double_decoratedA",
-            "floor_wood_large", "wall", "Gems_Chest_Empty", "chest_gold", "chest", "map_rolled", "journal_open", "candle_triple",
+            "floor_wood_large", "wall", "Gems_Chest_Empty", "chest_gold", "chest", "map_rolled", "book_brown", "book_grey", "book_tan", "journal_open", "candle_triple",
             "coin_stack_large", "coin_stack_small", "barrel_large", "barrel_small_stack", "barrel_small", "keg", "crates_stacked",
             "banner_red", "banner_blue", "banner_shield_red", "banner_shield_blue", "banner_thin_red", "banner_thin_blue", "torch_mounted",
             "Potionstation", "Cauldron", "Gem_Medium", "Gem_Small", "bottle_A_green", "bottle_B_brown", "bottle_C_green"
