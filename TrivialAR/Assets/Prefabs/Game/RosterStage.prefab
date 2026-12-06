@@ -39,7 +39,6 @@ Transform:
   - {fileID: 3008211077631482678}
   - {fileID: 8319875369737277666}
   - {fileID: 2388350539597497775}
-  - {fileID: 3437140156018715558}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &8568285645401212044
@@ -71,12 +70,11 @@ MonoBehaviour:
   - {fileID: 3008211077631482678}
   - {fileID: 8319875369737277666}
   - {fileID: 2388350539597497775}
-  - {fileID: 3437140156018715558}
   campActivities:
   - label: Chopping wood
     clip: {fileID: -466390992164120760, guid: 261ef755f2640314495048dbb084ecad, type: 3}
     holdLastFrame: 0
-    restSeconds: {x: 0.3, y: 1}
+    restSeconds: {x: 0, y: 0}
     ownWeapon: 0
     tool: {fileID: 11400000, guid: 6808f1d249151f842bc7c9dd3a360743, type: 2}
     handProp: {fileID: 0}
@@ -84,11 +82,16 @@ MonoBehaviour:
     handPropEuler: {x: 0, y: 0, z: 0}
     heroYaw: -30
     heroOffset: {x: 0, y: 0, z: 0}
-    prop: {fileID: 919132149155446097, guid: 4757f61e2972d9f428dfd45f8eecd1b2, type: 3}
-    propOffset: {x: 0, y: 0, z: 0.75}
+    prop: {fileID: 919132149155446097, guid: 5627fe0402ad658459ce441eaedcf18a, type: 3}
+    propOffset: {x: 0, y: 0, z: 1.27}
     propYaw: 90
     propScale: 1
     propMaterial: {fileID: 0}
+    extraProp: {fileID: 919132149155446097, guid: fc01109d54208354f86456c182bc55d8, type: 3}
+    extraPropOffset: {x: 0.71, y: 0, z: -1.08}
+    extraPropYaw: 180
+    extraPropScale: 0.625
+    extraOnTopOfProp: 0
   - label: Chopping food
     clip: {fileID: 3658574863637141787, guid: 261ef755f2640314495048dbb084ecad, type: 3}
     holdLastFrame: 0
@@ -101,10 +104,15 @@ MonoBehaviour:
     heroYaw: 70
     heroOffset: {x: 0, y: 0, z: 0}
     prop: {fileID: 919132149155446097, guid: c59edc6e8852c694bb9a2cd1fe506a05, type: 3}
-    propOffset: {x: 0, y: 0, z: 0.6}
+    propOffset: {x: 0, y: 0, z: 0.8}
     propYaw: 0
-    propScale: 1
+    propScale: 0.6
     propMaterial: {fileID: 0}
+    extraProp: {fileID: 919132149155446097, guid: 64696974be13d5441b31e2996089f107, type: 3}
+    extraPropOffset: {x: 0, y: 0, z: 0}
+    extraPropYaw: 180
+    extraPropScale: 0.3
+    extraOnTopOfProp: 1
   - label: Training dummy
     clip: {fileID: 4043807988371827432, guid: 96e4fd5c8dba8244ba33fb769a8a3457, type: 3}
     holdLastFrame: 0
@@ -121,6 +129,11 @@ MonoBehaviour:
     propYaw: 180
     propScale: 1
     propMaterial: {fileID: 0}
+    extraProp: {fileID: 0}
+    extraPropOffset: {x: 0, y: 0, z: 0}
+    extraPropYaw: 0
+    extraPropScale: 1
+    extraOnTopOfProp: 0
   - label: Resting by the fire
     clip: {fileID: 1789385927864635141, guid: 1a6cbf200aedb894297a8388858e89f7, type: 3}
     holdLastFrame: 0
@@ -137,6 +150,11 @@ MonoBehaviour:
     propYaw: 0
     propScale: 1
     propMaterial: {fileID: 0}
+    extraProp: {fileID: 0}
+    extraPropOffset: {x: 0, y: 0, z: 0}
+    extraPropYaw: 0
+    extraPropScale: 1
+    extraOnTopOfProp: 0
   - label: Sleeping
     clip: {fileID: 1569655004370500264, guid: 1a6cbf200aedb894297a8388858e89f7, type: 3}
     holdLastFrame: 0
@@ -153,6 +171,11 @@ MonoBehaviour:
     propYaw: 0
     propScale: 1
     propMaterial: {fileID: 0}
+    extraProp: {fileID: 0}
+    extraPropOffset: {x: 0, y: 0, z: 0}
+    extraPropYaw: 0
+    extraPropScale: 1
+    extraOnTopOfProp: 0
   - label: Fishing
     clip: {fileID: 1126551348971261944, guid: 261ef755f2640314495048dbb084ecad, type: 3}
     holdLastFrame: 0
@@ -160,15 +183,20 @@ MonoBehaviour:
     ownWeapon: 0
     tool: {fileID: 0}
     handProp: {fileID: 919132149155446097, guid: ea4a2f90aced1c1409e1a662edfca8a3, type: 3}
-    handPropOffset: {x: 0, y: 0, z: 0}
-    handPropEuler: {x: 0, y: 0, z: 0}
+    handPropOffset: {x: -0.007, y: 0.044, z: -0.024}
+    handPropEuler: {x: 20, y: -95, z: -70}
     heroYaw: 20
     heroOffset: {x: 0, y: 0, z: 0}
     prop: {fileID: 919132149155446097, guid: d1dfe1871057e5246a5aad50242b1b43, type: 3}
-    propOffset: {x: 0.6, y: 0, z: 0.3}
+    propOffset: {x: 0.75, y: 0, z: 0.3}
     propYaw: 0
-    propScale: 1
+    propScale: 3.5
     propMaterial: {fileID: 0}
+    extraProp: {fileID: 0}
+    extraPropOffset: {x: 0, y: 0, z: 0}
+    extraPropYaw: 0
+    extraPropScale: 1
+    extraOnTopOfProp: 0
   - label: Picking a lock
     clip: {fileID: -7602338828053724958, guid: 261ef755f2640314495048dbb084ecad, type: 3}
     holdLastFrame: 0
@@ -181,14 +209,27 @@ MonoBehaviour:
     heroYaw: 60
     heroOffset: {x: 0, y: 0, z: 0}
     prop: {fileID: 919132149155446097, guid: b0820b84374876449ba06f13a1a96070, type: 3}
-    propOffset: {x: 0, y: 0, z: 0.55}
+    propOffset: {x: 0, y: 0, z: 1.1}
     propYaw: 180
     propScale: 1
     propMaterial: {fileID: 0}
+    extraProp: {fileID: 0}
+    extraPropOffset: {x: 0, y: 0, z: 0}
+    extraPropYaw: 0
+    extraPropScale: 1
+    extraOnTopOfProp: 0
   atEaseClips:
   - {fileID: -5624545281902316504, guid: d207b6c4e175a5248a4a9f1e6a929775, type: 3}
   - {fileID: 345275505875579249, guid: d207b6c4e175a5248a4a9f1e6a929775, type: 3}
   rosterHoldWeapons: 0
+  groundModel: {fileID: 919132149155446097, guid: b8ff22844e4f66342a683b4a3f02bdca, type: 3}
+  campRugModel: {fileID: 919132149155446097, guid: cd1318aed2336044dbc1ea01a475d965, type: 3}
+  campRugDiameter: 0.22
+  lightCampfires: 1
+  bedPillowAtBack: 1
+  fishingRodLift: 20
+  fishingPondDiameter: 1.8
+  logAnimators: 1
 --- !u!1 &1397234177518466162
 GameObject:
   m_ObjectHideFlags: 0
@@ -213,8 +254,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1397234177518466162}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0.4226183, z: 0, w: 0.9063078}
-  m_LocalPosition: {x: -0.36, y: 0.01, z: -0.1}
+  m_LocalRotation: {x: 0, y: 0.21643962, z: 0, w: 0.976296}
+  m_LocalPosition: {x: 0.95, y: 0.01, z: 0.7}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -307,7 +348,7 @@ Transform:
   m_GameObject: {fileID: 2967315830914385997}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0.21643962, z: 0, w: 0.976296}
-  m_LocalPosition: {x: -0.32, y: 0.01, z: 0.26}
+  m_LocalPosition: {x: -0.95, y: 0.01, z: 0.7}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -337,8 +378,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3051678533276008851}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.21643962, z: 0, w: 0.976296}
-  m_LocalPosition: {x: 0.32, y: 0.01, z: 0.26}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.01, z: 0.9}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -522,37 +563,6 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -0.22, y: 0.01, z: 0.06}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 6911692919167048272}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &7743300848890901600
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 3437140156018715558}
-  m_Layer: 0
-  m_Name: CampSpot_3
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &3437140156018715558
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7743300848890901600}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.4226183, z: 0, w: 0.9063078}
-  m_LocalPosition: {x: 0.36, y: 0.01, z: -0.1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

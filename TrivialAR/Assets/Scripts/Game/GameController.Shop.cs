@@ -88,7 +88,7 @@ namespace Game
                     mode = ShopUI.LauncherMode.Roster;
                     scrolls = Resurrection.ScrollsOwned;
                     bool waiting = _save != null && _save.reserve != null && _save.reserve.Count > 0;   // inactive heroes of the roster can be made active from the Book
-                    listed = Resurrection.HasCandidates(_save) || waiting;
+                    listed = !_recruiting && (Resurrection.HasCandidates(_save) || waiting);   // not while recruiting from the hub
                     usable = scrolls > 0 || waiting;
                 }
             }

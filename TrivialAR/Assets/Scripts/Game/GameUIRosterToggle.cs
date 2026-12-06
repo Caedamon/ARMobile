@@ -55,20 +55,31 @@ namespace Game
             }
 
             _rosterToggleButton.gameObject.SetActive(!_rosterToggleHidden);
-            _rosterToggleButton.interactable = _rosterToggleShowing || _rosterToggleHeroes > 0;
-            _rosterToggleButton.image.color = _rosterToggleShowing ? RosterOnColour : (_rosterToggleHeroes > 0 ? Blue : Grey);
-            _rosterToggleLabel.text = _rosterToggleShowing ? "Pick new hero"
-                                    : (_rosterToggleHeroes > 0 ? "Roster  (" + _rosterToggleHeroes + ")" : "Roster  (empty)");
+            if (_recruitMode)
+            {
+                // recruiting from the hub (GameUIRecruit.cs): the button takes you back to the hub instead
+                _rosterToggleButton.interactable = true;
+                _rosterToggleButton.image.color = Grey;
+                _rosterToggleLabel.text = "Back";
+            }
+            else
+            {
+                _rosterToggleButton.interactable = _rosterToggleShowing || _rosterToggleHeroes > 0;
+                _rosterToggleButton.image.color = _rosterToggleShowing ? RosterOnColour : (_rosterToggleHeroes > 0 ? Blue : Grey);
+                _rosterToggleLabel.text = _rosterToggleShowing ? "Pick new hero"
+                                        : (_rosterToggleHeroes > 0 ? "Roster  (" + _rosterToggleHeroes + ")" : "Roster  (empty)");
+            }
 
             // the screen's own heading follows the circle
             if (_rosterPanel != null)
             {
                 var header = _rosterPanel.transform.Find("Header");
                 var htext = header != null ? header.GetComponent<TMP_Text>() : null;
-                if (htext != null) htext.text = _rosterToggleShowing ? "Your roster" : "Choose your fighter";
+                if (htext != null) htext.text = _recruitMode ? "Recruit a hero" : (_rosterToggleShowing ? "Your roster" : "Choose your fighter");
                 var hint = _rosterPanel.transform.Find("Hint");
                 var hinttext = hint != null ? hint.GetComponent<TMP_Text>() : null;
-                if (hinttext != null) hinttext.text = _rosterToggleShowing ? "Tap a hero to inspect them" : "Tap a fighter to inspect them";
+                if (hinttext != null) hinttext.text = _recruitMode ? "Tap one to inspect them. Your hero keeps the field"
+                                                   : (_rosterToggleShowing ? "Tap a hero to inspect them" : "Tap a fighter to inspect them");
             }
         }
     }

@@ -402,7 +402,7 @@ namespace KaijuTools
         }
 
         // the picture a model names inside its file (the FBX stores the path of the artist's computer, so only the file name is used)
-        static string FindReferencedTexture(string modelPath)
+        internal static string FindReferencedTexture(string modelPath)   // also used by RosterCampSetup
         {
             byte[] bytes;
             try { bytes = File.ReadAllBytes(modelPath); } catch { return null; }
@@ -453,7 +453,7 @@ namespace KaijuTools
             return best;
         }
 
-        static Material GetOrMakeMaterial(string texturePath)
+        internal static Material GetOrMakeMaterial(string texturePath)   // also used by RosterCampSetup
         {
             const string dir = "Assets/Materials/ArShop";
             string matPath = dir + "/" + Path.GetFileNameWithoutExtension(texturePath) + ".mat";

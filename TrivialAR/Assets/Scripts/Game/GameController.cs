@@ -209,6 +209,7 @@ namespace Game
             _ui.BookCloseClicked += OnBookClose;
             _ui.BookTabClicked += OnBookTab;
             _ui.RosterToggleClicked += OnRosterToggle;
+            _ui.RecruitClicked += OnRecruitMore;
             _ui.StatsRedirect = OnStatsRedirect;
 
             // Remove any overlay that was saved into a prefab by accident, then add a fresh one.
@@ -245,6 +246,7 @@ namespace Game
             _ui.BookCloseClicked -= OnBookClose;
             _ui.BookTabClicked -= OnBookTab;
             _ui.RosterToggleClicked -= OnRosterToggle;
+            _ui.RecruitClicked -= OnRecruitMore;
             _ui.StatsRedirect = null;
         }
 
@@ -331,9 +333,11 @@ namespace Game
         }
 
         // ------------------------------------------------------------------ roster
-        void EnterRoster()
+        // recruiting: opened from the hub with "Recruit more" (GameController.Recruit.cs); the pick joins the roster and the active hero stays.
+        void EnterRoster(bool recruiting = false)
         {
             _state = GameState.Roster;
+            _recruiting = recruiting;
             SetHud(false);
 
             _roster = NewRosterStage("RosterStage");
@@ -349,6 +353,7 @@ namespace Game
             var waiting = WaitingHeroes();
             _roster.ShowRosterCamp(waiting);   // the roster heroes pass the time around the edge
             _ui.ShowRoster();
+            _ui.SetRecruitMode(recruiting);
             _ui.SetRosterToggle(false, waiting.Count);
         }
 
@@ -366,6 +371,7 @@ namespace Game
         void OnRosterToggle()
         {
             if (_state != GameState.Roster || _roster == null || _shopBusy) return;
+            if (_recruiting) { CancelRecruit(); return; }   // the button reads "Back" while recruiting
             var waiting = WaitingHeroes();
             if (!_showingRosterHeroes && waiting.Count == 0) return;
             ClearCandidateSelection();
@@ -388,7 +394,7 @@ namespace Game
                 _selectedCandidate = idx;
                 _roster.Select(idx);
                 _ui.ShowRosterCard(tapped);
-                _ui.SetPickLabel(_showingRosterHeroes ? "Make active" : "Pick this fighter");
+                _ui.SetPickLabel(_showingRosterHeroes ? "Make active" : (_recruiting ? RecruitPickLabel() : "Pick this fighter"));
             }
             else
             {
@@ -426,6 +432,7 @@ namespace Game
             if (_selectedCandidate < 0 || _selectedCandidate >= _candidates.Count) return;
 
             var chosen = _candidates[_selectedCandidate];
+            if (_recruiting) { RecruitChosen(chosen); return; }   // joins the roster; the active hero stays (GameController.Recruit.cs)
             FighterSession.PlayerFighter = chosen;
             CodexRecruitHero();   // a recruited archetype is a discovered one
 
@@ -601,6 +608,7 @@ namespace Game
             int done = _save != null && _save.run != null ? _save.run.fightsDone : 0;
             bool finale = done >= fightsPerRun;
             _ui.SetScheduleLabel(finale ? "Fight Schedule:  FINALE" : "Fight Schedule:  Fight " + (done + 1) + " of " + fightsPerRun, finale);
+            RefreshRecruitButton();
         }
 
         void LeaveBook()
@@ -1293,6 +1301,7 @@ namespace Game
             if (stage == null) return null;
             var rs = stage.GetComponent<RosterStage>();
             if (rs == null) rs = stage.AddComponent<RosterStage>();
+            rs.SetAnimationPack(FindAnimationPack());   // the arena (which carries the pack) is not in the scene yet
             return rs;
         }
 
