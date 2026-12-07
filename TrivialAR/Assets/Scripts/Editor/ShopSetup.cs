@@ -29,6 +29,7 @@ namespace KaijuTools
         static readonly Vector4 B8 = new Vector4(8, 8, 8, 8);
         static readonly Vector4 B6 = new Vector4(6, 6, 6, 6);
         static readonly Vector4 B20 = new Vector4(20, 20, 20, 20);
+        static readonly Vector4 SliderBorder = new Vector4(16, 6, 16, 6);      // the pointed ends of the slider bar stay their size
         static readonly Vector4 FrameBorder = new Vector4(0, 22, 0, 112);       // left, bottom, right, top: only the top ornament and the bottom edge are fixed
 
         [MenuItem("Tools/Kaiju/Shop/Set Up Shop")]
@@ -64,6 +65,9 @@ namespace KaijuTools
             skin.goldBar         = Pic(skin.goldBar,         "Box - Merchant/money_form.png",              B6,          log, ref missing);
             skin.coin            = Pic(skin.coin,            "Box - Merchant/coin_gold.png",               NoBorder,    log, ref missing);
             skin.dialog          = Pic(skin.dialog,          "Box - Are You Sure/ays_box.png",             B20,         log, ref missing);
+            skin.iconSettings    = Pic(skin.iconSettings,    "Small Icons Links/settings_n.png",           NoBorder,    log, ref missing);
+            skin.sliderTrack     = Pic(skin.sliderTrack,     "Loading Screen/loading_bar_empty_frame.png", SliderBorder, log, ref missing);
+            skin.sliderFill      = Pic(skin.sliderFill,      "Loading Screen/loading_bar_fill.png",        NoBorder,    log, ref missing);
             EditorUtility.SetDirty(skin);
             if (missing > 0)
                 log.AppendLine("  " + missing + " picture(s) were not found under " + ArtRoot + " (the shop draws a plain box for them). Check the folder name, then run this again.");

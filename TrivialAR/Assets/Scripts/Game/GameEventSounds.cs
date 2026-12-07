@@ -110,6 +110,10 @@ namespace Game
         [Tooltip("The till chest on Murray's AR counter swings open. ARena_Shop_Chest_Open.")]
         public ArenaSoundPool shopChestOpen = new ArenaSoundPool();
 
+        [Header("Interface")]
+        [Tooltip("A tap on a button, tab or card of the Settings window. The project has no click sound yet, so this is empty (silent) until you add a short one (ARena_XP_Tick is a candidate).")]
+        public ArenaSoundPool uiTap = new ArenaSoundPool { volume = 0.5f };
+
         // ------------------------------------------------------------------ access
         static GameEventSounds _current;
 

@@ -16,6 +16,9 @@ namespace Economy
         public Image image;
         public TMP_Text label;
         public Sprite normal, pressed, disabled;
+        public Sprite selectedSprite;      // drawn while 'selected' (a chosen tab or card); null: a warm tint instead
+        public bool selected;              // the chosen one of a group (tabs, cards). Pressed and disabled looks still win.
+        public bool tapSound;              // play the interface tap (GameEventSounds > Interface) when clicked
         public Color fallbackColour = new Color(0.55f, 0.12f, 0.10f, 1f);
         public RectTransform clipTo;       // buttons inside a scrolling list only count while they are inside its window
         public bool interactable = true;   // false: does not react at all
@@ -30,7 +33,9 @@ namespace Economy
             if (image == null) return;
             if (invisible) { image.sprite = null; image.color = new Color(1f, 1f, 1f, _down ? 0.07f : 0f); return; }
             bool off = !interactable || dimmed;
-            Sprite s = off && disabled != null ? disabled : (_down && pressed != null ? pressed : normal);
+            Sprite s = off && disabled != null ? disabled
+                     : (_down && pressed != null ? pressed
+                     : (selected && selectedSprite != null ? selectedSprite : normal));
             image.sprite = s;
             if (s != null) image.color = (off && disabled == null) ? new Color(0.55f, 0.55f, 0.55f, 1f) : (_down && pressed == null ? new Color(0.8f, 0.8f, 0.8f, 1f) : Color.white);
             else
@@ -38,6 +43,7 @@ namespace Economy
                 Color c = fallbackColour;
                 if (off) c = Color.Lerp(c, new Color(0.25f, 0.25f, 0.25f, 1f), 0.8f);
                 else if (_down) c *= 0.8f;
+                else if (selected) c = Color.Lerp(c, new Color(0.85f, 0.62f, 0.25f, 1f), 0.45f);
                 c.a = 1f;
                 image.color = c;
             }
@@ -50,6 +56,9 @@ namespace Economy
     {
         /// <summary>The ornate window sprite is drawn this many times bigger than it is in the file.</summary>
         public const float SpriteScale = 2f;
+
+        /// <summary>The smallest height (in 1080 x 1920 canvas units, about 10 mm on a phone) a touch target of the Settings window gets.</summary>
+        public const float MinTouch = 120f;
 
         public static RectTransform NewRect(string name, Transform parent)
         {

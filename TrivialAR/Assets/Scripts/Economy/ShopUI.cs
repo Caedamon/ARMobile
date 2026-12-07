@@ -12,7 +12,7 @@ namespace Economy
     /// <summary>
     /// All the shop screens, drawn in code from the sprites of the ShopSkin: the small launcher (Shop button + Gold) on the hub, the shop window,
     /// the "prepare for battle" window (pick scrolls before a fight), the "bring back a hero" window (Scroll of Resurrection), the on-screen
-    /// part of the AR shop (Leave, Gold, the sheet about the scroll you tapped) and the Shop picker on the Settings screen.
+    /// part of the AR shop (Leave, Gold, the sheet about the scroll you tapped) and the Settings window (tabs, shop cards, volume sliders).
     /// It has its own canvases and its own touch handling, and never touches the GameUI. The GameController opens and closes it.
     /// </summary>
     public sealed partial class ShopUI : MonoBehaviour
@@ -125,7 +125,7 @@ namespace Economy
             if (Screen.width <= 0 || Screen.height <= 0) return;
             Vector2 min = _lastSafe.position, max = _lastSafe.position + _lastSafe.size;
             min.x /= Screen.width; min.y /= Screen.height; max.x /= Screen.width; max.y /= Screen.height;
-            foreach (var s in new[] { _launchSafe, _panelSafe })
+            foreach (var s in new[] { _launchSafe, _panelSafe, _settingsSafe })
             {
                 if (s == null) continue;
                 s.anchorMin = min; s.anchorMax = max; s.offsetMin = Vector2.zero; s.offsetMax = Vector2.zero;
@@ -138,6 +138,7 @@ namespace Economy
             float target = Screen.width > Screen.height ? 1f : 0f;
             if (_launchScaler != null && !Mathf.Approximately(_launchScaler.matchWidthOrHeight, target)) _launchScaler.matchWidthOrHeight = target;
             if (_panelScaler != null && !Mathf.Approximately(_panelScaler.matchWidthOrHeight, target)) _panelScaler.matchWidthOrHeight = target;
+            if (_settingsScaler != null && !Mathf.Approximately(_settingsScaler.matchWidthOrHeight, target)) _settingsScaler.matchWidthOrHeight = target;
         }
 
         // ------------------------------------------------------------------ the launcher (on the hub and the selection screen)
@@ -481,7 +482,11 @@ namespace Economy
                 if (b != null)
                 {
                     b.SetPressed(false);
-                    if (!wasDrag && b.isActiveAndEnabled && ButtonAt(pos) == b && b.onClick != null) b.onClick();
+                    if (!wasDrag && b.isActiveAndEnabled && ButtonAt(pos) == b && b.onClick != null)
+                    {
+                        if (b.tapSound) PlayTapSound();
+                        b.onClick();
+                    }
                 }
             }
         }

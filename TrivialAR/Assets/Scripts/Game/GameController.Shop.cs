@@ -48,6 +48,7 @@ namespace Game
             _shopUi.ResurrectChosen += OnResurrectChosen;
             _shopUi.ResurrectClosed += OnResurrectClosed;
             _shopUi.HeroChanged += OnShopHeroChanged;
+            _shopUi.SettingsCloseRequested += OnShopSettingsClose;
         }
 
         void ShopShutdown()
@@ -65,6 +66,7 @@ namespace Game
             _shopUi.ResurrectChosen -= OnResurrectChosen;
             _shopUi.ResurrectClosed -= OnResurrectClosed;
             _shopUi.HeroChanged -= OnShopHeroChanged;
+            _shopUi.SettingsCloseRequested -= OnShopSettingsClose;
         }
 
         void ShopOnNewGame()
@@ -93,7 +95,14 @@ namespace Game
                 }
             }
             _shopUi.SetLauncher(mode, listed, usable, scrolls);
-            _shopUi.SetSettingsOverlay(_ui != null && _ui.SettingsOpen);    // the "Shop: 2D menu / AR stall" picker lives on the Settings screen
+            if (_ui != null) _ui.SettingsDrawnElsewhere = true;              // ShopUI draws the Settings window; the GameUI panel only keeps the screen modal
+            _shopUi.SetSettingsOverlay(_ui != null && _ui.SettingsOpen);
+        }
+
+        // The X or Close of the Settings window.
+        void OnShopSettingsClose()
+        {
+            if (_ui != null) _ui.CloseSettingsScreen();
         }
 
         // ------------------------------------------------------------------ the shop (hub)

@@ -844,10 +844,42 @@ namespace Game
         {
             if (_settingsPanel == null) return;
             RefreshSettingsUi();
+            ApplySettingsPanelLook();
             _settingsPanel.transform.SetAsLastSibling();
             _settingsPanel.SetActive(true);
             _dragSlider = -1;
         }
+
+        bool _settingsDrawnElsewhere;
+
+        /// <summary>
+        /// ON: another window (ShopUI's Settings window) draws the Settings screen. This panel then stays open only to make the screen
+        /// modal (no other GameUI button, the Book drag or a world tap reacts), but it draws nothing and its old sliders ignore touches.
+        /// Set by the GameController. OFF (default): this panel is the Settings screen, as before.
+        /// </summary>
+        public bool SettingsDrawnElsewhere
+        {
+            get { return _settingsDrawnElsewhere; }
+            set
+            {
+                if (_settingsDrawnElsewhere == value) return;
+                _settingsDrawnElsewhere = value;
+                _dragSlider = -1;
+                ApplySettingsPanelLook();
+            }
+        }
+
+        void ApplySettingsPanelLook()
+        {
+            if (_settingsPanel == null) return;
+            bool show = !_settingsDrawnElsewhere;
+            var bg = _settingsPanel.GetComponent<Image>();
+            if (bg != null) bg.enabled = show;
+            foreach (Transform child in _settingsPanel.transform) child.gameObject.SetActive(show);
+        }
+
+        /// <summary>Closes the Settings screen (and saves the volumes). For the window that draws it when SettingsDrawnElsewhere is on.</summary>
+        public void CloseSettingsScreen() { CloseSettings(); }
 
         void CloseSettings()
         {
@@ -879,7 +911,7 @@ namespace Game
 
         void HandleSettingsSliders()
         {
-            if (!SettingsOpen) { _dragSlider = -1; return; }
+            if (!SettingsOpen || _settingsDrawnElsewhere) { _dragSlider = -1; return; }
             Vector2 pos;
 
             if (_dragSlider < 0)

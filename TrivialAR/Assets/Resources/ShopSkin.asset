@@ -34,6 +34,9 @@ MonoBehaviour:
   iconSoundOff: {fileID: 21300000, guid: e6e56554bdb4d9a4092929cd205ac310, type: 3}
   iconArrowLeft: {fileID: 21300000, guid: bc3a22e36a5114c43bd2a80ea2f2089c, type: 3}
   iconArrowRight: {fileID: 21300000, guid: 4233cfea89e350e40b0bd9b9020f1bba, type: 3}
+  iconSettings: {fileID: 21300000, guid: be4a005375554dc41b9c60822fa80b7e, type: 3}
+  sliderTrack: {fileID: 21300000, guid: 5d48ad4ddabf74a40b0ca95f7b08ee93, type: 3}
+  sliderFill: {fileID: 21300000, guid: 96707adf317e1684b947e91c2fb2336c, type: 3}
   ink: {r: 0.16, g: 0.1, b: 0.05, a: 1}
   text: {r: 0.92, g: 0.9, b: 0.84, a: 1}
   mutedText: {r: 0.66, g: 0.64, b: 0.58, a: 1}
