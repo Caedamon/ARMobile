@@ -32,6 +32,7 @@ namespace Economy
                 return PurchaseResult.StackFull;
             }
             ShopState.Commit();
+            global::Game.GameEventSounds.Current.shopPurchase.Play();   // both shops buy through here; a failed purchase returned above
             Debug.Log("[Shop] Bought " + item.FullName(q) + " for " + price + " Gold. Balance " + Wallet.Gold);
             return PurchaseResult.Ok;
         }

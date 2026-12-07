@@ -1,0 +1,2843 @@
+[
+  {
+    "category": "01_Combat_Outcomes",
+    "file": "01_Combat_Outcomes/ARena_Boss_Victory.ogg",
+    "duration": 2.974,
+    "description": "Triumphant boss stinger, layered with a deep impact and airy tail.",
+    "sources": [
+      {
+        "pack": "cursedkingdomstwistedforestmusicpack ME OGG.zip",
+        "file": "ME_-_victory_01.ogg",
+        "offset": 0.05,
+        "relative_peak_db": 0,
+        "pan": 0,
+        "processing": {
+          "speed": 1.3,
+          "tail": 0.22
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "thud_07.ogg",
+        "offset": 0,
+        "relative_peak_db": -12,
+        "pan": 0,
+        "processing": {
+          "lp": 300,
+          "length": 0.3
+        }
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Whoosh 4-1.wav",
+        "offset": 0,
+        "relative_peak_db": -16,
+        "pan": 0,
+        "processing": {
+          "semi": -3
+        }
+      }
+    ],
+    "sample_rate": 44100,
+    "channels": 2,
+    "decoded_peak_dbfs": -2.2799999713897705
+  },
+  {
+    "category": "01_Combat_Outcomes",
+    "file": "01_Combat_Outcomes/ARena_Defeat_Quick.ogg",
+    "duration": 0.85,
+    "description": "Fast subdued defeat alternative: descending glass notes over a muted low impact.",
+    "sources": [
+      {
+        "pack": "OGG.zip",
+        "file": "thud_02.ogg",
+        "offset": 0,
+        "relative_peak_db": -5,
+        "pan": 0,
+        "processing": {
+          "lp": 300,
+          "length": 0.22
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "glass_ping.ogg",
+        "offset": 0.06,
+        "relative_peak_db": -3,
+        "pan": 0,
+        "processing": {
+          "semi": -2,
+          "lp": 2300
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "glass_ping.ogg",
+        "offset": 0.23,
+        "relative_peak_db": -4,
+        "pan": 0,
+        "processing": {
+          "semi": -5,
+          "lp": 1800
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "glass_ping.ogg",
+        "offset": 0.43,
+        "relative_peak_db": -6,
+        "pan": 0,
+        "processing": {
+          "semi": -9,
+          "lp": 1400
+        }
+      }
+    ],
+    "sample_rate": 44100,
+    "channels": 2,
+    "decoded_peak_dbfs": -5.150000095367432
+  },
+  {
+    "category": "01_Combat_Outcomes",
+    "file": "01_Combat_Outcomes/ARena_Defeat_Survived_A.ogg",
+    "duration": 2.603,
+    "description": "Shortened defeat motif, restrained impact, no funeral cue.",
+    "sources": [
+      {
+        "pack": "Kingdoms And Conquest ME OGG.zip",
+        "file": "ME_-_defeat_01.ogg",
+        "offset": 0.04,
+        "relative_peak_db": 0,
+        "pan": 0,
+        "processing": {
+          "speed": 1.7,
+          "tail": 0.22
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "thud_02.ogg",
+        "offset": 0,
+        "relative_peak_db": -19,
+        "pan": 0,
+        "processing": {
+          "lp": 500,
+          "length": 0.2
+        }
+      }
+    ],
+    "sample_rate": 44100,
+    "channels": 2,
+    "decoded_peak_dbfs": -5.050000190734863
+  },
+  {
+    "category": "01_Combat_Outcomes",
+    "file": "01_Combat_Outcomes/ARena_Defeat_Survived_B.ogg",
+    "duration": 2.971,
+    "description": "Alternate defeat motif with a muted falling sweep.",
+    "sources": [
+      {
+        "pack": "Kingdoms And Conquest ME OGG.zip",
+        "file": "ME_-_defeat_02.ogg",
+        "offset": 0.04,
+        "relative_peak_db": 0,
+        "pan": 0,
+        "processing": {
+          "speed": 1.75,
+          "tail": 0.22
+        }
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Whoosh 4-1.wav",
+        "offset": 0,
+        "relative_peak_db": -20,
+        "pan": 0,
+        "processing": {
+          "semi": -5,
+          "lp": 1800
+        }
+      }
+    ],
+    "sample_rate": 44100,
+    "channels": 2,
+    "decoded_peak_dbfs": -4.619999885559082
+  },
+  {
+    "category": "01_Combat_Outcomes",
+    "file": "01_Combat_Outcomes/ARena_Epic_Boss_Victory.ogg",
+    "duration": 4.073,
+    "description": "Extended heroic fanfare, with a dramatic opening impact.",
+    "sources": [
+      {
+        "pack": "cursedkingdomsmusicpack ME OGG.zip",
+        "file": "ME_-_heroic_02.ogg",
+        "offset": 0.05,
+        "relative_peak_db": 0,
+        "pan": 0,
+        "processing": {
+          "speed": 1.5,
+          "tail": 0.22
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "thud_07.ogg",
+        "offset": 0,
+        "relative_peak_db": -10,
+        "pan": 0,
+        "processing": {
+          "lp": 400,
+          "length": 0.32
+        }
+      },
+      {
+        "pack": "grandadventuremusicpack.zip",
+        "file": "SFX_-_woosh_03.ogg",
+        "offset": 0,
+        "relative_peak_db": -16,
+        "pan": 0,
+        "processing": {}
+      }
+    ],
+    "sample_rate": 44100,
+    "channels": 2,
+    "decoded_peak_dbfs": -2.2200000286102295
+  },
+  {
+    "category": "01_Combat_Outcomes",
+    "file": "01_Combat_Outcomes/ARena_Hero_Death_A.ogg",
+    "duration": 4.616,
+    "description": "Sombre funeral-like defeat music with a low, non-tonal impact.",
+    "sources": [
+      {
+        "pack": "cursedkingdomstwistedforestmusicpack ME OGG.zip",
+        "file": "ME_-_defeat_01.ogg",
+        "offset": 0.08,
+        "relative_peak_db": 0,
+        "pan": 0,
+        "processing": {
+          "speed": 1.4,
+          "tail": 0.22
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "thud_07.ogg",
+        "offset": 0,
+        "relative_peak_db": -12,
+        "pan": 0,
+        "processing": {
+          "semi": -4,
+          "lp": 250,
+          "length": 0.45
+        }
+      }
+    ],
+    "sample_rate": 44100,
+    "channels": 2,
+    "decoded_peak_dbfs": -4.480000019073486
+  },
+  {
+    "category": "01_Combat_Outcomes",
+    "file": "01_Combat_Outcomes/ARena_Hero_Death_B.ogg",
+    "duration": 5.098,
+    "description": "Alternative darker death cue with a deep gong and dark musical texture.",
+    "sources": [
+      {
+        "pack": "grandadventuremusicpack.zip",
+        "file": "ME_-_dark_02.ogg",
+        "offset": 0.12,
+        "relative_peak_db": 0,
+        "pan": 0,
+        "processing": {
+          "speed": 1.6,
+          "tail": 0.22
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "gong_01.ogg",
+        "offset": 0,
+        "relative_peak_db": -15,
+        "pan": 0,
+        "processing": {
+          "semi": -5,
+          "lp": 180,
+          "length": 2.3,
+          "tail": 0.6
+        }
+      }
+    ],
+    "sample_rate": 44100,
+    "channels": 2,
+    "decoded_peak_dbfs": -4.170000076293945
+  },
+  {
+    "category": "01_Combat_Outcomes",
+    "file": "01_Combat_Outcomes/ARena_Hero_Death_Quick.ogg",
+    "duration": 2.25,
+    "description": "Short funeral gong with low dark air, no bright chimes.",
+    "sources": [
+      {
+        "pack": "OGG.zip",
+        "file": "gong_01.ogg",
+        "offset": 0,
+        "relative_peak_db": 0,
+        "pan": 0,
+        "processing": {
+          "semi": -5,
+          "lp": 1500,
+          "length": 2.2,
+          "tail": 0.65
+        }
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Whoosh 4-1.wav",
+        "offset": 0.05,
+        "relative_peak_db": -14,
+        "pan": 0,
+        "processing": {
+          "semi": -6,
+          "lp": 650
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "thud_07.ogg",
+        "offset": 0,
+        "relative_peak_db": -11,
+        "pan": 0,
+        "processing": {
+          "lp": 220,
+          "length": 0.4
+        }
+      }
+    ],
+    "sample_rate": 44100,
+    "channels": 2,
+    "decoded_peak_dbfs": -4.0
+  },
+  {
+    "category": "01_Combat_Outcomes",
+    "file": "01_Combat_Outcomes/ARena_Victory_A.ogg",
+    "duration": 3.479,
+    "description": "Brisk victory fanfare, with a soft rising whoosh and low impact.",
+    "sources": [
+      {
+        "pack": "Kingdoms And Conquest ME OGG.zip",
+        "file": "ME_-_victory_02.ogg",
+        "offset": 0.045,
+        "relative_peak_db": 0,
+        "pan": 0,
+        "processing": {
+          "speed": 1.65,
+          "tail": 0.22
+        }
+      },
+      {
+        "pack": "grandadventuremusicpack.zip",
+        "file": "SFX_-_woosh_03.ogg",
+        "offset": 0,
+        "relative_peak_db": -17,
+        "pan": 0,
+        "processing": {
+          "length": 0.23
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "thud_03.ogg",
+        "offset": 0,
+        "relative_peak_db": -15,
+        "pan": 0,
+        "processing": {
+          "lp": 450,
+          "length": 0.22
+        }
+      }
+    ],
+    "sample_rate": 44100,
+    "channels": 2,
+    "decoded_peak_dbfs": -2.6500000953674316
+  },
+  {
+    "category": "01_Combat_Outcomes",
+    "file": "01_Combat_Outcomes/ARena_Victory_B.ogg",
+    "duration": 3.772,
+    "description": "Alternate victory fanfare with a slightly longer heroic finish.",
+    "sources": [
+      {
+        "pack": "Kingdoms And Conquest ME OGG.zip",
+        "file": "ME_-_victory_01.ogg",
+        "offset": 0.04,
+        "relative_peak_db": 0,
+        "pan": 0,
+        "processing": {
+          "speed": 1.6,
+          "tail": 0.22
+        }
+      },
+      {
+        "pack": "grandadventuremusicpack.zip",
+        "file": "SFX_-_woosh_03.ogg",
+        "offset": 0,
+        "relative_peak_db": -18,
+        "pan": 0,
+        "processing": {
+          "length": 0.24
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "thud_04.ogg",
+        "offset": 0,
+        "relative_peak_db": -16,
+        "pan": 0,
+        "processing": {
+          "lp": 500,
+          "length": 0.25
+        }
+      }
+    ],
+    "sample_rate": 44100,
+    "channels": 2,
+    "decoded_peak_dbfs": -2.5799999237060547
+  },
+  {
+    "category": "01_Combat_Outcomes",
+    "file": "01_Combat_Outcomes/ARena_Victory_Quick.ogg",
+    "duration": 1.15,
+    "description": "Fast non-orchestral victory alternative: low impact and rising glass notes.",
+    "sources": [
+      {
+        "pack": "OGG.zip",
+        "file": "gong_01.ogg",
+        "offset": 0,
+        "relative_peak_db": -6,
+        "pan": 0,
+        "processing": {
+          "lp": 220,
+          "length": 0.9,
+          "tail": 0.3
+        }
+      },
+      {
+        "pack": "grandadventuremusicpack.zip",
+        "file": "SFX_-_woosh_03.ogg",
+        "offset": 0,
+        "relative_peak_db": -10,
+        "pan": 0,
+        "processing": {
+          "reverse": true
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "glass_ping.ogg",
+        "offset": 0.13,
+        "relative_peak_db": -5,
+        "pan": 0,
+        "processing": {
+          "semi": 0
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "glass_ping.ogg",
+        "offset": 0.25,
+        "relative_peak_db": -3,
+        "pan": 0,
+        "processing": {
+          "semi": 4
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "glass_ping.ogg",
+        "offset": 0.38,
+        "relative_peak_db": 0,
+        "pan": 0,
+        "processing": {
+          "semi": 7
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "glass_ping.ogg",
+        "offset": 0.54,
+        "relative_peak_db": -2,
+        "pan": 0,
+        "processing": {
+          "semi": 12
+        }
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Special Collectible 26-1.wav",
+        "offset": 0.5,
+        "relative_peak_db": -11,
+        "pan": 0,
+        "processing": {
+          "length": 0.6,
+          "tail": 0.2
+        }
+      }
+    ],
+    "sample_rate": 44100,
+    "channels": 2,
+    "decoded_peak_dbfs": -3.0299999713897705
+  },
+  {
+    "category": "02_Experience_And_Progression",
+    "file": "02_Experience_And_Progression/ARena_Additional_Level_Up.ogg",
+    "duration": 0.49,
+    "description": "Short rising crystal accent for additional levels in the same tally.",
+    "sources": [
+      {
+        "pack": "OGG.zip",
+        "file": "glass_ping.ogg",
+        "offset": 0,
+        "relative_peak_db": -4,
+        "pan": 0,
+        "processing": {
+          "semi": 0
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "glass_ping.ogg",
+        "offset": 0.1,
+        "relative_peak_db": -2,
+        "pan": 0,
+        "processing": {
+          "semi": 7
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "glass_ping.ogg",
+        "offset": 0.21,
+        "relative_peak_db": 0,
+        "pan": 0,
+        "processing": {
+          "semi": 12
+        }
+      }
+    ],
+    "sample_rate": 44100,
+    "channels": 2,
+    "decoded_peak_dbfs": -6.5
+  },
+  {
+    "category": "02_Experience_And_Progression",
+    "file": "02_Experience_And_Progression/ARena_Level_Up_A.ogg",
+    "duration": 2.225,
+    "description": "Bright musical level-up cue with a subtle rising shimmer.",
+    "sources": [
+      {
+        "pack": "grandadventuremusicpack.zip",
+        "file": "ME_-_positive_02.ogg",
+        "offset": 0.045,
+        "relative_peak_db": 0,
+        "pan": 0,
+        "processing": {
+          "speed": 1.35,
+          "tail": 0.22
+        }
+      },
+      {
+        "pack": "grandadventuremusicpack.zip",
+        "file": "SFX_-_woosh_03.ogg",
+        "offset": 0,
+        "relative_peak_db": -18,
+        "pan": 0,
+        "processing": {
+          "reverse": true,
+          "length": 0.2
+        }
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Magical Interface 5-1.wav",
+        "offset": 0.05,
+        "relative_peak_db": -17,
+        "pan": 0,
+        "processing": {
+          "hp": 3500,
+          "length": 0.55
+        }
+      }
+    ],
+    "sample_rate": 44100,
+    "channels": 2,
+    "decoded_peak_dbfs": -2.9100000858306885
+  },
+  {
+    "category": "02_Experience_And_Progression",
+    "file": "02_Experience_And_Progression/ARena_Level_Up_B.ogg",
+    "duration": 2.107,
+    "description": "Alternative positive musical cue with a short magical accent.",
+    "sources": [
+      {
+        "pack": "grandadventuremusicpack.zip",
+        "file": "ME_-_positive_06.ogg",
+        "offset": 0.04,
+        "relative_peak_db": 0,
+        "pan": 0,
+        "processing": {
+          "speed": 1.45,
+          "tail": 0.22
+        }
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Whoosh 1-1.wav",
+        "offset": 0,
+        "relative_peak_db": -18,
+        "pan": 0,
+        "processing": {}
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Magical Interface 5-1.wav",
+        "offset": 0.07,
+        "relative_peak_db": -17,
+        "pan": 0,
+        "processing": {
+          "hp": 3500,
+          "length": 0.65
+        }
+      }
+    ],
+    "sample_rate": 44100,
+    "channels": 2,
+    "decoded_peak_dbfs": -3.0199999809265137
+  },
+  {
+    "category": "02_Experience_And_Progression",
+    "file": "02_Experience_And_Progression/ARena_Talent_Unlock.ogg",
+    "duration": 2.607,
+    "description": "Harp phrase with a soft parchment accent.",
+    "sources": [
+      {
+        "pack": "grandadventuremusicpack.zip",
+        "file": "ME_-_harp_01.ogg",
+        "offset": 0.035,
+        "relative_peak_db": 0,
+        "pan": 0,
+        "processing": {
+          "speed": 1.8,
+          "tail": 0.22
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "paper_page_turn_02.ogg",
+        "offset": 0,
+        "relative_peak_db": -16,
+        "pan": 0,
+        "processing": {
+          "length": 0.4
+        }
+      }
+    ],
+    "sample_rate": 44100,
+    "channels": 2,
+    "decoded_peak_dbfs": -4.880000114440918
+  },
+  {
+    "category": "02_Experience_And_Progression",
+    "file": "02_Experience_And_Progression/ARena_XP_Intro.ogg",
+    "duration": 0.65,
+    "description": "Compact deep hit and rising air to introduce XP.",
+    "sources": [
+      {
+        "pack": "OGG.zip",
+        "file": "gong_01.ogg",
+        "offset": 0,
+        "relative_peak_db": -3,
+        "pan": 0,
+        "processing": {
+          "semi": -3,
+          "length": 0.65,
+          "tail": 0.3
+        }
+      },
+      {
+        "pack": "grandadventuremusicpack.zip",
+        "file": "SFX_-_woosh_03.ogg",
+        "offset": 0.03,
+        "relative_peak_db": -7,
+        "pan": 0,
+        "processing": {
+          "reverse": true,
+          "length": 0.22
+        }
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Interface 3-3.wav",
+        "offset": 0.12,
+        "relative_peak_db": -13,
+        "pan": 0,
+        "processing": {
+          "semi": -2
+        }
+      }
+    ],
+    "sample_rate": 44100,
+    "channels": 2,
+    "decoded_peak_dbfs": -6.050000190734863
+  },
+  {
+    "category": "02_Experience_And_Progression",
+    "file": "02_Experience_And_Progression/ARena_XP_Tally.ogg",
+    "duration": 1.0,
+    "description": "Ten accelerating, rising ticks; fixed-duration preview.",
+    "sources": [
+      {
+        "pack": "OGG.zip",
+        "file": "button_click_02.ogg",
+        "offset": 0,
+        "relative_peak_db": -3.0,
+        "pan": 0.1,
+        "processing": {
+          "semi": -3.0,
+          "length": 0.095,
+          "tail": 0.02
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "button_click_02.ogg",
+        "offset": 0.13,
+        "relative_peak_db": -1.5,
+        "pan": -0.1,
+        "processing": {
+          "semi": -2.45,
+          "length": 0.095,
+          "tail": 0.02
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "button_click_02.ogg",
+        "offset": 0.245,
+        "relative_peak_db": 0.0,
+        "pan": 0.1,
+        "processing": {
+          "semi": -1.9,
+          "length": 0.095,
+          "tail": 0.02
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "button_click_02.ogg",
+        "offset": 0.35,
+        "relative_peak_db": -3.0,
+        "pan": -0.1,
+        "processing": {
+          "semi": -1.3499999999999999,
+          "length": 0.095,
+          "tail": 0.02
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "button_click_02.ogg",
+        "offset": 0.445,
+        "relative_peak_db": -1.5,
+        "pan": 0.1,
+        "processing": {
+          "semi": -0.7999999999999998,
+          "length": 0.095,
+          "tail": 0.02
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "button_click_02.ogg",
+        "offset": 0.53,
+        "relative_peak_db": 0.0,
+        "pan": -0.1,
+        "processing": {
+          "semi": -0.25,
+          "length": 0.095,
+          "tail": 0.02
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "button_click_02.ogg",
+        "offset": 0.61,
+        "relative_peak_db": -3.0,
+        "pan": 0.1,
+        "processing": {
+          "semi": 0.30000000000000027,
+          "length": 0.095,
+          "tail": 0.02
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "button_click_02.ogg",
+        "offset": 0.68,
+        "relative_peak_db": -1.5,
+        "pan": -0.1,
+        "processing": {
+          "semi": 0.8500000000000005,
+          "length": 0.095,
+          "tail": 0.02
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "button_click_02.ogg",
+        "offset": 0.745,
+        "relative_peak_db": 0.0,
+        "pan": 0.1,
+        "processing": {
+          "semi": 1.4000000000000004,
+          "length": 0.095,
+          "tail": 0.02
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "button_click_02.ogg",
+        "offset": 0.805,
+        "relative_peak_db": -3.0,
+        "pan": -0.1,
+        "processing": {
+          "semi": 1.9500000000000002,
+          "length": 0.095,
+          "tail": 0.02
+        }
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Interface 1-1.wav",
+        "offset": 0.83,
+        "relative_peak_db": -5,
+        "pan": 0,
+        "processing": {
+          "semi": 2,
+          "length": 0.16
+        }
+      }
+    ],
+    "sample_rate": 44100,
+    "channels": 2,
+    "decoded_peak_dbfs": -9.869999885559082
+  },
+  {
+    "category": "02_Experience_And_Progression",
+    "file": "02_Experience_And_Progression/ARena_XP_Tally_End.ogg",
+    "duration": 0.31,
+    "description": "Small completion cue for reaching the final XP total.",
+    "sources": [
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Interface 1-1.wav",
+        "offset": 0,
+        "relative_peak_db": -5,
+        "pan": 0,
+        "processing": {}
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "glass_ping.ogg",
+        "offset": 0.06,
+        "relative_peak_db": -10,
+        "pan": 0,
+        "processing": {
+          "semi": 3
+        }
+      }
+    ],
+    "sample_rate": 44100,
+    "channels": 2,
+    "decoded_peak_dbfs": -7.880000114440918
+  },
+  {
+    "category": "02_Experience_And_Progression",
+    "file": "02_Experience_And_Progression/ARena_XP_Tick.ogg",
+    "duration": 0.13,
+    "description": "Single quiet XP tick for dynamic tally animation.",
+    "sources": [
+      {
+        "pack": "OGG.zip",
+        "file": "button_click_02.ogg",
+        "offset": 0,
+        "relative_peak_db": -2,
+        "pan": 0,
+        "processing": {
+          "length": 0.11,
+          "tail": 0.025
+        }
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Interface 3-3.wav",
+        "offset": 0.004,
+        "relative_peak_db": -12,
+        "pan": 0,
+        "processing": {
+          "length": 0.1,
+          "tail": 0.025
+        }
+      }
+    ],
+    "sample_rate": 44100,
+    "channels": 2,
+    "decoded_peak_dbfs": -10.850000381469727
+  },
+  {
+    "category": "03_Reward_Reveals",
+    "file": "03_Reward_Reveals/ARena_Codex_Lore_Fragment.ogg",
+    "duration": 0.84,
+    "description": "Paper turn with a quiet magical discovery accent.",
+    "sources": [
+      {
+        "pack": "OGG.zip",
+        "file": "paper_page_turn_02.ogg",
+        "offset": 0,
+        "relative_peak_db": -1,
+        "pan": 0,
+        "processing": {
+          "length": 0.6
+        }
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Special Collectible 26-1.wav",
+        "offset": 0.16,
+        "relative_peak_db": -9,
+        "pan": 0,
+        "processing": {
+          "length": 0.64,
+          "tail": 0.18
+        }
+      }
+    ],
+    "sample_rate": 44100,
+    "channels": 2,
+    "decoded_peak_dbfs": -6.510000228881836
+  },
+  {
+    "category": "03_Reward_Reveals",
+    "file": "03_Reward_Reveals/ARena_Codex_New_Entry.ogg",
+    "duration": 1.4,
+    "description": "Book opening and a short magical discovery flourish.",
+    "sources": [
+      {
+        "pack": "OGG.zip",
+        "file": "book_open_02.ogg",
+        "offset": 0,
+        "relative_peak_db": -5,
+        "pan": 0,
+        "processing": {
+          "length": 0.85,
+          "tail": 0.16
+        }
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Special Collectible 9-1.wav",
+        "offset": 0.28,
+        "relative_peak_db": -2,
+        "pan": 0,
+        "processing": {
+          "length": 1.05,
+          "tail": 0.25
+        }
+      }
+    ],
+    "sample_rate": 44100,
+    "channels": 2,
+    "decoded_peak_dbfs": -4.980000019073486
+  },
+  {
+    "category": "03_Reward_Reveals",
+    "file": "03_Reward_Reveals/ARena_Codex_Stat_Fragment.ogg",
+    "duration": 0.75,
+    "description": "Quill and short bright discovery cue.",
+    "sources": [
+      {
+        "pack": "grandadventuremusicpack.zip",
+        "file": "SFX_-_paper_quill_pen_writing.ogg",
+        "offset": 0,
+        "relative_peak_db": -3,
+        "pan": 0,
+        "processing": {
+          "length": 0.65,
+          "tail": 0.13
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "glass_ping.ogg",
+        "offset": 0.29,
+        "relative_peak_db": -5,
+        "pan": 0,
+        "processing": {
+          "semi": 3
+        }
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Interface 1-1.wav",
+        "offset": 0.34,
+        "relative_peak_db": -13,
+        "pan": 0,
+        "processing": {}
+      }
+    ],
+    "sample_rate": 44100,
+    "channels": 2,
+    "decoded_peak_dbfs": -7.119999885559082
+  },
+  {
+    "category": "03_Reward_Reveals",
+    "file": "03_Reward_Reveals/ARena_Gem_Collect.ogg",
+    "duration": 0.43,
+    "description": "Single crystal ping with a small magical tail; repeat once per Gem.",
+    "sources": [
+      {
+        "pack": "OGG.zip",
+        "file": "glass_ping.ogg",
+        "offset": 0,
+        "relative_peak_db": 0,
+        "pan": 0,
+        "processing": {
+          "semi": 2
+        }
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Special Collectible 26-1.wav",
+        "offset": 0.025,
+        "relative_peak_db": -8,
+        "pan": 0,
+        "processing": {
+          "length": 0.37,
+          "tail": 0.12,
+          "hp": 1100
+        }
+      }
+    ],
+    "sample_rate": 44100,
+    "channels": 2,
+    "decoded_peak_dbfs": -7.050000190734863
+  },
+  {
+    "category": "03_Reward_Reveals",
+    "file": "03_Reward_Reveals/ARena_Gems_5_Preview.ogg",
+    "duration": 0.94,
+    "description": "Five ascending crystal pings with magical finish.",
+    "sources": [
+      {
+        "pack": "OGG.zip",
+        "file": "glass_ping.ogg",
+        "offset": 0.0,
+        "relative_peak_db": -5.0,
+        "pan": -0.14,
+        "processing": {
+          "semi": 0
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "glass_ping.ogg",
+        "offset": 0.115,
+        "relative_peak_db": -4.3,
+        "pan": -0.07,
+        "processing": {
+          "semi": 2
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "glass_ping.ogg",
+        "offset": 0.23,
+        "relative_peak_db": -3.6,
+        "pan": 0.0,
+        "processing": {
+          "semi": 4
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "glass_ping.ogg",
+        "offset": 0.34500000000000003,
+        "relative_peak_db": -2.9000000000000004,
+        "pan": 0.07,
+        "processing": {
+          "semi": 7
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "glass_ping.ogg",
+        "offset": 0.46,
+        "relative_peak_db": -2.2,
+        "pan": 0.14,
+        "processing": {
+          "semi": 12
+        }
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Special Collectible 26-1.wav",
+        "offset": 0.47,
+        "relative_peak_db": -9,
+        "pan": 0,
+        "processing": {
+          "length": 0.45,
+          "tail": 0.15
+        }
+      }
+    ],
+    "sample_rate": 44100,
+    "channels": 2,
+    "decoded_peak_dbfs": -3.9700000286102295
+  },
+  {
+    "category": "03_Reward_Reveals",
+    "file": "03_Reward_Reveals/ARena_Gold_1000_Preview.ogg",
+    "duration": 2.01,
+    "description": "Fixed audition: 15 overlapping coin jingles plus a bag finish. Dynamic playback recommended.",
+    "sources": [
+      {
+        "pack": "OGG.zip",
+        "file": "coins_jingle_02.ogg",
+        "offset": 0.0,
+        "relative_peak_db": -3.5875528242826373,
+        "pan": -0.1728974408987244,
+        "processing": {
+          "semi": -1.696067676441717,
+          "length": 0.48,
+          "tail": 0.06
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "coins_jingle_03.ogg",
+        "offset": 0.09785714285714286,
+        "relative_peak_db": -2.98958222925717,
+        "pan": -0.013873821051296392,
+        "processing": {
+          "semi": 0.2870388685172309,
+          "length": 0.48,
+          "tail": 0.06
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "coins_jingle_02.ogg",
+        "offset": 0.19571428571428573,
+        "relative_peak_db": -2.4100068555038465,
+        "pan": 0.0646647936002836,
+        "processing": {
+          "semi": 0.23574936289518167,
+          "length": 0.48,
+          "tail": 0.06
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "coins_jingle_02.ogg",
+        "offset": 0.2935714285714286,
+        "relative_peak_db": -3.644757035527519,
+        "pan": -0.09410395292994614,
+        "processing": {
+          "semi": -2.064401527901067,
+          "length": 0.48,
+          "tail": 0.06
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "coins_jingle_03.ogg",
+        "offset": 0.39142857142857146,
+        "relative_peak_db": -4.379695664605826,
+        "pan": -0.13699935704662597,
+        "processing": {
+          "semi": -0.4024739676116009,
+          "length": 0.48,
+          "tail": 0.06
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "coins_jingle_02.ogg",
+        "offset": 0.4892857142857143,
+        "relative_peak_db": -1.8795815603910029,
+        "pan": -0.12770904678463643,
+        "processing": {
+          "semi": -1.9434679365681098,
+          "length": 0.48,
+          "tail": 0.06
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "coins_jingle_02.ogg",
+        "offset": 0.5871428571428572,
+        "relative_peak_db": -5.311696647868021,
+        "pan": -0.09907499627199187,
+        "processing": {
+          "semi": 0.7124326647983383,
+          "length": 0.48,
+          "tail": 0.06
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "coins_jingle_03.ogg",
+        "offset": 0.685,
+        "relative_peak_db": -3.6578070859523297,
+        "pan": 0.13627114037107846,
+        "processing": {
+          "semi": 0.7229795774405052,
+          "length": 0.48,
+          "tail": 0.06
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "coins_jingle_02.ogg",
+        "offset": 0.7828571428571429,
+        "relative_peak_db": -4.561678831359577,
+        "pan": 0.1507297846396966,
+        "processing": {
+          "semi": -1.4653191524061029,
+          "length": 0.48,
+          "tail": 0.06
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "coins_jingle_02.ogg",
+        "offset": 0.8807142857142858,
+        "relative_peak_db": -6.863727561196837,
+        "pan": -0.19677702682769194,
+        "processing": {
+          "semi": 0.9783811426243814,
+          "length": 0.48,
+          "tail": 0.06
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "coins_jingle_03.ogg",
+        "offset": 0.9785714285714286,
+        "relative_peak_db": -4.228736618491675,
+        "pan": -0.16258954606387113,
+        "processing": {
+          "semi": 0.004597010454799655,
+          "length": 0.48,
+          "tail": 0.06
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "coins_jingle_02.ogg",
+        "offset": 1.0764285714285715,
+        "relative_peak_db": -6.0861273837209895,
+        "pan": 0.09423378003731331,
+        "processing": {
+          "semi": -0.2369123874742649,
+          "length": 0.48,
+          "tail": 0.06
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "coins_jingle_02.ogg",
+        "offset": 1.1742857142857144,
+        "relative_peak_db": -4.713872643421105,
+        "pan": -0.09527419720901925,
+        "processing": {
+          "semi": 0.5732434097231094,
+          "length": 0.48,
+          "tail": 0.06
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "coins_jingle_03.ogg",
+        "offset": 1.2721428571428572,
+        "relative_peak_db": -4.829124336679658,
+        "pan": -0.19792803872827153,
+        "processing": {
+          "semi": -1.6807740306697327,
+          "length": 0.48,
+          "tail": 0.06
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "coins_jingle_02.ogg",
+        "offset": 1.37,
+        "relative_peak_db": -1.2286140127029128,
+        "pan": 0.19611873153965137,
+        "processing": {
+          "semi": 0.8787113887672979,
+          "length": 0.48,
+          "tail": 0.06
+        }
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Coins 2-1.wav",
+        "offset": 0.0,
+        "relative_peak_db": -14,
+        "pan": 0,
+        "processing": {
+          "semi": -0.6706501927024022
+        }
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Coins 2-1.wav",
+        "offset": 0.19571428571428573,
+        "relative_peak_db": -14,
+        "pan": 0,
+        "processing": {
+          "semi": 2.8458818867386197
+        }
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Coins 2-1.wav",
+        "offset": 0.39142857142857146,
+        "relative_peak_db": -14,
+        "pan": 0,
+        "processing": {
+          "semi": 1.8937545198289731
+        }
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Coins 2-1.wav",
+        "offset": 0.5871428571428572,
+        "relative_peak_db": -14,
+        "pan": 0,
+        "processing": {
+          "semi": 1.5844509457949778
+        }
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Coins 2-1.wav",
+        "offset": 0.7828571428571429,
+        "relative_peak_db": -14,
+        "pan": 0,
+        "processing": {
+          "semi": 0.24680751071894313
+        }
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Coins 2-1.wav",
+        "offset": 0.9785714285714286,
+        "relative_peak_db": -14,
+        "pan": 0,
+        "processing": {
+          "semi": -0.6387921907742049
+        }
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Coins 2-1.wav",
+        "offset": 1.1742857142857144,
+        "relative_peak_db": -14,
+        "pan": 0,
+        "processing": {
+          "semi": -1.5180451892325035
+        }
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Coins 2-1.wav",
+        "offset": 1.37,
+        "relative_peak_db": -14,
+        "pan": 0,
+        "processing": {
+          "semi": 2.513011982719208
+        }
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Coin Bag 3-1.wav",
+        "offset": 1.59,
+        "relative_peak_db": -4,
+        "pan": 0,
+        "processing": {}
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Bag Handle 1-5.wav",
+        "offset": 1.6300000000000001,
+        "relative_peak_db": -10,
+        "pan": 0,
+        "processing": {}
+      }
+    ],
+    "sample_rate": 44100,
+    "channels": 2,
+    "decoded_peak_dbfs": -4.579999923706055
+  },
+  {
+    "category": "03_Reward_Reveals",
+    "file": "03_Reward_Reveals/ARena_Gold_200_Preview.ogg",
+    "duration": 1.11,
+    "description": "Fixed audition: 5 overlapping coin jingles plus a bag finish. Dynamic playback recommended.",
+    "sources": [
+      {
+        "pack": "OGG.zip",
+        "file": "coins_jingle_02.ogg",
+        "offset": 0.0,
+        "relative_peak_db": -2.2836141683382767,
+        "pan": -0.17850545631573797,
+        "processing": {
+          "semi": -0.21830187325950456,
+          "length": 0.48,
+          "tail": 0.06
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "coins_jingle_03.ogg",
+        "offset": 0.1175,
+        "relative_peak_db": -4.775211854604512,
+        "pan": 0.20484719464732887,
+        "processing": {
+          "semi": 0.6330065283549242,
+          "length": 0.48,
+          "tail": 0.06
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "coins_jingle_02.ogg",
+        "offset": 0.235,
+        "relative_peak_db": -2.06343032037502,
+        "pan": -0.027161184562881052,
+        "processing": {
+          "semi": -1.2001496241469818,
+          "length": 0.48,
+          "tail": 0.06
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "coins_jingle_02.ogg",
+        "offset": 0.3525,
+        "relative_peak_db": -3.6724912779049914,
+        "pan": -0.20936771706999585,
+        "processing": {
+          "semi": 1.4415771567673614,
+          "length": 0.48,
+          "tail": 0.06
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "coins_jingle_03.ogg",
+        "offset": 0.47,
+        "relative_peak_db": -3.210013605267611,
+        "pan": 0.12388211524097942,
+        "processing": {
+          "semi": -0.6400857402285793,
+          "length": 0.48,
+          "tail": 0.06
+        }
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Coins 2-1.wav",
+        "offset": 0.0,
+        "relative_peak_db": -14,
+        "pan": 0,
+        "processing": {
+          "semi": 2.8534901219745166
+        }
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Coins 2-1.wav",
+        "offset": 0.235,
+        "relative_peak_db": -14,
+        "pan": 0,
+        "processing": {
+          "semi": 2.465605606610988
+        }
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Coins 2-1.wav",
+        "offset": 0.47,
+        "relative_peak_db": -14,
+        "pan": 0,
+        "processing": {
+          "semi": 1.8919174853688094
+        }
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Coin Bag 3-1.wav",
+        "offset": 0.69,
+        "relative_peak_db": -4,
+        "pan": 0,
+        "processing": {}
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Bag Handle 1-5.wav",
+        "offset": 0.73,
+        "relative_peak_db": -10,
+        "pan": 0,
+        "processing": {}
+      }
+    ],
+    "sample_rate": 44100,
+    "channels": 2,
+    "decoded_peak_dbfs": -3.4000000953674316
+  },
+  {
+    "category": "03_Reward_Reveals",
+    "file": "03_Reward_Reveals/ARena_Gold_500_Preview.ogg",
+    "duration": 1.51,
+    "description": "Fixed audition: 9 overlapping coin jingles plus a bag finish. Dynamic playback recommended.",
+    "sources": [
+      {
+        "pack": "OGG.zip",
+        "file": "coins_jingle_02.ogg",
+        "offset": 0.0,
+        "relative_peak_db": -5.832167752888195,
+        "pan": -0.01597391821102359,
+        "processing": {
+          "semi": -2.0072634305361934,
+          "length": 0.48,
+          "tail": 0.06
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "coins_jingle_03.ogg",
+        "offset": 0.10875000000000001,
+        "relative_peak_db": -6.074263047594713,
+        "pan": 0.08786349755637823,
+        "processing": {
+          "semi": 1.0769534859943954,
+          "length": 0.48,
+          "tail": 0.06
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "coins_jingle_02.ogg",
+        "offset": 0.21750000000000003,
+        "relative_peak_db": -1.1949416053947397,
+        "pan": -0.08360382809368708,
+        "processing": {
+          "semi": -0.569977293446577,
+          "length": 0.48,
+          "tail": 0.06
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "coins_jingle_02.ogg",
+        "offset": 0.32625000000000004,
+        "relative_peak_db": -4.182665132345153,
+        "pan": -0.14905374763954288,
+        "processing": {
+          "semi": -1.6283453765239249,
+          "length": 0.48,
+          "tail": 0.06
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "coins_jingle_03.ogg",
+        "offset": 0.43500000000000005,
+        "relative_peak_db": -4.145770442644397,
+        "pan": -0.13108351245557562,
+        "processing": {
+          "semi": 0.7471815766030456,
+          "length": 0.48,
+          "tail": 0.06
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "coins_jingle_02.ogg",
+        "offset": 0.5437500000000001,
+        "relative_peak_db": -4.377088486766016,
+        "pan": 0.15968553410776198,
+        "processing": {
+          "semi": 0.8811664488098963,
+          "length": 0.48,
+          "tail": 0.06
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "coins_jingle_02.ogg",
+        "offset": 0.6525000000000001,
+        "relative_peak_db": -5.125800151707754,
+        "pan": 0.1594847046696965,
+        "processing": {
+          "semi": 1.3409631729859282,
+          "length": 0.48,
+          "tail": 0.06
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "coins_jingle_03.ogg",
+        "offset": 0.7612500000000001,
+        "relative_peak_db": -4.6751297258189535,
+        "pan": -0.10160251011348281,
+        "processing": {
+          "semi": 0.8029802174898921,
+          "length": 0.48,
+          "tail": 0.06
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "coins_jingle_02.ogg",
+        "offset": 0.8700000000000001,
+        "relative_peak_db": -6.161485098344141,
+        "pan": -0.14404406281194798,
+        "processing": {
+          "semi": -2.167606013095576,
+          "length": 0.48,
+          "tail": 0.06
+        }
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Coins 2-1.wav",
+        "offset": 0.0,
+        "relative_peak_db": -14,
+        "pan": 0,
+        "processing": {
+          "semi": 1.934621887510692
+        }
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Coins 2-1.wav",
+        "offset": 0.21750000000000003,
+        "relative_peak_db": -14,
+        "pan": 0,
+        "processing": {
+          "semi": 1.324254282960161
+        }
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Coins 2-1.wav",
+        "offset": 0.43500000000000005,
+        "relative_peak_db": -14,
+        "pan": 0,
+        "processing": {
+          "semi": 1.5258268931316756
+        }
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Coins 2-1.wav",
+        "offset": 0.6525000000000001,
+        "relative_peak_db": -14,
+        "pan": 0,
+        "processing": {
+          "semi": 1.9036451551098397
+        }
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Coins 2-1.wav",
+        "offset": 0.8700000000000001,
+        "relative_peak_db": -14,
+        "pan": 0,
+        "processing": {
+          "semi": 0.29457887769169977
+        }
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Coin Bag 3-1.wav",
+        "offset": 1.09,
+        "relative_peak_db": -4,
+        "pan": 0,
+        "processing": {}
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Bag Handle 1-5.wav",
+        "offset": 1.1300000000000001,
+        "relative_peak_db": -10,
+        "pan": 0,
+        "processing": {}
+      }
+    ],
+    "sample_rate": 44100,
+    "channels": 2,
+    "decoded_peak_dbfs": -5.300000190734863
+  },
+  {
+    "category": "03_Reward_Reveals",
+    "file": "03_Reward_Reveals/ARena_Gold_50_Preview.ogg",
+    "duration": 0.79,
+    "description": "Fixed audition: 2 overlapping coin jingles plus a bag finish. Dynamic playback recommended.",
+    "sources": [
+      {
+        "pack": "OGG.zip",
+        "file": "coins_jingle_02.ogg",
+        "offset": 0.0,
+        "relative_peak_db": -2.35626370866422,
+        "pan": -0.02933834891901488,
+        "processing": {
+          "semi": 1.577830847610083,
+          "length": 0.48,
+          "tail": 0.06
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "coins_jingle_03.ogg",
+        "offset": 0.15000000000000002,
+        "relative_peak_db": -2.8157918256438164,
+        "pan": -0.19479487301392823,
+        "processing": {
+          "semi": 2.092738347201726,
+          "length": 0.48,
+          "tail": 0.06
+        }
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Coins 2-1.wav",
+        "offset": 0.0,
+        "relative_peak_db": -14,
+        "pan": 0,
+        "processing": {
+          "semi": 1.8056985099517648
+        }
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Coin Bag 3-1.wav",
+        "offset": 0.37,
+        "relative_peak_db": -4,
+        "pan": 0,
+        "processing": {}
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Bag Handle 1-5.wav",
+        "offset": 0.41000000000000003,
+        "relative_peak_db": -10,
+        "pan": 0,
+        "processing": {}
+      }
+    ],
+    "sample_rate": 44100,
+    "channels": 2,
+    "decoded_peak_dbfs": -4.130000114440918
+  },
+  {
+    "category": "03_Reward_Reveals",
+    "file": "03_Reward_Reveals/ARena_Gold_Bag_Finish.ogg",
+    "duration": 0.55,
+    "description": "Coin bag settles at the end of the shower.",
+    "sources": [
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Coin Bag 3-1.wav",
+        "offset": 0,
+        "relative_peak_db": 0,
+        "pan": 0,
+        "processing": {}
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Bag Handle 1-5.wav",
+        "offset": 0.05,
+        "relative_peak_db": -8,
+        "pan": 0,
+        "processing": {}
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "coin_single_fall_01.ogg",
+        "offset": 0.12,
+        "relative_peak_db": -12,
+        "pan": 0,
+        "processing": {}
+      }
+    ],
+    "sample_rate": 44100,
+    "channels": 2,
+    "decoded_peak_dbfs": -6.889999866485596
+  },
+  {
+    "category": "03_Reward_Reveals",
+    "file": "03_Reward_Reveals/ARena_Gold_Coin_Drop_A.ogg",
+    "duration": 0.516,
+    "description": "Single coin jingle for dynamic overlapping coin showers.",
+    "sources": [
+      {
+        "pack": "OGG.zip",
+        "file": "coins_jingle_02.ogg",
+        "offset": 0,
+        "relative_peak_db": 0,
+        "pan": 0,
+        "processing": {
+          "tail": 0.035
+        }
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Coins 2-1.wav",
+        "offset": 0.035,
+        "relative_peak_db": -12,
+        "pan": 0,
+        "processing": {
+          "semi": 1
+        }
+      }
+    ],
+    "sample_rate": 44100,
+    "channels": 2,
+    "decoded_peak_dbfs": -7.260000228881836
+  },
+  {
+    "category": "03_Reward_Reveals",
+    "file": "03_Reward_Reveals/ARena_Gold_Coin_Drop_B.ogg",
+    "duration": 0.816,
+    "description": "Alternate jingle, slightly different texture and pitch.",
+    "sources": [
+      {
+        "pack": "OGG.zip",
+        "file": "coins_jingle_03.ogg",
+        "offset": 0,
+        "relative_peak_db": 0,
+        "pan": 0,
+        "processing": {
+          "semi": 1,
+          "tail": 0.04
+        }
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Coins 2-1.wav",
+        "offset": 0.05,
+        "relative_peak_db": -10,
+        "pan": 0,
+        "processing": {
+          "semi": -2
+        }
+      }
+    ],
+    "sample_rate": 44100,
+    "channels": 2,
+    "decoded_peak_dbfs": -8.460000038146973
+  },
+  {
+    "category": "03_Reward_Reveals",
+    "file": "03_Reward_Reveals/ARena_Item_Legendary_A.ogg",
+    "duration": 1.95,
+    "description": "Deep magical resonance and rising crystal sequence, with a large finish.",
+    "sources": [
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Magical Interface 8-1.wav",
+        "offset": 0,
+        "relative_peak_db": -2,
+        "pan": 0,
+        "processing": {
+          "length": 1.85,
+          "tail": 0.45
+        }
+      },
+      {
+        "pack": "grandadventuremusicpack.zip",
+        "file": "SFX_-_woosh_03.ogg",
+        "offset": 0,
+        "relative_peak_db": -12,
+        "pan": 0,
+        "processing": {
+          "reverse": true
+        }
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Magical Interface 5-1.wav",
+        "offset": 0.34,
+        "relative_peak_db": -7,
+        "pan": 0,
+        "processing": {
+          "length": 0.9,
+          "tail": 0.2
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "glass_ping.ogg",
+        "offset": 0.44,
+        "relative_peak_db": -10,
+        "pan": 0,
+        "processing": {
+          "semi": 0
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "glass_ping.ogg",
+        "offset": 0.59,
+        "relative_peak_db": -8,
+        "pan": 0,
+        "processing": {
+          "semi": 7
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "glass_ping.ogg",
+        "offset": 0.76,
+        "relative_peak_db": -6,
+        "pan": 0,
+        "processing": {
+          "semi": 12
+        }
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Special Collectible 26-1.wav",
+        "offset": 0.8,
+        "relative_peak_db": -7,
+        "pan": 0,
+        "processing": {
+          "length": 0.8,
+          "tail": 0.25
+        }
+      }
+    ],
+    "sample_rate": 44100,
+    "channels": 2,
+    "decoded_peak_dbfs": -3.380000114440918
+  },
+  {
+    "category": "03_Reward_Reveals",
+    "file": "03_Reward_Reveals/ARena_Item_Legendary_B.ogg",
+    "duration": 2.12,
+    "description": "Alternative legendary reveal using a shortened heroic musical phrase and airy magic.",
+    "sources": [
+      {
+        "pack": "grandadventuremusicpack.zip",
+        "file": "ME_-_positive_02.ogg",
+        "offset": 0.1,
+        "relative_peak_db": 0,
+        "pan": 0,
+        "processing": {
+          "speed": 1.55,
+          "tail": 0.22
+        }
+      },
+      {
+        "pack": "grandadventuremusicpack.zip",
+        "file": "SFX_-_woosh_03.ogg",
+        "offset": 0,
+        "relative_peak_db": -12,
+        "pan": 0,
+        "processing": {
+          "reverse": true
+        }
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Magical Interface 5-1.wav",
+        "offset": 0.08,
+        "relative_peak_db": -15,
+        "pan": 0,
+        "processing": {
+          "hp": 3500,
+          "length": 0.8
+        }
+      }
+    ],
+    "sample_rate": 44100,
+    "channels": 2,
+    "decoded_peak_dbfs": -3.0
+  },
+  {
+    "category": "03_Reward_Reveals",
+    "file": "03_Reward_Reveals/ARena_Item_Low_Quality.ogg",
+    "duration": 0.44,
+    "description": "Short physical cloth-and-paper rustle; intentionally understated.",
+    "sources": [
+      {
+        "pack": "OGG.zip",
+        "file": "cloth_rustle_03.ogg",
+        "offset": 0,
+        "relative_peak_db": 0,
+        "pan": 0,
+        "processing": {
+          "length": 0.39,
+          "tail": 0.08
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "card_single_flip_01.ogg",
+        "offset": 0.04,
+        "relative_peak_db": -8,
+        "pan": 0,
+        "processing": {
+          "length": 0.24
+        }
+      }
+    ],
+    "sample_rate": 44100,
+    "channels": 2,
+    "decoded_peak_dbfs": -9.640000343322754
+  },
+  {
+    "category": "03_Reward_Reveals",
+    "file": "03_Reward_Reveals/ARena_Item_Magical_A.ogg",
+    "duration": 1.02,
+    "description": "Airy magical swell, sparkling collectible and crystalline finish; no metal-hit layer.",
+    "sources": [
+      {
+        "pack": "grandadventuremusicpack.zip",
+        "file": "SFX_-_woosh_03.ogg",
+        "offset": 0,
+        "relative_peak_db": -12,
+        "pan": 0,
+        "processing": {
+          "reverse": true,
+          "length": 0.23
+        }
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Magical Interface 5-1.wav",
+        "offset": 0.12,
+        "relative_peak_db": -1,
+        "pan": 0,
+        "processing": {
+          "length": 0.83,
+          "tail": 0.18
+        }
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Special Collectible 26-1.wav",
+        "offset": 0.19,
+        "relative_peak_db": -7,
+        "pan": 0,
+        "processing": {
+          "length": 0.64,
+          "tail": 0.2
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "glass_ping.ogg",
+        "offset": 0.31,
+        "relative_peak_db": -10,
+        "pan": 0,
+        "processing": {
+          "semi": 7
+        }
+      }
+    ],
+    "sample_rate": 44100,
+    "channels": 2,
+    "decoded_peak_dbfs": -4.320000171661377
+  },
+  {
+    "category": "03_Reward_Reveals",
+    "file": "03_Reward_Reveals/ARena_Item_Magical_B.ogg",
+    "duration": 1.18,
+    "description": "Reverse magical buildup into a bright collectible reveal.",
+    "sources": [
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Magical Interface 5-1.wav",
+        "offset": 0,
+        "relative_peak_db": -8,
+        "pan": 0,
+        "processing": {
+          "reverse": true,
+          "length": 0.35,
+          "tail": 0.025,
+          "fi": 0.08
+        }
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Special Collectible 9-1.wav",
+        "offset": 0.29,
+        "relative_peak_db": -1,
+        "pan": 0,
+        "processing": {
+          "length": 0.83,
+          "tail": 0.25
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "glass_ping.ogg",
+        "offset": 0.36,
+        "relative_peak_db": -11,
+        "pan": 0,
+        "processing": {
+          "semi": 5
+        }
+      }
+    ],
+    "sample_rate": 44100,
+    "channels": 2,
+    "decoded_peak_dbfs": -3.6500000953674316
+  },
+  {
+    "category": "03_Reward_Reveals",
+    "file": "03_Reward_Reveals/ARena_Item_Normal.ogg",
+    "duration": 0.43,
+    "description": "Solid physical item pickup with a small bright click.",
+    "sources": [
+      {
+        "pack": "OGG.zip",
+        "file": "metal_small_drop_01.ogg",
+        "offset": 0.015,
+        "relative_peak_db": -1,
+        "pan": 0,
+        "processing": {}
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "card_single_flip_02.ogg",
+        "offset": 0,
+        "relative_peak_db": -7,
+        "pan": 0,
+        "processing": {}
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Interface 3-3.wav",
+        "offset": 0.06,
+        "relative_peak_db": -12,
+        "pan": 0,
+        "processing": {}
+      }
+    ],
+    "sample_rate": 44100,
+    "channels": 2,
+    "decoded_peak_dbfs": -7.820000171661377
+  },
+  {
+    "category": "03_Reward_Reveals",
+    "file": "03_Reward_Reveals/ARena_Reward_Other.ogg",
+    "duration": 0.35,
+    "description": "Neutral reward accent for uncategorised rewards.",
+    "sources": [
+      {
+        "pack": "OGG.zip",
+        "file": "card_single_flip_03.ogg",
+        "offset": 0,
+        "relative_peak_db": -2,
+        "pan": 0,
+        "processing": {}
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Interface 1-1.wav",
+        "offset": 0.09,
+        "relative_peak_db": -7,
+        "pan": 0,
+        "processing": {}
+      }
+    ],
+    "sample_rate": 44100,
+    "channels": 2,
+    "decoded_peak_dbfs": -8.3100004196167
+  },
+  {
+    "category": "03_Reward_Reveals",
+    "file": "03_Reward_Reveals/ARena_Reward_Smash.ogg",
+    "duration": 0.553,
+    "description": "Existing approved impact, byte-for-byte unchanged; trigger separately from reward-specific cues.",
+    "sources": [
+      {
+        "pack": "Existing ARena asset",
+        "file": "ARena_Reward_Smash.ogg",
+        "offset": 0,
+        "relative_peak_db": 0,
+        "pan": 0,
+        "processing": {
+          "unchanged": true
+        }
+      }
+    ],
+    "sample_rate": 44100,
+    "channels": 2,
+    "decoded_peak_dbfs": -3.4200000762939453
+  },
+  {
+    "category": "04_Boss_Introductions",
+    "file": "04_Boss_Introductions/ARena_Boss_Intro_Epic.ogg",
+    "duration": 3.275,
+    "description": "Dark musical entrance with a deep impact and low filtered gong.",
+    "sources": [
+      {
+        "pack": "cursedkingdomsmusicpack ME OGG.zip",
+        "file": "ME_-_evil_02.ogg",
+        "offset": 0.07,
+        "relative_peak_db": 0,
+        "pan": 0,
+        "processing": {
+          "speed": 1.5,
+          "tail": 0.22
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "thud_07.ogg",
+        "offset": 0,
+        "relative_peak_db": -12,
+        "pan": 0,
+        "processing": {
+          "semi": -4,
+          "lp": 250,
+          "length": 0.4
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "gong_01.ogg",
+        "offset": 0,
+        "relative_peak_db": -18,
+        "pan": 0,
+        "processing": {
+          "semi": -5,
+          "lp": 170,
+          "length": 1.5,
+          "tail": 0.5
+        }
+      }
+    ],
+    "sample_rate": 44100,
+    "channels": 2,
+    "decoded_peak_dbfs": -2.380000114440918
+  },
+  {
+    "category": "04_Boss_Introductions",
+    "file": "04_Boss_Introductions/ARena_Boss_Intro_Epic_Alt.ogg",
+    "duration": 4.132,
+    "description": "Ominous vocal-based alternate entrance.",
+    "sources": [
+      {
+        "pack": "cursedkingdomstwistedforestmusicpack ME OGG.zip",
+        "file": "ME_-_vocal_01.ogg",
+        "offset": 0.06,
+        "relative_peak_db": 0,
+        "pan": 0,
+        "processing": {
+          "speed": 1.65,
+          "tail": 0.22
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "thud_07.ogg",
+        "offset": 0,
+        "relative_peak_db": -12,
+        "pan": 0,
+        "processing": {
+          "lp": 300,
+          "length": 0.4
+        }
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Whoosh 4-1.wav",
+        "offset": 0,
+        "relative_peak_db": -15,
+        "pan": 0,
+        "processing": {
+          "semi": -4
+        }
+      }
+    ],
+    "sample_rate": 44100,
+    "channels": 2,
+    "decoded_peak_dbfs": -3.009999990463257
+  },
+  {
+    "category": "04_Boss_Introductions",
+    "file": "04_Boss_Introductions/ARena_Boss_Intro_Hard.ogg",
+    "duration": 2.331,
+    "description": "War drums with a short ominous air accent.",
+    "sources": [
+      {
+        "pack": "cursedkingdomstwistedforestmusicpack ME OGG.zip",
+        "file": "ME_-_drums_01.ogg",
+        "offset": 0.03,
+        "relative_peak_db": 0,
+        "pan": 0,
+        "processing": {
+          "speed": 1.45,
+          "tail": 0.22
+        }
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Whoosh 4-1.wav",
+        "offset": 0,
+        "relative_peak_db": -15,
+        "pan": 0,
+        "processing": {
+          "semi": -3
+        }
+      }
+    ],
+    "sample_rate": 44100,
+    "channels": 2,
+    "decoded_peak_dbfs": -2.930000066757202
+  },
+  {
+    "category": "04_Boss_Introductions",
+    "file": "04_Boss_Introductions/ARena_Boss_Intro_Normal.ogg",
+    "duration": 1.28,
+    "description": "Compact alert with a low physical entrance impact.",
+    "sources": [
+      {
+        "pack": "grandadventuremusicpack.zip",
+        "file": "ME_-_alert_03.ogg",
+        "offset": 0.03,
+        "relative_peak_db": 0,
+        "pan": 0,
+        "processing": {
+          "speed": 1.35,
+          "tail": 0.22
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "thud_04.ogg",
+        "offset": 0,
+        "relative_peak_db": -14,
+        "pan": 0,
+        "processing": {
+          "lp": 400,
+          "length": 0.25
+        }
+      }
+    ],
+    "sample_rate": 44100,
+    "channels": 2,
+    "decoded_peak_dbfs": -4.039999961853027
+  },
+  {
+    "category": "05_Book_And_Shop",
+    "file": "05_Book_And_Shop/ARena_Book_Close_01.ogg",
+    "duration": 0.255,
+    "description": "Physical cover closure with a subtle low impact.",
+    "sources": [
+      {
+        "pack": "OGG.zip",
+        "file": "book_close_01.ogg",
+        "offset": 0,
+        "relative_peak_db": 0,
+        "pan": 0,
+        "processing": {
+          "tail": 0.08
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "thud_01.ogg",
+        "offset": 0.035,
+        "relative_peak_db": -17,
+        "pan": 0,
+        "processing": {
+          "lp": 450,
+          "length": 0.22
+        }
+      }
+    ],
+    "sample_rate": 44100,
+    "channels": 2,
+    "decoded_peak_dbfs": -8.25
+  },
+  {
+    "category": "05_Book_And_Shop",
+    "file": "05_Book_And_Shop/ARena_Book_Close_02.ogg",
+    "duration": 0.615,
+    "description": "Physical cover closure with a subtle low impact.",
+    "sources": [
+      {
+        "pack": "OGG.zip",
+        "file": "book_close_02.ogg",
+        "offset": 0,
+        "relative_peak_db": 0,
+        "pan": 0,
+        "processing": {
+          "tail": 0.08
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "thud_02.ogg",
+        "offset": 0.035,
+        "relative_peak_db": -17,
+        "pan": 0,
+        "processing": {
+          "lp": 450,
+          "length": 0.22
+        }
+      }
+    ],
+    "sample_rate": 44100,
+    "channels": 2,
+    "decoded_peak_dbfs": -7.409999847412109
+  },
+  {
+    "category": "05_Book_And_Shop",
+    "file": "05_Book_And_Shop/ARena_Book_Close_03.ogg",
+    "duration": 0.415,
+    "description": "Physical cover closure with a subtle low impact.",
+    "sources": [
+      {
+        "pack": "OGG.zip",
+        "file": "book_close_03.ogg",
+        "offset": 0,
+        "relative_peak_db": 0,
+        "pan": 0,
+        "processing": {
+          "tail": 0.08
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "thud_03.ogg",
+        "offset": 0.035,
+        "relative_peak_db": -17,
+        "pan": 0,
+        "processing": {
+          "lp": 450,
+          "length": 0.22
+        }
+      }
+    ],
+    "sample_rate": 44100,
+    "channels": 2,
+    "decoded_peak_dbfs": -8.010000228881836
+  },
+  {
+    "category": "05_Book_And_Shop",
+    "file": "05_Book_And_Shop/ARena_Book_Open_01.ogg",
+    "duration": 1.515,
+    "description": "Physical book opening with subtle cover handling.",
+    "sources": [
+      {
+        "pack": "OGG.zip",
+        "file": "book_open_01.ogg",
+        "offset": 0,
+        "relative_peak_db": 0,
+        "pan": 0,
+        "processing": {
+          "tail": 0.1
+        }
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Book Handle 1-5.wav",
+        "offset": 0.02,
+        "relative_peak_db": -11,
+        "pan": 0,
+        "processing": {
+          "semi": 0
+        }
+      }
+    ],
+    "sample_rate": 44100,
+    "channels": 2,
+    "decoded_peak_dbfs": -8.289999961853027
+  },
+  {
+    "category": "05_Book_And_Shop",
+    "file": "05_Book_And_Shop/ARena_Book_Open_02.ogg",
+    "duration": 0.806,
+    "description": "Physical book opening with subtle cover handling.",
+    "sources": [
+      {
+        "pack": "OGG.zip",
+        "file": "book_open_02.ogg",
+        "offset": 0,
+        "relative_peak_db": 0,
+        "pan": 0,
+        "processing": {
+          "tail": 0.1
+        }
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Book Handle 1-5.wav",
+        "offset": 0.02,
+        "relative_peak_db": -11,
+        "pan": 0,
+        "processing": {
+          "semi": 1
+        }
+      }
+    ],
+    "sample_rate": 44100,
+    "channels": 2,
+    "decoded_peak_dbfs": -8.699999809265137
+  },
+  {
+    "category": "05_Book_And_Shop",
+    "file": "05_Book_And_Shop/ARena_Book_Page_Turn_01.ogg",
+    "duration": 0.785,
+    "description": "Physical page turn variation with a quiet paper or book handling layer.",
+    "sources": [
+      {
+        "pack": "OGG.zip",
+        "file": "book_page_turn_01.ogg",
+        "offset": 0,
+        "relative_peak_db": 0,
+        "pan": 0,
+        "processing": {
+          "tail": 0.06
+        }
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Book Page 1-2.wav",
+        "offset": 0.025,
+        "relative_peak_db": -13,
+        "pan": 0,
+        "processing": {
+          "semi": -1,
+          "length": 0.55,
+          "tail": 0.12
+        }
+      }
+    ],
+    "sample_rate": 44100,
+    "channels": 2,
+    "decoded_peak_dbfs": -9.59000015258789
+  },
+  {
+    "category": "05_Book_And_Shop",
+    "file": "05_Book_And_Shop/ARena_Book_Page_Turn_02.ogg",
+    "duration": 0.825,
+    "description": "Physical page turn variation with a quiet paper or book handling layer.",
+    "sources": [
+      {
+        "pack": "OGG.zip",
+        "file": "book_page_turn_02.ogg",
+        "offset": 0,
+        "relative_peak_db": 0,
+        "pan": 0,
+        "processing": {
+          "tail": 0.06
+        }
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Book Page 1-2.wav",
+        "offset": 0.025,
+        "relative_peak_db": -14,
+        "pan": 0,
+        "processing": {
+          "semi": 0,
+          "length": 0.55,
+          "tail": 0.12
+        }
+      }
+    ],
+    "sample_rate": 44100,
+    "channels": 2,
+    "decoded_peak_dbfs": -9.199999809265137
+  },
+  {
+    "category": "05_Book_And_Shop",
+    "file": "05_Book_And_Shop/ARena_Book_Page_Turn_03.ogg",
+    "duration": 1.055,
+    "description": "Physical page turn variation with a quiet paper or book handling layer.",
+    "sources": [
+      {
+        "pack": "OGG.zip",
+        "file": "paper_page_turn_03.ogg",
+        "offset": 0,
+        "relative_peak_db": 0,
+        "pan": 0,
+        "processing": {
+          "tail": 0.06
+        }
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Book Page 1-2.wav",
+        "offset": 0.025,
+        "relative_peak_db": -15,
+        "pan": 0,
+        "processing": {
+          "semi": 1,
+          "length": 0.55,
+          "tail": 0.12
+        }
+      }
+    ],
+    "sample_rate": 44100,
+    "channels": 2,
+    "decoded_peak_dbfs": -9.149999618530273
+  },
+  {
+    "category": "05_Book_And_Shop",
+    "file": "05_Book_And_Shop/ARena_Hero_Ascension.ogg",
+    "duration": 2.35,
+    "description": "Powerful magical surge with crystalline finish, distinct from ordinary level-up.",
+    "sources": [
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Magical Interface 8-1.wav",
+        "offset": 0,
+        "relative_peak_db": -2,
+        "pan": 0,
+        "processing": {
+          "length": 2.2,
+          "tail": 0.5
+        }
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Magical Interface 5-1.wav",
+        "offset": 0.5,
+        "relative_peak_db": -8,
+        "pan": 0,
+        "processing": {
+          "length": 0.85
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "glass_ping.ogg",
+        "offset": 0.7,
+        "relative_peak_db": -10,
+        "pan": 0,
+        "processing": {
+          "semi": 0
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "glass_ping.ogg",
+        "offset": 0.86,
+        "relative_peak_db": -7,
+        "pan": 0,
+        "processing": {
+          "semi": 7
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "glass_ping.ogg",
+        "offset": 1.02,
+        "relative_peak_db": -5,
+        "pan": 0,
+        "processing": {
+          "semi": 12
+        }
+      }
+    ],
+    "sample_rate": 44100,
+    "channels": 2,
+    "decoded_peak_dbfs": -2.5399999618530273
+  },
+  {
+    "category": "05_Book_And_Shop",
+    "file": "05_Book_And_Shop/ARena_Hero_Recruit.ogg",
+    "duration": 0.82,
+    "description": "Card flip with a short positive magical accent.",
+    "sources": [
+      {
+        "pack": "OGG.zip",
+        "file": "card_single_flip_02.ogg",
+        "offset": 0,
+        "relative_peak_db": -4,
+        "pan": 0,
+        "processing": {}
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Special Collectible 26-1.wav",
+        "offset": 0.12,
+        "relative_peak_db": -3,
+        "pan": 0,
+        "processing": {
+          "length": 0.65,
+          "tail": 0.15
+        }
+      }
+    ],
+    "sample_rate": 44100,
+    "channels": 2,
+    "decoded_peak_dbfs": -6.199999809265137
+  },
+  {
+    "category": "05_Book_And_Shop",
+    "file": "05_Book_And_Shop/ARena_Hero_Resurrection.ogg",
+    "duration": 3.056,
+    "description": "Rising magic with a harp phrase and quiet scroll rustle.",
+    "sources": [
+      {
+        "pack": "grandadventuremusicpack.zip",
+        "file": "ME_-_harp_02.ogg",
+        "offset": 0.18,
+        "relative_peak_db": 0,
+        "pan": 0,
+        "processing": {
+          "speed": 1.6,
+          "tail": 0.22
+        }
+      },
+      {
+        "pack": "grandadventuremusicpack.zip",
+        "file": "SFX_-_map_paper_01.ogg",
+        "offset": 0,
+        "relative_peak_db": -12,
+        "pan": 0,
+        "processing": {
+          "length": 0.55,
+          "tail": 0.12
+        }
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Magical Interface 5-1.wav",
+        "offset": 0.12,
+        "relative_peak_db": -17,
+        "pan": 0,
+        "processing": {
+          "hp": 3500,
+          "length": 0.75
+        }
+      }
+    ],
+    "sample_rate": 44100,
+    "channels": 2,
+    "decoded_peak_dbfs": -2.9200000762939453
+  },
+  {
+    "category": "05_Book_And_Shop",
+    "file": "05_Book_And_Shop/ARena_Memento_Mori_Inscription.ogg",
+    "duration": 1.5,
+    "description": "Quill writing and paper movement; separate from death music.",
+    "sources": [
+      {
+        "pack": "grandadventuremusicpack.zip",
+        "file": "SFX_-_paper_quill_pen_writing.ogg",
+        "offset": 0.12,
+        "relative_peak_db": 0,
+        "pan": 0,
+        "processing": {
+          "tail": 0.14
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "paper_page_turn_02.ogg",
+        "offset": 0,
+        "relative_peak_db": -10,
+        "pan": 0,
+        "processing": {
+          "length": 0.55
+        }
+      }
+    ],
+    "sample_rate": 44100,
+    "channels": 2,
+    "decoded_peak_dbfs": -10.09000015258789
+  },
+  {
+    "category": "05_Book_And_Shop",
+    "file": "05_Book_And_Shop/ARena_Shop_Chest_Open.ogg",
+    "duration": 1.438,
+    "description": "Chest opening with quiet coin movement.",
+    "sources": [
+      {
+        "pack": "grandadventuremusicpack.zip",
+        "file": "SFX_-_treasure_chest_open_02.ogg",
+        "offset": 0,
+        "relative_peak_db": 0,
+        "pan": 0,
+        "processing": {
+          "speed": 1.2,
+          "tail": 0.15
+        }
+      },
+      {
+        "pack": "OGG.zip",
+        "file": "coins_jingle_01.ogg",
+        "offset": 0.65,
+        "relative_peak_db": -13,
+        "pan": 0,
+        "processing": {
+          "length": 0.48
+        }
+      }
+    ],
+    "sample_rate": 44100,
+    "channels": 2,
+    "decoded_peak_dbfs": -7.909999847412109
+  },
+  {
+    "category": "05_Book_And_Shop",
+    "file": "05_Book_And_Shop/ARena_Shop_Purchase.ogg",
+    "duration": 0.55,
+    "description": "Small coin exchange and bag handling; no large reward shower.",
+    "sources": [
+      {
+        "pack": "OGG.zip",
+        "file": "coin_single_fall_02.ogg",
+        "offset": 0,
+        "relative_peak_db": -1,
+        "pan": 0,
+        "processing": {}
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Coin Bag 3-1.wav",
+        "offset": 0.12,
+        "relative_peak_db": -4,
+        "pan": 0,
+        "processing": {}
+      },
+      {
+        "pack": "NotAPlaceHolder- Free Sounds Pack.zip",
+        "file": "Interface 1-1.wav",
+        "offset": 0.19,
+        "relative_peak_db": -13,
+        "pan": 0,
+        "processing": {}
+      }
+    ],
+    "sample_rate": 44100,
+    "channels": 2,
+    "decoded_peak_dbfs": -6.639999866485596
+  }
+]

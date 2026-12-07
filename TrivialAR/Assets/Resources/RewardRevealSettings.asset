@@ -1,0 +1,153 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06b9b6eba1c152e419b9ced17f899d9c, type: 3}
+  m_Name: RewardRevealSettings
+  m_EditorClassIdentifier: Assembly-CSharp::Game.RewardRevealSettings
+  revealEnabled: 1
+  smash:
+    clips:
+    - {fileID: 8300000, guid: a62e29f96498598418f74029ad2d87be, type: 3}
+    volume: 0.9
+    pitch: {x: 0.98, y: 1.02}
+    minVolumeFraction: 0.92
+  slamSeconds: 0.22
+  slamShake: 18
+  rewardSoundDelay: 0.1
+  xpIntro:
+    clips:
+    - {fileID: 8300000, guid: ca196b1dddbcc9e40a32c30481ad6271, type: 3}
+    volume: 0.9
+    pitch: {x: 0.98, y: 1.02}
+    minVolumeFraction: 0.92
+  useFixedTally: 0
+  xpTick:
+    clips:
+    - {fileID: 8300000, guid: 512fa9f440d36864696d7b837df7792f, type: 3}
+    volume: 0.9
+    pitch: {x: 0.98, y: 1.02}
+    minVolumeFraction: 0.92
+  xpTickInterval: 0.075
+  xpTickPitchRise: 0.15
+  xpTally:
+    clips:
+    - {fileID: 8300000, guid: 2038dee70a2cae340af35e9fdaf817e0, type: 3}
+    volume: 0.9
+    pitch: {x: 0.98, y: 1.02}
+    minVolumeFraction: 0.92
+  xpTallyEnd:
+    clips:
+    - {fileID: 8300000, guid: 69f56aa3f4f266046887bf1c7aa4f259, type: 3}
+    volume: 0.9
+    pitch: {x: 0.98, y: 1.02}
+    minVolumeFraction: 0.92
+  levelUp:
+    clips:
+    - {fileID: 8300000, guid: 42a26eec716ed894aaf2ea510512cb69, type: 3}
+    volume: 0.9
+    pitch: {x: 0.98, y: 1.02}
+    minVolumeFraction: 0.92
+  additionalLevelUp:
+    clips:
+    - {fileID: 8300000, guid: d94cd3fd2cde83b4aa05573883050b53, type: 3}
+    volume: 0.9
+    pitch: {x: 0.98, y: 1.02}
+    minVolumeFraction: 0.92
+  xpFillSeconds: 1.6
+  levelUpPause: 0.7
+  xpBarColour: {r: 0.35, g: 0.75, b: 1, a: 1}
+  levelUpColour: {r: 1, g: 0.85, b: 0.3, a: 1}
+  coinDrop:
+    clips:
+    - {fileID: 8300000, guid: 5534726c4cb08074da7f8ea2fa0c8ef0, type: 3}
+    - {fileID: 8300000, guid: edd84626087c2fe4caa4655b407981fe, type: 3}
+    volume: 0.9
+    pitch: {x: 0.98, y: 1.02}
+    minVolumeFraction: 0.92
+  jingleGold: 32000000c8000000f4010000e8030000
+  jingleCount: 0200000005000000090000000f000000
+  maxCoinVoices: 4
+  goldBagFinish:
+    clips:
+    - {fileID: 8300000, guid: f1d70964d58d1f848b39a30a9c55fca1, type: 3}
+    volume: 0.9
+    pitch: {x: 0.98, y: 1.02}
+    minVolumeFraction: 0.92
+  coinsMin: 6
+  coinsMax: 36
+  goldForMaxCoins: 600
+  goldSecondsMin: 1
+  goldSecondsMax: 2.2
+  gemCollect:
+    clips:
+    - {fileID: 8300000, guid: c5c8afb59b2208b44bef6e99d0930330, type: 3}
+    volume: 0.9
+    pitch: {x: 0.98, y: 1.02}
+    minVolumeFraction: 0.92
+  gemInterval: 0.35
+  gemPitchStep: 0.04
+  itemNormal:
+    clips:
+    - {fileID: 8300000, guid: 12486190d8d6846418e06581a4434036, type: 3}
+    volume: 0.9
+    pitch: {x: 0.98, y: 1.02}
+    minVolumeFraction: 0.92
+  itemMagical:
+    clips:
+    - {fileID: 8300000, guid: 7600b6d1bfcbd30438a879d8d4d9731d, type: 3}
+    - {fileID: 8300000, guid: ce4d3e2bc70323a4db74ec31161b57a9, type: 3}
+    volume: 0.9
+    pitch: {x: 0.98, y: 1.02}
+    minVolumeFraction: 0.92
+  itemLegendary:
+    clips:
+    - {fileID: 8300000, guid: 0ca14f816d134ea49a724eedb801fe44, type: 3}
+    volume: 0.9
+    pitch: {x: 0.98, y: 1.02}
+    minVolumeFraction: 0.92
+  itemQualitySeconds:
+  - 0.5
+  - 1.1
+  - 2
+  codexNewEntry:
+    clips:
+    - {fileID: 8300000, guid: 2cd9ffb5c96a62e44b284b784d20cd4e, type: 3}
+    volume: 0.9
+    pitch: {x: 0.98, y: 1.02}
+    minVolumeFraction: 0.92
+  codexLore:
+    clips:
+    - {fileID: 8300000, guid: 87c6f0183048e8f4bac19804533a4067, type: 3}
+    volume: 0.9
+    pitch: {x: 0.98, y: 1.02}
+    minVolumeFraction: 0.92
+  codexStat:
+    clips:
+    - {fileID: 8300000, guid: 7100682ebc1ab1b44ad3261aead53b6c, type: 3}
+    volume: 0.9
+    pitch: {x: 0.98, y: 1.02}
+    minVolumeFraction: 0.92
+  codexSeconds: 1.1
+  other:
+    clips:
+    - {fileID: 8300000, guid: f7f5e2fe262dea544b41fbba9cdda9d8, type: 3}
+    volume: 0.9
+    pitch: {x: 0.98, y: 1.02}
+    minVolumeFraction: 0.92
+  otherSeconds: 0.6
+  cardSprite: {fileID: 0}
+  coinSprite: {fileID: 0}
+  bagSprite: {fileID: 0}
+  gemSprite: {fileID: 0}
+  heading: Spoils of Battle
+  tapToReveal: Tap to reveal
+  tapToContinue: Tap to continue
+  tapForSummary: Tap to see your spoils

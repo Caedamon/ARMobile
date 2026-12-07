@@ -39,6 +39,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -9113387739040568951, guid: 04707233dbf3e014fb9b8b44f5610c83, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 9a98a62a279c1814aae377562a7bf3bb, type: 2}
+    - target: {fileID: -9113387739040568951, guid: 04707233dbf3e014fb9b8b44f5610c83, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 9a98a62a279c1814aae377562a7bf3bb, type: 2}
     - target: {fileID: -8679921383154817045, guid: 04707233dbf3e014fb9b8b44f5610c83, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.1
@@ -95,6 +103,18 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: -7419544617999970819, guid: 04707233dbf3e014fb9b8b44f5610c83, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 5230c04e5be8d164da9b11e479a94351, type: 2}
+    - target: {fileID: -6219318628718271211, guid: 04707233dbf3e014fb9b8b44f5610c83, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: f7451f2aebcd28741b951b2122ca5374, type: 2}
+    - target: {fileID: -4328419668853646790, guid: 04707233dbf3e014fb9b8b44f5610c83, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 4505e060d9646c94a9ec49833c71ed5b, type: 2}
     - target: {fileID: 919132149155446097, guid: 04707233dbf3e014fb9b8b44f5610c83, type: 3}
       propertyPath: m_Name
       value: Robot_One
@@ -107,6 +127,14 @@ PrefabInstance:
       propertyPath: m_TagString
       value: Enemy
       objectReference: {fileID: 0}
+    - target: {fileID: 2791780965144568938, guid: 04707233dbf3e014fb9b8b44f5610c83, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 03b382c704dd0a84eab910619b1c5cb9, type: 2}
+    - target: {fileID: 3890639649956614716, guid: 04707233dbf3e014fb9b8b44f5610c83, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: f089a0ea938ae2f429424275469ae1d3, type: 2}
     - target: {fileID: 5866666021909216657, guid: 04707233dbf3e014fb9b8b44f5610c83, type: 3}
       propertyPath: m_Controller
       value: 
@@ -437,6 +465,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Weaponary.WeaponHolder
   rightSocketName: handslot.r
   leftSocketName: handslot.l
+  fitShieldsToBigHands: 1
+  mediumSocketDistance: 0.1116
+  largeShieldExtraScale: 1
   lightAttackOriginalClip: Melee_Unarmed_Punch
 --- !u!114 &1501942433525198140
 MonoBehaviour:
@@ -453,6 +484,8 @@ MonoBehaviour:
   hasPreferredClass: 0
   preferredClass: 1
   preferredBonus: 2
+  isLarge: 0
+  isBoss: 0
   searchRadius: 5
   engageDistance: 0.25
   raceMargin: 0.8

@@ -17,6 +17,14 @@ namespace Economy
         {
             public int gold;
             public readonly List<string> lines = new List<string>();
+            public readonly List<Drop> items = new List<Drop>();     // what was found, for the reward cards (already in the inventory)
+        }
+
+        /// <summary>One item that dropped.</summary>
+        public struct Drop
+        {
+            public ShopItemDefinition item;
+            public ItemQuality quality;
         }
 
         struct Candidate
@@ -45,6 +53,7 @@ namespace Economy
                     if (PickItem(cfg, rng, out c) && Inventory.AddNoCommit(c.item, c.quality))
                     {
                         changedInventory = true;
+                        result.items.Add(new Drop { item = c.item, quality = c.quality });
                         result.lines.Add("Found:  " + c.item.FullName(c.quality));          // "Scroll of Shielding (Magical)", or just "Tome of Might" for an item with one quality
                     }
                 }

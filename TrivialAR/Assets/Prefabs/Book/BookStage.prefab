@@ -319,6 +319,8 @@ MonoBehaviour:
   heroTabColor: {r: 0.72, g: 0.6, b: 0.14, a: 1}
   armouryName: Armoury
   codexName: Codex
+  rosterName: Roster
+  rosterTabColor: {r: 0.62, g: 0.32, b: 0.1, a: 1}
   codexLibrary: {fileID: 11400000, guid: 02416cd270e9c1042aaacf2250959a24, type: 2}
   codexCatalog: {fileID: 11400000, guid: 465c9f0bf265ddc47993213ff0f21ce0, type: 2}
   codexPortraitSize: 384
@@ -360,7 +362,6 @@ MonoBehaviour:
   flipPagesVertically: 0
   flipPagesHorizontally: 0
   settleFrames: 1
-  maxFallenPages: 12
   openSeconds: 1.2
   closeSeconds: 1
   turnSeconds: 0.6
@@ -377,6 +378,41 @@ MonoBehaviour:
   openSoundOffset: -0.06
   closeSoundOffset: -0.06
   pageTurnSoundDelay: 0
+  openSounds:
+    clips:
+    - {fileID: 8300000, guid: e9917ae9cae3e134884cca8556979931, type: 3}
+    - {fileID: 8300000, guid: 4070e5dda15938f47bc7d66af683436e, type: 3}
+    - {fileID: 8300000, guid: 817ebf3c6c6ec484e83dd9f2a02163f7, type: 3}
+    - {fileID: 8300000, guid: 906ee9c802ddc4f4caa4d7fe78da76d6, type: 3}
+    volume: 1
+  closeSounds:
+    clips:
+    - {fileID: 8300000, guid: 69380dfc964d48a48ad043bfb66b1504, type: 3}
+    - {fileID: 8300000, guid: fbda29ee61bb5544d88b3eb4f0180965, type: 3}
+    - {fileID: 8300000, guid: 22c866770eb87044385dfb8b300694b1, type: 3}
+    - {fileID: 8300000, guid: c87ad40da282f1841bad5cac42c26d47, type: 3}
+    - {fileID: 8300000, guid: 917dae549b031ad4f959d8c6e01c7bcc, type: 3}
+    - {fileID: 8300000, guid: bcc224a181ce4624289f0e10f6287a58, type: 3}
+    volume: 1
+  pageTurnSounds:
+    clips:
+    - {fileID: 8300000, guid: 664f40de928522744978f4f19a473fdc, type: 3}
+    - {fileID: 8300000, guid: 630fff4eb55a16f468d76a888bb9f06b, type: 3}
+    - {fileID: 8300000, guid: 3abf6ed4b53d2584390d0efa96da9929, type: 3}
+    - {fileID: 8300000, guid: 142fb6f24a7cb554ea599b88272a5f81, type: 3}
+    - {fileID: 8300000, guid: ada562f6ff8460848864f849b636f1b4, type: 3}
+    - {fileID: 8300000, guid: c2fa1231f32cfa645b6f43af33dc8f3c, type: 3}
+    - {fileID: 8300000, guid: 4d65be1e918b3e94bb0eb22253237770, type: 3}
+    - {fileID: 8300000, guid: 9417d0813b9fcc14a9a09b60579110b7, type: 3}
+    - {fileID: 8300000, guid: e42dccd44a549664b90aa151f12d9f56, type: 3}
+    volume: 1
+  soundPitchRange: {x: 0.95, y: 1.05}
+  soundVolumeRange: {x: 0.9, y: 1}
+  bookSpatialBlend: 1
+  soundFullVolumeDistance: 1.5
+  soundMaxDistance: 15
+  pageTurnVoices: 2
+  pageTurnMinGap: 0.1
   worldTabs: 1
   tabColors:
   - {r: 0.55, g: 0.16, b: 0.16, a: 1}

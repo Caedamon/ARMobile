@@ -95,6 +95,30 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: -8245797010387634538, guid: e44c7c3d5e6ea5f40baee7bf4ca2b853, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 00d1e9d189606cb4580a529e2c6d35fe, type: 2}
+    - target: {fileID: -4682055171558298789, guid: e44c7c3d5e6ea5f40baee7bf4ca2b853, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: f368c3b25b726a141b2488c77389b5ad, type: 2}
+    - target: {fileID: -3704122670239639365, guid: e44c7c3d5e6ea5f40baee7bf4ca2b853, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: c2615e212f0051946982edb0b2057402, type: 2}
+    - target: {fileID: -3284951349164997476, guid: e44c7c3d5e6ea5f40baee7bf4ca2b853, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2442f2bd57547444e8873f6a81dae255, type: 2}
+    - target: {fileID: -2019561667449856967, guid: e44c7c3d5e6ea5f40baee7bf4ca2b853, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8ad3fcdf2ec9a574c8889f48272a776d, type: 2}
+    - target: {fileID: -1390989414950888931, guid: e44c7c3d5e6ea5f40baee7bf4ca2b853, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 7dbaf7724e79b8f47aacab2ec31caac0, type: 2}
     - target: {fileID: 919132149155446097, guid: e44c7c3d5e6ea5f40baee7bf4ca2b853, type: 3}
       propertyPath: m_Name
       value: Skeleton_Warrior
@@ -115,6 +139,22 @@ PrefabInstance:
       propertyPath: m_ApplyRootMotion
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7656125411362483174, guid: e44c7c3d5e6ea5f40baee7bf4ca2b853, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 518ddb0cb734ec64b97b601c12ad20a2, type: 2}
+    - target: {fileID: 7746471577276131153, guid: e44c7c3d5e6ea5f40baee7bf4ca2b853, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 7c235ce2e861ae34d9400d26caadce2f, type: 2}
+    - target: {fileID: 8326658089755223954, guid: e44c7c3d5e6ea5f40baee7bf4ca2b853, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 1d35a08e76872d348b963f1503e0417c, type: 2}
+    - target: {fileID: 8632919179428785547, guid: e44c7c3d5e6ea5f40baee7bf4ca2b853, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 5a6c0f2a92cd9cd4ebb25d045fdb4552, type: 2}
     m_RemovedComponents:
     - {fileID: 2223639932434330405, guid: e44c7c3d5e6ea5f40baee7bf4ca2b853, type: 3}
     m_RemovedGameObjects: []
@@ -437,6 +477,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Weaponary.WeaponHolder
   rightSocketName: handslot.r
   leftSocketName: handslot.l
+  fitShieldsToBigHands: 1
+  mediumSocketDistance: 0.1116
+  largeShieldExtraScale: 1
   lightAttackOriginalClip: Melee_Unarmed_Punch
 --- !u!114 &1238237559993567617
 MonoBehaviour:
@@ -453,6 +496,8 @@ MonoBehaviour:
   hasPreferredClass: 0
   preferredClass: 1
   preferredBonus: 2
+  isLarge: 0
+  isBoss: 0
   searchRadius: 5
   engageDistance: 0.25
   raceMargin: 0.8

@@ -134,6 +134,7 @@ namespace Game
         [SerializeField] bool newGameResetsCodex = true;
         CodexProgress _codex;
         readonly List<string> _codexNews = new List<string>();       // archetypes discovered during the fight in progress
+        readonly List<ArchetypeDefinition> _codexMet = new List<ArchetypeDefinition>();   // the same archetypes, for the reward cards
         readonly List<string> _fightFoeModels = new List<string>();  // the model ids of the opponents of the fight in progress
         float _fightStarted;
         bool _resultToHub;
@@ -351,7 +352,11 @@ namespace Game
             _roster.ShowCandidates(_candidates);
             _showingRosterHeroes = false;
             var waiting = WaitingHeroes();
-            _roster.ShowRosterCamp(waiting);   // the roster heroes pass the time around the edge
+            // the roster heroes pass the time around the edge; while recruiting the active hero is off duty too and joins them
+            var campers = new List<FighterData>(waiting);
+            if (recruiting && FighterSession.PlayerFighter != null && !campers.Contains(FighterSession.PlayerFighter))
+                campers.Insert(0, FighterSession.PlayerFighter);
+            _roster.ShowRosterCamp(campers);
             _ui.ShowRoster();
             _ui.SetRecruitMode(recruiting);
             _ui.SetRosterToggle(false, waiting.Count);
@@ -442,6 +447,7 @@ namespace Game
             SaveSystem.Save(_save);
 
             if (debugLogs) Debug.Log("[Game] Picked: " + chosen.Summary());
+            Sounds.heroRecruit.Play();
             EnterHub();
         }
 
@@ -742,6 +748,7 @@ namespace Game
             _save.fighter = f;
             SaveSystem.Save(_save);
 
+            Sounds.talentUnlock.Play();
             _book.UpdateTalent(BuildTalentModel());
             _book.UpdateHero(BuildHeroModel());   // the Hero page shows the talent points left
             if (debugLogs) Debug.Log("[Game] Bought " + chosen.skill.Id + ". Talent points left: " + f.talentPoints);
@@ -1004,6 +1011,7 @@ namespace Game
 
                 _introPlaying = true;
                 SetHud(false);
+                Sounds.bossIntroNormal.Play();   // every boss is "Normal" until bosses have a difficulty (then: bossIntroHard / bossIntroEpic)
                 intro.Begin(_arena, boss, () =>
                 {
                     _introPlaying = false;
@@ -1157,6 +1165,7 @@ namespace Game
             var fighter = FighterSession.PlayerFighter;
             if (_save == null) _save = new SaveData();
             fighter.fights++;
+            RewardsBegin(fighter);                           // the reward reveal collects what this fight gives (GameController.Rewards.cs)
             ShopOnFightEnd(fighter, playerWon, heroFell);   // scroll effects come off; the fight pays Gold (_goldLine)
 
             if (_mode == FightMode.Duel)
@@ -1177,7 +1186,7 @@ namespace Game
 
                 ShowFighterStage(fighter);
                 _resultToHub = true;
-                _ui.ShowResult("DEFEATED", new Color(1f, 0.6f, 0.25f),
+                ShowResultAfterRewards(Sounds.defeatSurvived, "DEFEATED", new Color(1f, 0.6f, 0.25f),
                                fighter.displayName + " fell in battle,\nbut the team won the day!\n\nThe schedule starts over from fight 1.\n" + fighter.displayName + " keeps everything earned so far." + CodexNewsSuffix() + GoldSuffix(),
                                "Continue");
             }
@@ -1192,7 +1201,9 @@ namespace Game
                 int xp = _card != null
                     ? RewardForCard(_card, fighter, true)
                     : RewardFor(_mode, fighter, _lastEnemy != null ? _lastEnemy : fighter, true);
+                int rewardLevelBefore = fighter.level, rewardXpBefore = fighter.xp;
                 var up = ProgressionRules.AddXp(fighter, xp, _rng);
+                RewardXp(fighter, up, rewardLevelBefore, rewardXpBefore);
 
                 string title = "VICTORY";
                 string headline = _mode == FightMode.Group ? fighter.displayName + "'s team wins!" : null;
@@ -1225,14 +1236,15 @@ namespace Game
 
                 ShowFighterStage(fighter);
                 _resultToHub = true;
-                _ui.ShowResult(title, new Color(1f, 0.82f, 0.25f), BuildVictoryText(fighter, up, _profBefore, headline, extra), "Continue");
+                ShowResultAfterRewards(_mode == FightMode.Boss ? Sounds.bossVictory : Sounds.victory,   // Epic bosses (epicBossVictory) once bosses have a difficulty
+                               title, new Color(1f, 0.82f, 0.25f), BuildVictoryText(fighter, up, _profBefore, headline, extra), "Continue");
             }
             else if (Random.value < ProgressionRules.DefeatSurvivalChance)
             {
                 fighter.streak = 0;
                 ShowFighterStage(fighter);
                 _resultToHub = true;
-                _ui.ShowResult("DEFEATED", new Color(1f, 0.6f, 0.25f),
+                ShowResultAfterRewards(Sounds.defeatSurvived, "DEFEATED", new Color(1f, 0.6f, 0.25f),
                                fighter.displayName + " was left for dead...\nbut survived!" + CodexNewsSuffix() + GoldSuffix(), "Continue");
             }
             else
@@ -1242,6 +1254,8 @@ namespace Game
                 FighterSession.PlayerFighter = null;
                 if (_save.fallen == null) _save.fallen = new List<FallenFighter>();
                 _save.fallen.Add(FallenFighter.Record(catalog, fallen, _lastEnemy, _mode));   // the two graveyard pages of the Book (how they died, against whom, their legacy)
+                Sounds.heroDeath.Play();                                              // the death cue (never with the defeat cue)...
+                Sounds.mementoMoriInscription.Play(Mathf.Max(0f, Sounds.inscriptionDelay));   // ...then the name is cut into the Hall of the Fallen
                 _save.hasFighter = false;
                 _save.fighter = new FighterData();
                 _save.run = new RunState();   // the schedule ends with the hero
@@ -1273,7 +1287,9 @@ namespace Game
 
             int xp = RewardFor(FightMode.Duel, fighter, _lastEnemy != null ? _lastEnemy : fighter, playerWon);
             if (playerWon) { fighter.wins++; _save.totalWins++; }
+            int rewardLevelBefore = fighter.level, rewardXpBefore = fighter.xp;
             var up = ProgressionRules.AddXp(fighter, xp, _rng);
+            RewardXp(fighter, up, rewardLevelBefore, rewardXpBefore);
             AdvanceRun(fighter);   // a finished duel counts as a schedule fight, won or lost
             string runLine = RunProgressLine();
             runLine = JoinLines(runLine, playerWon ? CodexOnVictory(fighter) : CodexNewsOnly());
@@ -1286,9 +1302,9 @@ namespace Game
             ShowFighterStage(fighter);
             _resultToHub = true;
             if (playerWon)
-                _ui.ShowResult("DUEL WON", new Color(1f, 0.82f, 0.25f), BuildVictoryText(fighter, up, _profBefore, fighter.displayName + " wins the duel!", runLine), "Continue");
+                ShowResultAfterRewards(Sounds.victory, "DUEL WON", new Color(1f, 0.82f, 0.25f), BuildVictoryText(fighter, up, _profBefore, fighter.displayName + " wins the duel!", runLine), "Continue");
             else
-                _ui.ShowResult("DUEL LOST", new Color(1f, 0.6f, 0.25f),
+                ShowResultAfterRewards(Sounds.defeatSurvived, "DUEL LOST", new Color(1f, 0.6f, 0.25f),
                                BuildVictoryText(fighter, up, _profBefore, fighter.displayName + " yields, and nobody is hurt.\nYou still learn from it.", runLine), "Continue");
         }
 
@@ -1339,6 +1355,7 @@ namespace Game
         void CodexOnFightStart()
         {
             _codexNews.Clear();
+            _codexMet.Clear();
             _fightFoeModels.Clear();
             var lib = CodexLib;
             if (lib == null || _arena == null) return;
@@ -1358,7 +1375,7 @@ namespace Game
         {
             if (!CodexRewards.RecordEncounter(Codex, lib, modelId)) return;
             var a = lib.Find(modelId);
-            if (a != null) _codexNews.Add("New in the Codex: " + a.displayName);
+            if (a != null) { _codexNews.Add("New in the Codex: " + a.displayName); _codexMet.Add(a); }
         }
 
         // A battle was won: roll the rewards, save, and return the lines for the result screen (null = nothing to say).
@@ -1370,10 +1387,12 @@ namespace Game
             CodexStore.Save(Codex);
 
             var lines = new List<string>(_codexNews);
+            RewardCodexMet();
             foreach (var g in gains)
             {
                 string d = g.Describe();
                 if (!string.IsNullOrEmpty(d)) lines.Add(d);
+                RewardCodex(g);
             }
             _codexNews.Clear();
             return lines.Count > 0 ? string.Join("\n", lines) : null;
@@ -1383,6 +1402,7 @@ namespace Game
         {
             if (_codexNews.Count == 0) return null;
             string s = string.Join("\n", _codexNews);
+            RewardCodexMet();
             _codexNews.Clear();
             return s;
         }
@@ -1420,6 +1440,7 @@ namespace Game
         void OnResultContinue()
         {
             if (_state != GameState.Result) return;
+            if (RewardRevealPlaying) return;   // the reward cards are still being shown
             if (_resultToHub) EnterHub();
             else EnterRoster();
         }

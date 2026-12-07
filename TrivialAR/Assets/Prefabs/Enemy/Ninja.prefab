@@ -95,6 +95,26 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: -6715788842103958680, guid: 7774348e2869e2f438d717fb29248816, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 723e57777f9bf404d8f90521082ea6fe, type: 2}
+    - target: {fileID: -6247184071885128300, guid: 7774348e2869e2f438d717fb29248816, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: e80fd41322de49d4da8fa4052e6dabb1, type: 2}
+    - target: {fileID: -4531918591152389816, guid: 7774348e2869e2f438d717fb29248816, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3c95d16745003b2448a7b1ded4301ada, type: 2}
+    - target: {fileID: -453313702392614122, guid: 7774348e2869e2f438d717fb29248816, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 63e09566ea2f1a84b99708f914a04a8b, type: 2}
+    - target: {fileID: 241837494265950269, guid: 7774348e2869e2f438d717fb29248816, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3eb0e4badd69a34468bffd5b2139bfaf, type: 2}
     - target: {fileID: 919132149155446097, guid: 7774348e2869e2f438d717fb29248816, type: 3}
       propertyPath: m_Name
       value: Ninja
@@ -107,6 +127,10 @@ PrefabInstance:
       propertyPath: m_TagString
       value: Enemy
       objectReference: {fileID: 0}
+    - target: {fileID: 3789842233621246794, guid: 7774348e2869e2f438d717fb29248816, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: a5d86b3fbbd2dcc4dbbc09bf8bc09738, type: 2}
     - target: {fileID: 5866666021909216657, guid: 7774348e2869e2f438d717fb29248816, type: 3}
       propertyPath: m_Controller
       value: 
@@ -115,6 +139,14 @@ PrefabInstance:
       propertyPath: m_ApplyRootMotion
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7906869491563246420, guid: 7774348e2869e2f438d717fb29248816, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2bb2ce8c0bb334641a012ac8e92da9cb, type: 2}
+    - target: {fileID: 8422089881429042483, guid: 7774348e2869e2f438d717fb29248816, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 9a3b1f5f127e4b0449ecb46ecb5973b1, type: 2}
     m_RemovedComponents:
     - {fileID: 2223639932434330405, guid: 7774348e2869e2f438d717fb29248816, type: 3}
     m_RemovedGameObjects: []
@@ -437,6 +469,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Weaponary.WeaponHolder
   rightSocketName: handslot.r
   leftSocketName: handslot.l
+  fitShieldsToBigHands: 1
+  mediumSocketDistance: 0.1116
+  largeShieldExtraScale: 1
   lightAttackOriginalClip: Melee_Unarmed_Punch
 --- !u!114 &226705396609302589
 MonoBehaviour:
@@ -453,6 +488,8 @@ MonoBehaviour:
   hasPreferredClass: 0
   preferredClass: 1
   preferredBonus: 2
+  isLarge: 0
+  isBoss: 0
   searchRadius: 5
   engageDistance: 0.25
   raceMargin: 0.8

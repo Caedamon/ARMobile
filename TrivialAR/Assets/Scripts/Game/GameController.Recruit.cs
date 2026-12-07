@@ -76,6 +76,7 @@ namespace Game
             if (_save.reserve == null) _save.reserve = new List<FighterData>();
             _save.reserve.Add(chosen);
             SaveSystem.Save(_save);
+            Sounds.heroRecruit.Play();
 
             var lib = CodexLib;   // a recruited archetype is a discovered one
             if (lib != null && CodexRewards.Recruit(Codex, lib, chosen.modelId)) CodexStore.Save(Codex);

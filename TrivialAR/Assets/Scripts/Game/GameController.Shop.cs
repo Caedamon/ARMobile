@@ -223,6 +223,7 @@ namespace Game
             {
                 Wallet.Add(gold, "fight");
                 _goldLine = "+" + gold.ToString("N0") + " Gold";
+                RewardGold(gold, false);                          // a card for the reward reveal (GameController.Rewards.cs); already paid above
             }
 
             // drops: one roll of each per defeated opponent (a scroll or tome, a purse of Gold), only for a won fight
@@ -230,6 +231,7 @@ namespace Game
             {
                 var loot = LootDrops.Roll(hero, FightFoes(), _rng);
                 if (loot.lines.Count > 0) _goldLine = JoinLines(_goldLine, string.Join("\n", loot.lines));
+                RewardLoot(loot);
             }
         }
 
@@ -446,6 +448,7 @@ namespace Game
             _save.fighter = hero;
             if (current == null) _save.run = new RunState();      // a new start after a death (as before); a swap at the hub keeps the schedule
             SaveSystem.Save(_save);
+            Sounds.heroResurrection.Play();   // the actual resurrection (not buying the scroll)
             if (debugLogs) Debug.Log("[Game] Resurrected: " + hero.Summary() + (current != null ? "  (" + current.displayName + " is now inactive)" : ""));
             MerchantTalk.NoteHeroResurrected();
             EnterHub();

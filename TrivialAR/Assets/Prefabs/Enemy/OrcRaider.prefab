@@ -95,6 +95,10 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: -8518855072486473780, guid: 1d49890eef7776142ae1769080b45bc7, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 11a04f2fb6e7b044cae49030f93bad20, type: 2}
     - target: {fileID: -8347373660583311354, guid: 1d49890eef7776142ae1769080b45bc7, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -103,6 +107,22 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -2441776533969030113, guid: 1d49890eef7776142ae1769080b45bc7, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 11a04f2fb6e7b044cae49030f93bad20, type: 2}
+    - target: {fileID: -2059418598319307277, guid: 1d49890eef7776142ae1769080b45bc7, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 11a04f2fb6e7b044cae49030f93bad20, type: 2}
+    - target: {fileID: -1859997863958530949, guid: 1d49890eef7776142ae1769080b45bc7, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 11a04f2fb6e7b044cae49030f93bad20, type: 2}
+    - target: {fileID: -743770236766760853, guid: 1d49890eef7776142ae1769080b45bc7, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 11a04f2fb6e7b044cae49030f93bad20, type: 2}
     - target: {fileID: 919132149155446097, guid: 1d49890eef7776142ae1769080b45bc7, type: 3}
       propertyPath: m_Name
       value: OrcRaider
@@ -115,6 +135,10 @@ PrefabInstance:
       propertyPath: m_TagString
       value: Enemy
       objectReference: {fileID: 0}
+    - target: {fileID: 2269264356482608355, guid: 1d49890eef7776142ae1769080b45bc7, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 11a04f2fb6e7b044cae49030f93bad20, type: 2}
     - target: {fileID: 5866666021909216657, guid: 1d49890eef7776142ae1769080b45bc7, type: 3}
       propertyPath: m_Controller
       value: 
@@ -445,6 +469,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Weaponary.WeaponHolder
   rightSocketName: handslot.r
   leftSocketName: handslot.l
+  fitShieldsToBigHands: 1
+  mediumSocketDistance: 0.1116
+  largeShieldExtraScale: 1
   lightAttackOriginalClip: Melee_Unarmed_Punch
 --- !u!114 &980010154311398903
 MonoBehaviour:
@@ -461,6 +488,8 @@ MonoBehaviour:
   hasPreferredClass: 0
   preferredClass: 1
   preferredBonus: 2
+  isLarge: 0
+  isBoss: 0
   searchRadius: 5
   engageDistance: 0.25
   raceMargin: 0.8

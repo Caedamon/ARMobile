@@ -176,6 +176,32 @@ namespace Game
         [Tooltip("Delay after a page starts turning. The swoosh in the clip builds up for about half a second, so 0 lands it late in the turn.")]
         [SerializeField] float pageTurnSoundDelay = 0f;
 
+        [Header("Sound sets (filled by Tools > Kaiju > Book > Set Up Book Sounds; add more clips freely)")]
+        [Tooltip("A random one plays when the book opens. Empty = Open Sound above.")]
+        [SerializeField] BookSoundSet openSounds = new BookSoundSet();
+        [Tooltip("A random one plays when the book closes. Empty = Close Sound above.")]
+        [SerializeField] BookSoundSet closeSounds = new BookSoundSet();
+        [Tooltip("A random one plays for every sheet that turns (buttons, drags, bookmarks). Empty = Page Turn Sound above.")]
+        [SerializeField] BookSoundSet pageTurnSounds = new BookSoundSet();
+
+        [Header("Sound variation (picked fresh for every sound, never added up)")]
+        [Tooltip("Random pitch between these two. 1 = unchanged.")]
+        [SerializeField] Vector2 soundPitchRange = new Vector2(0.95f, 1.05f);
+        [Tooltip("Random share of the set's volume between these two. 1 = the full volume.")]
+        [SerializeField] Vector2 soundVolumeRange = new Vector2(0.9f, 1f);
+
+        [Header("Sound from the book")]
+        [Tooltip("1 = the sound comes from the book on the table (from its side as you move round it). 0 = plain 2D screen sound.")]
+        [SerializeField, Range(0f, 1f)] float bookSpatialBlend = 1f;
+        [Tooltip("Metres. Closer than this the book is heard at full volume (reading distance is well inside it).")]
+        [SerializeField] float soundFullVolumeDistance = 1.5f;
+        [Tooltip("Metres. Past this the book gets no quieter.")]
+        [SerializeField] float soundMaxDistance = 15f;
+        [Tooltip("At most this many page turn sounds at once. More are skipped (fast flicking, bookmark jumps).")]
+        [SerializeField, Range(1, 4)] int pageTurnVoices = 2;
+        [Tooltip("Seconds. A page turn sound closer than this to the last one is skipped.")]
+        [SerializeField] float pageTurnMinGap = 0.1f;
+
         [Header("Side tabs (bookmarks)")]
         [Tooltip("Bookmarks on the edge of the open book, one under the other: Hero, Index, Arena Rules, Stats, Armoury, Codex, Roster, Memento Mori. Each belongs to the first page of its section: on the left edge once you have turned to or past that page, on the right edge before. They turn over with the page. Tap one to go there. Untick to use the buttons under the book instead.")]
         [SerializeField] bool worldTabs = true;
@@ -240,13 +266,14 @@ namespace Game
         public void Open(FighterData current, List<FallenFighter> fallen)
         {
             _previewQuality = WeaponQuality.Normal;      // the Armoury starts on Normal each time the book is opened
+            openSounds.Preload(); closeSounds.Preload(); pageTurnSounds.Preload();
             StartCoroutine(OpenRoutine(current, fallen));
         }
 
         public void TurnForward()
         {
             if (!CanTurnForward) return;
-            PlayAt(pageTurnSound, pageTurnSoundDelay, pageTurnVolume);
+            _sheetSoundBudget = -1;   // the page turn sound is played by OnSheetTurn, when the sheet really starts to move
             _turnDur = turnSeconds;
             book.TurnForward(turnSeconds, onCompleted: (a, b, c) => Raise(PageChanged), onPageTurnStart: OnSheetTurn);
             Raise(PageChanged);
@@ -255,7 +282,7 @@ namespace Game
         public void TurnBackward()
         {
             if (!CanTurnBack) return;
-            PlayAt(pageTurnSound, pageTurnSoundDelay, pageTurnVolume);
+            _sheetSoundBudget = -1;
             _turnDur = turnSeconds;
             book.TurnBackward(turnSeconds, onCompleted: (a, b, c) => Raise(PageChanged), onPageTurnStart: OnSheetTurn);
             Raise(PageChanged);
@@ -284,8 +311,11 @@ namespace Game
             if (away < 2) { book.SetPageNumber(page); Raise(PageChanged); return; }   // already looking at it
 
             float seconds = Mathf.Clamp(away * 0.05f, 0.6f, 1.6f);
-            if (pagesFlippingSound != null && away >= manyPages) PlayFlipping(seconds);   // many pages at once: the 'flipping' sound
-            else PlayAt(pageTurnSound, pageTurnSoundDelay, pageTurnVolume);
+            // every sheet that turns plays a page turn (OnSheetTurn, limited so they do not pile up). Many pages at once: the 'flipping'
+            // sound as well, with only the first sheet's page turn on top of it.
+            bool riffle = pagesFlippingSound != null && away >= manyPages;
+            _sheetSoundBudget = riffle ? 1 : -1;
+            if (riffle) PlayFlipping(seconds);
             int sheets = Mathf.Max(1, away / 2);
             _turnDur = seconds / (((sheets - 1f) / Mathf.Max(1, book.MaxPagesTurningCount)) + 1f);   // how long ONE sheet takes (same formula as the book)
             book.TurnToPage(page, BookComponent.PageTurnTimeTypeEnum.TotalTurnTime, seconds, onCompleted: (a, b, c) => Raise(PageChanged), onPageTurnStart: OnSheetTurn);
@@ -351,7 +381,7 @@ namespace Game
 
             // 4. open
             bool done = false;
-            PlayAt(openSound, openSeconds + openSoundOffset, 1f);   // the thud lands when the book touches the table
+            PlaySfx(BookSfx.Open, openSeconds + openSoundOffset);   // the thud lands when the book touches the table
             book.SetState(BookComponent.StateEnum.OpenMiddle, openSeconds, (a, b, c) => done = true);
             float timeout = Time.unscaledTime + openSeconds + 2f;
             while (!done && Time.unscaledTime < timeout) yield return null;
@@ -1400,12 +1430,10 @@ namespace Game
         // Plays the clip for as long as the pages are turning and fades it out at the end (the clip is 3.85 s, the turn is 0.6 - 1.6 s).
         IEnumerator FlippingRoutine(float seconds)
         {
-            if (_flipSource == null)
-            {
-                _flipSource = gameObject.AddComponent<AudioSource>();
-                _flipSource.playOnAwake = false;
-                _flipSource.spatialBlend = 0f;
-            }
+            if (_flipSource == null) _flipSource = NewBookVoice("Book Sound (flipping)");
+            SetUpBookVoice(_flipSource);
+            _flipSource.transform.position = SoundPoint();
+            _flipSource.pitch = 1f;
             float volume = soundVolume * pagesFlippingVolume * GameAudio.EffectsGain;
             float start = Mathf.Clamp(pagesFlippingStart, 0f, Mathf.Max(0f, pagesFlippingSound.length - 0.5f));
             _flipSource.clip = pagesFlippingSound;
@@ -1607,6 +1635,11 @@ namespace Game
         // Called by the book when a sheet starts turning. The sheet whose back is the first page of a section carries that section's bookmark with it.
         void OnSheetTurn(Page page, int pageNumberFront, int pageNumberBack, int pageNumberFirstVisible, int pageNumberLastVisible, Page.TurnDirectionEnum direction)
         {
+            if (_sheetSoundBudget != 0)
+            {
+                PlaySfx(BookSfx.PageTurn, pageTurnSoundDelay);
+                if (_sheetSoundBudget > 0) _sheetSoundBudget--;
+            }
             if (_tabRoot == null) return;
             bool forward = direction == Page.TurnDirectionEnum.TurnForward;
             for (int i = 0; i < SectionCount; i++)
@@ -1922,7 +1955,7 @@ namespace Game
             bool towards = _dragForward ? _velX < 0f : _velX > 0f;
             bool reverse = t < 0.5f;
             if (Mathf.Abs(_velX) > flick) reverse = !towards;   // a quick flick decides, whatever the position
-            if (!reverse) PlayAt(pageTurnSound, pageTurnSoundDelay, pageTurnVolume);
+            if (!reverse) PlaySfx(BookSfx.PageTurn, pageTurnSoundDelay);
             if (debugLogs) Debug.Log("[Book] drag released at " + t.ToString("0.00") + ", speed " + _velX.ToString("0") + " px/s: " + (reverse ? "falls back" : "turns"));
 
             // the bookmarks on the sheet go the rest of the way (or back) with it
@@ -1962,7 +1995,7 @@ namespace Game
             IsOpen = false;
             if (book != null && book.CurrentState != BookComponent.StateEnum.ClosedFront)
             {
-                PlayAt(closeSound, closeSeconds + closeSoundOffset, 1f);
+                PlaySfx(BookSfx.Close, closeSeconds + closeSoundOffset);
                 bool finished = false;
                 book.SetState(BookComponent.StateEnum.ClosedFront, closeSeconds, (a, b, c) => finished = true, true);
                 float timeout = Time.unscaledTime + closeSeconds + 1.5f;
@@ -1991,41 +2024,134 @@ namespace Game
         public void Dismiss()
         {
             if (pivot != null) pivot.gameObject.SetActive(false);
-            float tail = closeSound != null ? closeSound.length + 0.2f : 0f;
+            float longest = Mathf.Max(closeSounds.LongestSeconds, closeSound != null ? closeSound.length : 0f);
+            float tail = longest > 0f ? longest / Mathf.Max(0.5f, soundPitchRange.x) + 0.2f : 0f;
             Destroy(gameObject, tail);
         }
 
-        void PlayAt(AudioClip clip, float delaySeconds, float volumeScale)
+        // ------------------------------------------------------------------ book sounds
+        // Open, close and page turns: a random clip from its set (never the same twice in a row), a fresh small change of pitch and volume
+        // each time, played from where the book lies on the table. Each sound has its own AudioSource ("voice"), so the pitch of one
+        // never changes another, and nothing is added up between plays. The voices are children of this object, not of the book pivot,
+        // so hiding the book (Dismiss) does not cut the close thud off.
+        enum BookSfx { Open, Close, PageTurn }
+
+        const int BookVoiceCount = 4;
+        AudioSource[] _bookVoices;
+        float[] _bookVoiceBusyUntil;
+        BookSfx[] _bookVoiceKind;
+        float _lastPageTurnSoundAt = -10f;
+        int _sheetSoundBudget = -1;   // page turn sounds left for the sheets of the current turn; -1 = one for every sheet
+
+        void PlaySfx(BookSfx kind, float delaySeconds)
         {
-            if (clip == null) return;
-            if (debugLogs) Debug.Log("[Book] sound '" + clip.name + "' in " + Mathf.Max(0f, delaySeconds).ToString("0.00") + "s");
-            if (delaySeconds <= 0.01f) { Play(clip, volumeScale); return; }
-            StartCoroutine(PlayAfter(clip, delaySeconds, volumeScale));
+            if (debugLogs) Debug.Log("[Book] sound " + kind + " in " + Mathf.Max(0f, delaySeconds).ToString("0.00") + "s");
+            if (delaySeconds <= 0.01f) { PlaySfxNow(kind); return; }
+            StartCoroutine(PlaySfxAfter(kind, delaySeconds));
         }
 
-        IEnumerator PlayAfter(AudioClip clip, float delaySeconds, float volumeScale)
+        IEnumerator PlaySfxAfter(BookSfx kind, float delaySeconds)
         {
             float t = 0f;
             while (t < delaySeconds) { t += Time.unscaledDeltaTime; yield return null; }
-            Play(clip, volumeScale);
+            PlaySfxNow(kind);
         }
 
-        void Play(AudioClip clip, float volumeScale)
+        void PlaySfxNow(BookSfx kind)
         {
-            if (clip == null) return;
-            if (audioSource == null)
+            BookSoundSet set; AudioClip single; float singleScale;
+            switch (kind)
             {
-                audioSource = GetComponent<AudioSource>();
-                if (audioSource == null)
-                {
-                    audioSource = gameObject.AddComponent<AudioSource>();
-                    audioSource.playOnAwake = false;
-                    audioSource.spatialBlend = 0f;   // plain 2D sound
-                }
+                case BookSfx.Open: set = openSounds; single = openSound; singleScale = 1f; break;
+                case BookSfx.Close: set = closeSounds; single = closeSound; singleScale = 1f; break;
+                default: set = pageTurnSounds; single = pageTurnSound; singleScale = pageTurnVolume; break;
             }
-            float v = soundVolume * volumeScale * GameAudio.EffectsGain;   // the Effects slider in Settings
+
+            float now = Time.unscaledTime;
+            EnsureBookVoices();
+            if (kind == BookSfx.PageTurn)
+            {
+                // fast flicking and bookmark jumps: skip a turn sound that comes too soon or when enough are already playing
+                if (now - _lastPageTurnSoundAt < pageTurnMinGap) return;
+                int playing = 0;
+                for (int i = 0; i < _bookVoices.Length; i++)
+                    if (_bookVoiceKind[i] == BookSfx.PageTurn && _bookVoiceBusyUntil[i] > now) playing++;
+                if (playing >= Mathf.Max(1, pageTurnVoices)) return;
+            }
+
+            bool fromSet = set != null && set.HasClips;
+            AudioClip clip = fromSet ? set.Pick() : single;
+            if (clip == null) return;
+            float scale = fromSet ? set.volume : singleScale;
+
+            float pitch = UnityEngine.Random.Range(Mathf.Min(soundPitchRange.x, soundPitchRange.y), Mathf.Max(soundPitchRange.x, soundPitchRange.y));
+            float vary = UnityEngine.Random.Range(Mathf.Min(soundVolumeRange.x, soundVolumeRange.y), Mathf.Max(soundVolumeRange.x, soundVolumeRange.y));
+            float v = soundVolume * scale * vary * GameAudio.EffectsGain;   // the Effects slider in Settings
             if (v <= 0.0005f) return;
-            audioSource.PlayOneShot(clip, v);
+            pitch = Mathf.Max(0.1f, pitch);
+
+            int idx = FreeBookVoice(now);
+            var s = _bookVoices[idx];
+            SetUpBookVoice(s);
+            s.transform.position = SoundPoint();
+            s.Stop();
+            s.clip = clip;
+            s.pitch = pitch;               // set from scratch every time
+            s.volume = Mathf.Clamp01(v);
+            s.Play();
+            _bookVoiceKind[idx] = kind;
+            _bookVoiceBusyUntil[idx] = now + clip.length / pitch + 0.05f;
+            if (kind == BookSfx.PageTurn) _lastPageTurnSoundAt = now;
+            if (debugLogs) Debug.Log("[Book] " + kind + ": '" + clip.name + "' pitch " + pitch.ToString("0.000") + " volume " + s.volume.ToString("0.00"));
+        }
+
+        void EnsureBookVoices()
+        {
+            if (_bookVoices != null) return;
+            _bookVoices = new AudioSource[BookVoiceCount];
+            _bookVoiceBusyUntil = new float[BookVoiceCount];
+            _bookVoiceKind = new BookSfx[BookVoiceCount];
+            for (int i = 0; i < BookVoiceCount; i++) _bookVoices[i] = NewBookVoice("Book Sound " + i);
+        }
+
+        // a free voice, or (all busy) the one finishing first
+        int FreeBookVoice(float now)
+        {
+            int idx = 0;
+            for (int i = 0; i < _bookVoices.Length; i++)
+            {
+                if (_bookVoiceBusyUntil[i] <= now) return i;
+                if (_bookVoiceBusyUntil[i] < _bookVoiceBusyUntil[idx]) idx = i;
+            }
+            return idx;
+        }
+
+        AudioSource NewBookVoice(string name)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(transform, false);
+            var s = go.AddComponent<AudioSource>();
+            s.playOnAwake = false;
+            SetUpBookVoice(s);
+            return s;
+        }
+
+        // Applied before every play, so changes in the Inspector are heard in Play mode.
+        void SetUpBookVoice(AudioSource s)
+        {
+            s.spatialBlend = bookSpatialBlend;
+            s.rolloffMode = AudioRolloffMode.Logarithmic;
+            s.minDistance = Mathf.Max(0.05f, soundFullVolumeDistance);
+            s.maxDistance = Mathf.Max(s.minDistance + 0.1f, soundMaxDistance);
+            s.dopplerLevel = 0f;   // the phone moves about in AR: no pitch wobble
+            s.spread = 0f;
+            if (audioSource != null) s.outputAudioMixerGroup = audioSource.outputAudioMixerGroup;   // same mixer as the prefab's source, if it has one
+        }
+
+        Vector3 SoundPoint()
+        {
+            if (book != null) return book.transform.position;
+            return pivot != null ? pivot.position : transform.position;
         }
 
         static void Raise(Action a) { if (a != null) a(); }

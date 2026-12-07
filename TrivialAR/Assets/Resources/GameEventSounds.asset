@@ -1,0 +1,109 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22eef47adc24c4e40aee8351c8dc51b2, type: 3}
+  m_Name: GameEventSounds
+  m_EditorClassIdentifier: Assembly-CSharp::Game.GameEventSounds
+  victory:
+    clips:
+    - {fileID: 8300000, guid: ac97cf750766eb24a9787b7f3418c6bb, type: 3}
+    - {fileID: 8300000, guid: 0b9c910a2c968a044bf6bff5f8613a64, type: 3}
+    volume: 0.9
+    pitch: {x: 0.98, y: 1.02}
+    minVolumeFraction: 0.92
+  bossVictory:
+    clips:
+    - {fileID: 8300000, guid: edc51c41b7c6d2944a94a52efbb9409b, type: 3}
+    volume: 0.9
+    pitch: {x: 0.98, y: 1.02}
+    minVolumeFraction: 0.92
+  epicBossVictory:
+    clips:
+    - {fileID: 8300000, guid: 469b165917cfefb4d81853e43fd95312, type: 3}
+    volume: 0.9
+    pitch: {x: 0.98, y: 1.02}
+    minVolumeFraction: 0.92
+  defeatSurvived:
+    clips:
+    - {fileID: 8300000, guid: 550417df59784a447ac2d578634c3422, type: 3}
+    - {fileID: 8300000, guid: 71aa007018c7bda4383e70299d0ba70d, type: 3}
+    volume: 0.9
+    pitch: {x: 0.98, y: 1.02}
+    minVolumeFraction: 0.92
+  heroDeath:
+    clips:
+    - {fileID: 8300000, guid: e2029bd6380ac524c9574a835f89993f, type: 3}
+    - {fileID: 8300000, guid: 5483677b7016a30458476388a2a6845a, type: 3}
+    - {fileID: 8300000, guid: 6fb79011c0519294dbc7463f14f1ba43, type: 3}
+    volume: 0.9
+    pitch: {x: 0.98, y: 1.02}
+    minVolumeFraction: 0.92
+  mementoMoriInscription:
+    clips:
+    - {fileID: 8300000, guid: fd6775ed3763ec847a8d77e585ad84b7, type: 3}
+    volume: 0.9
+    pitch: {x: 0.98, y: 1.02}
+    minVolumeFraction: 0.92
+  inscriptionDelay: 2.2
+  bossIntroNormal:
+    clips:
+    - {fileID: 8300000, guid: 2a8bdf420c29f5e47bd656dc5fc6b073, type: 3}
+    volume: 0.9
+    pitch: {x: 0.98, y: 1.02}
+    minVolumeFraction: 0.92
+  bossIntroHard:
+    clips:
+    - {fileID: 8300000, guid: e6503d3033bdb734b8664cc6acdeab9e, type: 3}
+    volume: 0.9
+    pitch: {x: 0.98, y: 1.02}
+    minVolumeFraction: 0.92
+  bossIntroEpic:
+    clips:
+    - {fileID: 8300000, guid: 4fe31941a49702e4c97f7f0975fc96fc, type: 3}
+    - {fileID: 8300000, guid: e1cc035b51b76ed458ab6eed56d736b3, type: 3}
+    volume: 0.9
+    pitch: {x: 0.98, y: 1.02}
+    minVolumeFraction: 0.92
+  heroRecruit:
+    clips:
+    - {fileID: 8300000, guid: 4d8aa4d70e988a6469271c078c1a6fb2, type: 3}
+    volume: 0.9
+    pitch: {x: 0.98, y: 1.02}
+    minVolumeFraction: 0.92
+  heroResurrection:
+    clips:
+    - {fileID: 8300000, guid: 7b1c0f74480bd7a44a4ea286b3d88408, type: 3}
+    volume: 0.9
+    pitch: {x: 0.98, y: 1.02}
+    minVolumeFraction: 0.92
+  talentUnlock:
+    clips:
+    - {fileID: 8300000, guid: cec145dbf2b4bdb45bcc7b5fa3db6df7, type: 3}
+    volume: 0.9
+    pitch: {x: 0.98, y: 1.02}
+    minVolumeFraction: 0.92
+  heroAscension:
+    clips: []
+    volume: 0.9
+    pitch: {x: 0.98, y: 1.02}
+    minVolumeFraction: 0.92
+  shopPurchase:
+    clips:
+    - {fileID: 8300000, guid: 9b6952cf9188a904c841a9827394eda2, type: 3}
+    volume: 0.9
+    pitch: {x: 0.98, y: 1.02}
+    minVolumeFraction: 0.92
+  shopChestOpen:
+    clips:
+    - {fileID: 8300000, guid: 163b97779bef7f244b5283d27012d793, type: 3}
+    volume: 0.9
+    pitch: {x: 0.98, y: 1.02}
+    minVolumeFraction: 0.92

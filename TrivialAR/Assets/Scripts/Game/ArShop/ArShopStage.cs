@@ -496,7 +496,11 @@ namespace Game
         {
             if (result != PurchaseResult.Ok) return;
             if (_selected != null) _selected.hopT = 0.0001f;
-            if (tillLid != null) _lidT = 0f;
+            if (tillLid != null)
+            {
+                _lidT = 0f;
+                GameEventSounds.Current.shopChestOpen.Play();   // the till chest swings open (the purchase sound itself comes from ShopService)
+            }
         }
 
         // ------------------------------------------------------------------ every frame
