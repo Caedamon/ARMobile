@@ -22,6 +22,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 63891290e8c76e74884266155052e027, type: 2}
   - {fileID: 11400000, guid: 7d90c8136b5fd444194a1b5d37c1fd1d, type: 2}
   - {fileID: 11400000, guid: 58d5154abae49174481d8aec791ad71b, type: 2}
+  - {fileID: 11400000, guid: bf26dd65fd6b9fc4ca17377865887016, type: 2}
+  - {fileID: 11400000, guid: 86d3267d8297c0d4380e934ca5c8fcd1, type: 2}
+  - {fileID: 11400000, guid: 0d53bdea55299c34daf9c8740cbd5d53, type: 2}
   skin: {fileID: 11400000, guid: 274698372da12374d85a8bb713085129, type: 2}
   startingGold: 0
   maxGold: 999999999
@@ -56,3 +59,12 @@ MonoBehaviour:
   - 65
   - 25
   - 10
+  bossDifficultyWeights:
+  - 60
+  - 30
+  - 10
+  bossDifficultyExtraLevels: 000000000100000002000000
+  bossGemsMin: 010000000200000003000000
+  bossGemsMax: 030000000400000005000000
+  maxGems: 999999
+  ascensionStatPoints: 05000000070000000800000007000000

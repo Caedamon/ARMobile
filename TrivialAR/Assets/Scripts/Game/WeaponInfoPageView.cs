@@ -122,7 +122,11 @@ namespace Game
 
             // The attack names (Chop, Slice ...) are a combat detail, not something to show the player.
             if (attacksText != null) attacksText.gameObject.SetActive(false);
-            if (descriptionText != null) descriptionText.text = string.IsNullOrEmpty(def.description) ? noDescription : def.description;
+            if (descriptionText != null)
+            {
+                descriptionText.text = string.IsNullOrEmpty(def.description) ? noDescription : def.description;
+                if (Economy.ExpansionLoot.IsBlueprint(def.name)) descriptionText.text += "\n\n<b>Blueprint obtained</b>";   // Loot1: nothing is noted without one
+            }
         }
 
         // ------------------------------------------------------------------ drawing

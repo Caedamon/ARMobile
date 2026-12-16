@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb6a05155c6dfc9438082102e82b62d9, type: 3}
+  m_Name: Robot_Two
+  m_EditorClassIdentifier: Assembly-CSharp::Fighters.ArchetypeDefinition
+  archetypeId: Robot_Two
+  displayName: Scout Automaton
+  classification: 1
+  modelIds:
+  - Robot_Two
+  description: Designed for reconnaissance and rapid deployment, Scout Automatons
+    sacrifice heavy plating in favour of a lighter construction. Their efficient
+    mechanisms allow them to remain capable combatants despite their comparatively
+    modest frames.
+  modifiers:
+  - kind: 3
+    points: 1
+  - kind: 4
+    points: 1
+  - kind: 0
+    points: -1
+  baseStats:
+    hasBaseStats: 1
+    maxHealth: 110
+    physicalPower: 13
+    magicalPower: 2
+    healingPower: 4
+    armour: 10
+    resistance: 4
+    hpGrowth: 1
+    physicalGrowth: 1.2
+    magicalGrowth: 0.5
+    healingGrowth: 0.6
+    armourGrowth: 1.2
+    resistanceGrowth: 0.7
+  abilities: []
+  skills: []
+  creatureTags: 8
+  variantModelIds: []
+  signatureLoadout: {fileID: 0}
+  combatNature: 3
+  isCharacter: 0
+  portraitModelId: 
+  classLabel: 
+  unlockCounterKey: 
+  undiscoveredHint: 
+  profile: []
+  weaknessLabel: Known weaknesses
+  weakness: 
+  footerLeft: 
+  footerRight: 

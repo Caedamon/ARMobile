@@ -11,6 +11,7 @@ namespace Economy
         public static PurchaseResult CanBuy(ShopItemDefinition item, ItemQuality q)
         {
             if (item == null) return PurchaseResult.UnknownItem;
+            if (item.PaidInGems) return PurchaseResult.NotForSale;     // Gem items are never bought with Gold: they go through Ascension
             if (!item.Offers(q)) return PurchaseResult.NotForSale;
             if (Inventory.IsFull(item, q)) return PurchaseResult.StackFull;
             if (!Wallet.CanAfford(item.Price(q))) return PurchaseResult.NotEnoughGold;

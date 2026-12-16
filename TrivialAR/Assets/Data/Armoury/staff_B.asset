@@ -17,11 +17,15 @@ MonoBehaviour:
   description: A focus inspired by the study of the relationships between the five
     fundamental elements. Its creation is attributed to artisans who sought balance
     between elemental affinities rather than the supremacy of any single one.
+  category: 5
+  offhandCategory: 0
+  expansionOnly: 0
   visualPrefab: {fileID: 7928107034106961856, guid: f6f80664c812bd3439e7b2e5d76ae859, type: 3}
   offhandVisualPrefab: {fileID: 0}
   baseDamage: 30
   damageScalar: 1
   reach: 0.14
+  offhandDamagePart: 0
   attackClips:
   - {fileID: -3183232228448455838, guid: 96e4fd5c8dba8244ba33fb769a8a3457, type: 3}
   - {fileID: 6561345739285688216, guid: 96e4fd5c8dba8244ba33fb769a8a3457, type: 3}
@@ -30,6 +34,7 @@ MonoBehaviour:
   - {fileID: 5005478036900451222, guid: 96e4fd5c8dba8244ba33fb769a8a3457, type: 3}
   moveset: {fileID: 11400000, guid: 87e7166dc47ec5a40a84ba8338c30ec4, type: 2}
   largeOnly: 0
+  bossOnly: 0
   armouryType: Magic, two-handed
   hideStats: 0
   mainEuler: {x: 0, y: 0, z: 0}

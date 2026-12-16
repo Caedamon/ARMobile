@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb6a05155c6dfc9438082102e82b62d9, type: 3}
+  m_Name: Witch
+  m_EditorClassIdentifier: Assembly-CSharp::Fighters.ArchetypeDefinition
+  archetypeId: Witch
+  displayName: Witch
+  classification: 1
+  modelIds:
+  - Witch
+  description: Practitioners of forbidden traditions, Witches wield strange enchantments
+    and unsettling powers. Where a Mage seeks to understand magic, a Witch is often
+    more interested in discovering what happens when the rules are broken.
+  modifiers:
+  - kind: 1
+    points: 1
+  - kind: 2
+    points: 1
+  - kind: 5
+    points: -1
+  baseStats:
+    hasBaseStats: 1
+    maxHealth: 90
+    physicalPower: 5
+    magicalPower: 18
+    healingPower: 6
+    armour: 3
+    resistance: 12
+    hpGrowth: 0.7
+    physicalGrowth: 0.5
+    magicalGrowth: 1.6
+    healingGrowth: 0.7
+    armourGrowth: 0.6
+    resistanceGrowth: 1.3
+  abilities: []
+  skills: []
+  creatureTags: 1
+  variantModelIds: []
+  signatureLoadout: {fileID: 0}
+  combatNature: 2
+  isCharacter: 0
+  portraitModelId: 
+  classLabel: 
+  unlockCounterKey: 
+  undiscoveredHint: 
+  profile: []
+  weaknessLabel: Known weaknesses
+  weakness: 
+  footerLeft: 
+  footerRight: 

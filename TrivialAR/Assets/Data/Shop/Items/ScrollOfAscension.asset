@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24b88ab108d51e941b0117e2a225e607, type: 3}
+  m_Name: ScrollOfAscension
+  m_EditorClassIdentifier: Assembly-CSharp::Economy.ShopItemDefinition
+  itemId: ascend_ascension
+  displayName: Scroll of Ascension
+  icon: {fileID: 21300000, guid: 112badba969fb4a4195519be2c3bb5d0, type: 3}
+  category: 2
+  sortOrder: 520
+  loreDescription: Raises an accomplished warrior to the ranks of the elite. Name,
+    history and scars all remain; only the ceiling moves.
+  description: Raises your active hero from High quality to the next quality. Nothing
+    is rerolled.
+  murrayComments:
+  - You are beginning to resemble someone worthy of my company.
+  - Elite. A word I use about myself rather often.
+  - Five Gems for greatness. I would charge more, but I am feeling generous. Briefly.
+  dropWeight: 0
+  forSale: 1
+  group: 1
+  arPrefab: {fileID: 0}
+  durationKind: 2
+  target: 0
+  stackable: 0
+  effectStackable: 0
+  usageRequirement: The active hero is High quality.
+  effect: 7
+  use: 2
+  stat: 0
+  currency: 1
+  ascendFrom: 2
+  variants:
+  - offered: 1
+    price: 5
+    strength: 0
+    durationSeconds: 0
+  - offered: 0
+    price: 5
+    strength: 0
+    durationSeconds: 0
+  - offered: 0
+    price: 5
+    strength: 0
+    durationSeconds: 0

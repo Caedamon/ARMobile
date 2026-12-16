@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb6a05155c6dfc9438082102e82b62d9, type: 3}
+  m_Name: Lorekeeper
+  m_EditorClassIdentifier: Assembly-CSharp::Fighters.ArchetypeDefinition
+  archetypeId: Lorekeeper
+  displayName: Lorekeeper
+  classification: 0
+  modelIds:
+  - Lorekeeper
+  description: 'Lorekeepers are scholars who hold that every creature has a weakness
+    and that knowledge is the surest path to victory. They preserve the records of
+    countless battles, and each new discovery sharpens their understanding of the
+    foes they face. Their cultivation favours preparation over raw strength: by the
+    time a Lorekeeper strikes, the outcome has often already been written.'
+  modifiers:
+  - kind: 2
+    points: 1
+  - kind: 5
+    points: 1
+  - kind: 0
+    points: -1
+  baseStats:
+    hasBaseStats: 1
+    maxHealth: 80
+    physicalPower: 3
+    magicalPower: 22
+    healingPower: 10
+    armour: 2
+    resistance: 15
+    hpGrowth: 0.6
+    physicalGrowth: 0.4
+    magicalGrowth: 1.6
+    healingGrowth: 1.2
+    armourGrowth: 0.5
+    resistanceGrowth: 1.5
+  abilities: []
+  skills:
+  - skill: {fileID: 11400000, guid: d034393f8af3520468099647924e3976, type: 2}
+    innate: 1
+  - skill: {fileID: 11400000, guid: ec7d51bdd960d254685760784ee3f52c, type: 2}
+    innate: 1
+  - skill: {fileID: 11400000, guid: 8fb65c6bc1de2924789bbf3d571bac09, type: 2}
+    innate: 0
+  - skill: {fileID: 11400000, guid: d0c1d0122dd6ef84ba1dcff56f280c75, type: 2}
+    innate: 0
+  - skill: {fileID: 11400000, guid: 80994e3f8fe4f2849b5c80ed8d61c20d, type: 2}
+    innate: 0
+  creatureTags: 1
+  variantModelIds: []
+  signatureLoadout: {fileID: 11400000, guid: dc51b217f6fd27740945de7c8f6913cc, type: 2}
+  combatNature: 2
+  isCharacter: 0
+  portraitModelId: 
+  classLabel: 
+  unlockCounterKey: 
+  undiscoveredHint: 
+  profile: []
+  weaknessLabel: Known weaknesses
+  weakness: 
+  footerLeft: 
+  footerRight: 

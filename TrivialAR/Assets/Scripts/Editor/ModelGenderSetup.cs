@@ -14,7 +14,7 @@ using UnityEngine;
 //
 // After that you can open any prefab and change the dropdown on its Fighter Gender Tag component (Inspector). It does nothing in the
 // game and is shown nowhere: only the name generator reads it.
-//   Female = Ninja, Tiefling.   Male = Barbarian, Caveman, Necromancer, Werewolf_Wolf, Vampire.
+//   Female = Ninja, Tiefling.   Male = Barbarian, Caveman, Necromancer, Werewolf_Wolf, Vampire, the Paladins.
 //   Robot = Robot_One, Clanker.   Undead = the Skeletons, FrostGolem.   Everything else = Either (any human name).
 namespace KaijuTools
 {
@@ -31,6 +31,9 @@ namespace KaijuTools
             { "Necromancer", FighterGender.Male },
             { "Werewolf_Wolf", FighterGender.Male },
             { "Vampire", FighterGender.Male },
+            { "Paladin", FighterGender.Male },
+            { "Paladin_with_Helmet", FighterGender.Male },
+            { "Fallen_Paladin", FighterGender.Male },
             { "Robot_One", FighterGender.Robot },
             { "Clanker", FighterGender.Robot },
             { "Skeleton_Warrior", FighterGender.Undead },

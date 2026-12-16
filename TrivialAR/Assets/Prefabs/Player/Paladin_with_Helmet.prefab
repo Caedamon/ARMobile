@@ -485,6 +485,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Weaponary.WeaponHolder
   rightSocketName: handslot.r
   leftSocketName: handslot.l
+  fitShieldsToBigHands: 1
+  mediumSocketDistance: 0.1116
+  largeShieldExtraScale: 1
   lightAttackOriginalClip: Melee_Unarmed_Punch
 --- !u!114 &1319548616452705768
 MonoBehaviour:
@@ -501,6 +504,8 @@ MonoBehaviour:
   hasPreferredClass: 0
   preferredClass: 1
   preferredBonus: 2
+  isLarge: 0
+  isBoss: 0
   searchRadius: 5
   engageDistance: 0.25
   raceMargin: 0.8
@@ -520,7 +525,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c2386e84b8c8018489c4a2ecc9535546, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Fighters.FighterGenderTag
-  gender: 3
+  gender: 1
 --- !u!4 &5749904758660718826 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 685260692822199287, guid: 4307d5c68c283ae46965d0d0d27dd3a3, type: 3}

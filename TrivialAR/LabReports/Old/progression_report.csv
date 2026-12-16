@@ -1,0 +1,172 @@
+# Progression and Defence Report. 50 starting rolls per quality (seed 424242 + 1000 x quality + roll), the real FighterGenerator roll. growthProfileVersion 1
+section,quality,attribute,mean,sd,min,max
+start,Pathetic,MIGHT,2.80,1.23,1,5
+start,Pathetic,EGO,2.14,1.07,1,5
+start,Pathetic,EDUCATION,2.76,1.33,1,6
+start,Pathetic,INSIGHT,2.24,1.06,1,5
+start,Pathetic,TOTAL,9.94,1.43,8,12
+start,Normal,MIGHT,3.84,1.89,1,8
+start,Normal,EGO,4.10,2.02,1,8
+start,Normal,EDUCATION,4.04,2.36,1,10
+start,Normal,INSIGHT,4.10,2.09,1,10
+start,Normal,TOTAL,16.08,2.02,13,19
+start,HighQuality,MIGHT,5.68,2.23,2,10
+start,HighQuality,EGO,6.38,2.34,2,10
+start,HighQuality,EDUCATION,5.52,2.71,1,10
+start,HighQuality,INSIGHT,6.06,2.51,2,10
+start,HighQuality,TOTAL,23.64,2.32,20,27
+start,Elite,MIGHT,7.70,2.07,3,10
+start,Elite,EGO,7.54,2.30,1,10
+start,Elite,EDUCATION,8.12,1.92,3,10
+start,Elite,INSIGHT,7.62,2.16,3,10
+start,Elite,TOTAL,30.98,1.99,28,34
+section,quality,stat,mean,sd,min,max
+level1,Pathetic,maxHp,197.39,67.30,96.0,380.0
+level1,Pathetic,physical,14.15,4.79,3.0,22.0
+level1,Pathetic,magical,6.26,6.24,1.0,22.0
+level1,Pathetic,armour,7.70,4.84,2.0,20.0
+level1,Pathetic,resistance,7.22,3.70,2.0,15.0
+level1,Normal,maxHp,214.03,71.03,96.0,428.0
+level1,Normal,physical,14.15,4.79,3.0,22.0
+level1,Normal,magical,6.26,6.24,1.0,22.0
+level1,Normal,armour,7.70,4.84,2.0,20.0
+level1,Normal,resistance,7.22,3.70,2.0,15.0
+level1,HighQuality,maxHp,243.47,73.45,112.0,460.0
+level1,HighQuality,physical,14.15,4.79,3.0,22.0
+level1,HighQuality,magical,6.26,6.24,1.0,22.0
+level1,HighQuality,armour,7.70,4.84,2.0,20.0
+level1,HighQuality,resistance,7.22,3.70,2.0,15.0
+level1,Elite,maxHp,275.79,72.31,128.0,460.0
+level1,Elite,physical,14.15,4.79,3.0,22.0
+level1,Elite,magical,6.26,6.24,1.0,22.0
+level1,Elite,armour,7.70,4.84,2.0,20.0
+level1,Elite,resistance,7.22,3.70,2.0,15.0
+section,cap,quality,history,level,maxHpMean,physicalMean,magicalMean,armourMean,resistanceMean,armourAtCap%,resistanceAtCap%,armourReductionMean,armourBypassMean,resistanceReductionMean,resistanceBypassMean
+progression,15,Pathetic,as they come,1,197.4,14.1,6.3,7.7,7.2,0.0,0.0,0.07,0.00,0.07,0.00
+progression,15,Pathetic,as they come,10,629.6,60.0,31.6,25.1,21.8,0.0,0.0,0.19,0.00,0.18,0.00
+progression,15,Pathetic,as they come,20,1136.0,137.8,69.9,53.4,41.4,15.0,0.0,0.31,0.01,0.29,0.00
+progression,15,Pathetic,as they come,30,1659.7,220.8,115.8,91.6,72.2,25.6,14.7,0.41,0.03,0.41,0.00
+progression,15,Pathetic,as they come,50,2760.2,399.1,229.2,194.0,166.7,91.0,94.2,0.50,0.13,0.50,0.11
+progression,15,Pathetic,as they come,100,5501.0,853.9,529.9,469.0,432.6,100.0,100.0,0.50,0.31,0.50,0.30
+progression,15,Pathetic,as they come,200,10982.4,1763.6,1131.4,1019.0,964.2,100.0,100.0,0.50,0.40,0.50,0.40
+progression,15,Pathetic,as they come,500,27426.9,4492.5,2935.9,2669.0,2559.2,100.0,100.0,0.50,0.46,0.50,0.46
+progression,15,Pathetic,focus last,1,197.4,14.1,6.3,7.7,7.2,0.0,0.0,0.07,0.00,0.07,0.00
+progression,15,Pathetic,focus last,10,478.7,47.7,29.5,26.5,25.4,0.0,0.0,0.20,0.00,0.20,0.00
+progression,15,Pathetic,focus last,20,815.8,89.3,62.6,56.8,56.6,3.6,0.3,0.35,0.00,0.35,0.00
+progression,15,Pathetic,focus last,30,1178.8,135.5,103.4,96.5,99.4,45.5,47.3,0.45,0.03,0.46,0.02
+progression,15,Pathetic,focus last,50,2251.6,282.8,212.5,199.6,204.8,99.9,99.7,0.50,0.15,0.50,0.16
+progression,15,Pathetic,focus last,100,4992.3,737.6,513.3,474.6,470.7,100.0,100.0,0.50,0.31,0.50,0.31
+progression,15,Pathetic,focus last,200,10473.8,1647.3,1114.8,1024.6,1002.3,100.0,100.0,0.50,0.40,0.50,0.40
+progression,15,Pathetic,focus last,500,26918.2,4376.2,2919.2,2674.6,2597.3,100.0,100.0,0.50,0.46,0.50,0.46
+progression,15,Pathetic,banked to 30,1,197.4,14.1,6.3,7.7,7.2,0.0,0.0,0.07,0.00,0.07,0.00
+progression,15,Pathetic,banked to 30,10,450.0,46.1,27.3,22.5,21.8,0.0,0.0,0.18,0.00,0.18,0.00
+progression,15,Pathetic,banked to 30,20,730.6,81.6,50.6,38.9,37.9,0.1,0.0,0.27,0.00,0.27,0.00
+progression,15,Pathetic,banked to 30,30,1181.7,117.0,73.9,55.3,54.1,3.3,1.8,0.34,0.00,0.34,0.00
+progression,15,Pathetic,banked to 30,50,2282.3,295.4,187.3,157.7,148.6,77.9,85.8,0.49,0.10,0.50,0.09
+progression,15,Pathetic,banked to 30,100,5023.0,750.2,488.0,432.7,414.5,100.0,100.0,0.50,0.30,0.50,0.30
+progression,15,Pathetic,banked to 30,200,10504.5,1659.8,1089.5,982.7,946.1,100.0,100.0,0.50,0.40,0.50,0.40
+progression,15,Pathetic,banked to 30,500,26948.9,4388.7,2894.0,2632.7,2541.1,100.0,100.0,0.50,0.46,0.50,0.46
+progression,15,Normal,as they come,1,214.0,14.1,6.3,7.7,7.2,0.0,0.0,0.07,0.00,0.07,0.00
+progression,15,Normal,as they come,10,662.1,64.3,35.0,30.4,26.6,0.0,0.0,0.22,0.00,0.21,0.00
+progression,15,Normal,as they come,20,1179.2,144.4,77.2,63.7,52.4,16.7,1.3,0.35,0.01,0.33,0.00
+progression,15,Normal,as they come,30,1716.4,229.6,127.0,106.7,89.3,44.9,33.2,0.45,0.04,0.44,0.02
+progression,15,Normal,as they come,50,2819.8,410.2,244.6,213.9,190.8,95.6,97.3,0.50,0.16,0.50,0.14
+progression,15,Normal,as they come,100,5560.5,865.1,545.3,488.9,456.6,100.0,100.0,0.50,0.31,0.50,0.31
+progression,15,Normal,as they come,200,11042.0,1774.7,1146.8,1038.9,988.3,100.0,100.0,0.50,0.40,0.50,0.40
+progression,15,Normal,as they come,500,27486.4,4503.6,2951.3,2688.9,2583.3,100.0,100.0,0.50,0.46,0.50,0.46
+progression,15,Normal,focus last,1,214.0,14.1,6.3,7.7,7.2,0.0,0.0,0.07,0.00,0.07,0.00
+progression,15,Normal,focus last,10,519.5,52.2,33.5,31.3,30.0,0.0,0.0,0.23,0.00,0.23,0.00
+progression,15,Normal,focus last,20,882.4,99.0,71.1,66.7,65.9,7.6,7.3,0.39,0.00,0.39,0.00
+progression,15,Normal,focus last,30,1296.3,151.2,116.5,111.6,113.3,55.5,59.8,0.47,0.04,0.48,0.04
+progression,15,Normal,focus last,50,2420.5,318.9,232.3,218.9,219.5,100.0,100.0,0.50,0.17,0.50,0.17
+progression,15,Normal,focus last,100,5161.2,773.7,533.1,493.9,485.3,100.0,100.0,0.50,0.32,0.50,0.32
+progression,15,Normal,focus last,200,10642.7,1683.4,1134.6,1043.9,1017.0,100.0,100.0,0.50,0.40,0.50,0.40
+progression,15,Normal,focus last,500,27087.2,4412.2,2939.0,2693.9,2612.0,100.0,100.0,0.50,0.46,0.50,0.46
+progression,15,Normal,banked to 30,1,214.0,14.1,6.3,7.7,7.2,0.0,0.0,0.07,0.00,0.07,0.00
+progression,15,Normal,banked to 30,10,487.1,50.3,30.7,27.8,26.6,0.0,0.0,0.21,0.00,0.20,0.00
+progression,15,Normal,banked to 30,20,790.6,90.5,57.9,50.1,48.2,3.0,1.3,0.32,0.00,0.31,0.00
+progression,15,Normal,banked to 30,30,1258.1,130.7,85.1,72.4,69.7,18.1,13.3,0.39,0.01,0.39,0.01
+progression,15,Normal,banked to 30,50,2361.5,311.4,202.7,179.6,171.2,88.5,94.1,0.50,0.13,0.50,0.12
+progression,15,Normal,banked to 30,100,5102.2,766.2,503.4,454.6,437.1,100.0,100.0,0.50,0.30,0.50,0.30
+progression,15,Normal,banked to 30,200,10583.7,1675.8,1104.9,1004.6,968.7,100.0,100.0,0.50,0.40,0.50,0.40
+progression,15,Normal,banked to 30,500,27028.1,4404.7,2909.3,2654.6,2563.7,100.0,100.0,0.50,0.46,0.50,0.46
+progression,15,HighQuality,enemy, random,1,243.5,14.1,6.3,7.7,7.2,0.0,0.0,0.07,0.00,0.07,0.00
+progression,15,HighQuality,enemy, random,10,613.5,62.2,37.5,36.5,34.2,0.0,0.0,0.26,0.00,0.25,0.00
+progression,15,HighQuality,enemy, random,20,1079.0,127.2,80.3,75.2,70.2,21.7,15.0,0.40,0.01,0.39,0.01
+progression,15,HighQuality,enemy, random,30,1598.8,204.3,130.8,121.0,113.1,61.2,55.7,0.47,0.06,0.47,0.04
+progression,15,HighQuality,enemy, random,50,2705.4,382.5,248.2,229.0,216.8,98.7,99.0,0.50,0.18,0.50,0.17
+progression,15,HighQuality,enemy, random,100,5446.2,837.3,549.0,504.0,482.6,100.0,100.0,0.50,0.32,0.50,0.32
+progression,15,HighQuality,enemy, random,200,10927.6,1746.9,1150.5,1054.0,1014.3,100.0,100.0,0.50,0.40,0.50,0.40
+progression,15,HighQuality,enemy, random,500,27372.1,4475.8,2954.9,2704.0,2609.3,100.0,100.0,0.50,0.46,0.50,0.46
+progression,15,Elite,enemy, random,1,275.8,14.1,6.3,7.7,7.2,0.0,0.0,0.07,0.00,0.07,0.00
+progression,15,Elite,enemy, random,10,686.0,70.5,44.6,39.7,38.3,0.0,0.0,0.27,0.00,0.27,0.00
+progression,15,Elite,enemy, random,20,1194.5,144.7,94.7,82.1,78.9,29.8,21.3,0.42,0.01,0.42,0.01
+progression,15,Elite,enemy, random,30,1752.0,230.5,151.1,132.8,126.9,67.7,70.1,0.48,0.07,0.48,0.06
+progression,15,Elite,enemy, random,50,2849.4,412.3,271.4,242.7,233.1,99.6,99.9,0.50,0.19,0.50,0.19
+progression,15,Elite,enemy, random,100,5590.1,867.2,572.1,517.7,498.9,100.0,100.0,0.50,0.32,0.50,0.32
+progression,15,Elite,enemy, random,200,11071.6,1776.8,1173.6,1067.7,1030.6,100.0,100.0,0.50,0.41,0.50,0.41
+progression,15,Elite,enemy, random,500,27516.1,4505.7,2978.0,2717.7,2625.6,100.0,100.0,0.50,0.46,0.50,0.46
+progression,30,Pathetic,as they come,1,197.4,14.1,6.3,7.7,7.2,0.0,0.0,0.07,0.00,0.07,0.00
+progression,30,Pathetic,as they come,10,629.9,60.0,31.6,25.1,21.8,0.0,0.0,0.19,0.00,0.18,0.00
+progression,30,Pathetic,as they come,20,1197.2,143.2,69.9,50.5,37.9,15.0,0.0,0.29,0.01,0.27,0.00
+progression,30,Pathetic,as they come,30,1812.5,244.5,114.7,81.4,55.7,17.6,1.8,0.36,0.03,0.35,0.00
+progression,30,Pathetic,as they come,50,3104.1,463.8,226.4,172.2,123.2,67.3,67.9,0.48,0.10,0.48,0.06
+progression,30,Pathetic,as they come,100,6596.1,1068.3,602.7,515.9,439.7,100.0,100.0,0.50,0.31,0.50,0.30
+progression,30,Pathetic,as they come,200,13722.0,2319.0,1429.7,1290.9,1188.8,100.0,100.0,0.50,0.42,0.50,0.42
+progression,30,Pathetic,as they come,500,35099.8,6071.2,3910.9,3615.9,3436.3,100.0,100.0,0.50,0.47,0.50,0.47
+progression,30,Pathetic,focus last,1,197.4,14.1,6.3,7.7,7.2,0.0,0.0,0.07,0.00,0.07,0.00
+progression,30,Pathetic,focus last,10,478.7,47.7,29.5,26.5,25.4,0.0,0.0,0.20,0.00,0.20,0.00
+progression,30,Pathetic,focus last,20,815.8,89.3,62.6,56.8,56.6,3.6,0.3,0.35,0.00,0.35,0.00
+progression,30,Pathetic,focus last,30,1178.9,135.5,103.4,96.5,99.4,45.5,47.3,0.45,0.03,0.46,0.02
+progression,30,Pathetic,focus last,50,1942.5,237.9,202.8,197.1,212.3,97.6,99.9,0.50,0.14,0.50,0.17
+progression,30,Pathetic,focus last,100,4796.8,656.8,544.7,536.6,573.6,100.0,100.0,0.50,0.33,0.50,0.34
+progression,30,Pathetic,focus last,200,11922.8,1907.5,1371.8,1311.6,1322.7,100.0,100.0,0.50,0.42,0.50,0.42
+progression,30,Pathetic,focus last,500,33300.6,5659.8,3852.9,3636.6,3570.2,100.0,100.0,0.50,0.47,0.50,0.47
+progression,30,Pathetic,banked to 30,1,197.4,14.1,6.3,7.7,7.2,0.0,0.0,0.07,0.00,0.07,0.00
+progression,30,Pathetic,banked to 30,10,450.0,46.1,27.3,22.5,21.8,0.0,0.0,0.18,0.00,0.18,0.00
+progression,30,Pathetic,banked to 30,20,730.6,81.6,50.6,38.9,37.9,0.1,0.0,0.27,0.00,0.27,0.00
+progression,30,Pathetic,banked to 30,30,1235.1,117.0,73.9,55.3,54.1,3.3,1.8,0.34,0.00,0.34,0.00
+progression,30,Pathetic,banked to 30,50,2526.7,336.3,185.6,146.1,121.6,66.0,66.4,0.48,0.08,0.48,0.05
+progression,30,Pathetic,banked to 30,100,6018.7,940.8,562.0,489.8,438.1,100.0,100.0,0.50,0.31,0.50,0.30
+progression,30,Pathetic,banked to 30,200,13144.6,2191.5,1389.0,1264.8,1187.3,100.0,100.0,0.50,0.42,0.50,0.42
+progression,30,Pathetic,banked to 30,500,34522.4,5943.7,3870.1,3589.8,3434.8,100.0,100.0,0.50,0.47,0.50,0.47
+progression,30,Normal,as they come,1,214.0,14.1,6.3,7.7,7.2,0.0,0.0,0.07,0.00,0.07,0.00
+progression,30,Normal,as they come,10,663.8,64.3,35.1,30.4,26.6,0.0,0.0,0.22,0.00,0.20,0.00
+progression,30,Normal,as they come,20,1244.2,150.5,76.6,61.1,48.2,16.2,1.3,0.33,0.01,0.31,0.00
+progression,30,Normal,as they come,30,1870.9,254.2,124.8,97.1,71.9,27.0,14.3,0.40,0.04,0.40,0.01
+progression,30,Normal,as they come,50,3188.1,478.1,244.5,197.4,151.5,81.0,86.0,0.49,0.12,0.50,0.09
+progression,30,Normal,as they come,100,6699.2,1087.5,629.4,551.5,481.7,100.0,100.0,0.50,0.33,0.50,0.32
+progression,30,Normal,as they come,200,13825.1,2338.2,1456.5,1326.5,1230.8,100.0,100.0,0.50,0.42,0.50,0.42
+progression,30,Normal,as they come,500,35202.9,6090.4,3937.6,3651.5,3478.3,100.0,100.0,0.50,0.47,0.50,0.47
+progression,30,Normal,focus last,1,214.0,14.1,6.3,7.7,7.2,0.0,0.0,0.07,0.00,0.07,0.00
+progression,30,Normal,focus last,10,519.5,52.2,33.5,31.3,30.0,0.0,0.0,0.23,0.00,0.23,0.00
+progression,30,Normal,focus last,20,882.4,99.0,71.1,66.7,65.9,7.6,7.3,0.39,0.00,0.39,0.00
+progression,30,Normal,focus last,30,1268.2,150.4,116.4,111.6,113.3,55.3,60.0,0.47,0.04,0.48,0.04
+progression,30,Normal,focus last,50,2072.5,261.6,221.8,218.8,231.4,99.6,100.0,0.50,0.17,0.50,0.19
+progression,30,Normal,focus last,100,5102.9,722.4,579.7,570.5,597.1,100.0,100.0,0.50,0.34,0.50,0.35
+progression,30,Normal,focus last,200,12228.9,1973.1,1406.7,1345.5,1346.3,100.0,100.0,0.50,0.42,0.50,0.43
+progression,30,Normal,focus last,500,33606.7,5725.3,3887.8,3670.5,3593.8,100.0,100.0,0.50,0.47,0.50,0.47
+progression,30,Normal,banked to 30,1,214.0,14.1,6.3,7.7,7.2,0.0,0.0,0.07,0.00,0.07,0.00
+progression,30,Normal,banked to 30,10,487.1,50.3,30.7,27.8,26.6,0.0,0.0,0.21,0.00,0.20,0.00
+progression,30,Normal,banked to 30,20,790.6,90.5,57.9,50.1,48.2,3.0,1.3,0.32,0.00,0.31,0.00
+progression,30,Normal,banked to 30,30,1311.0,130.7,85.1,72.4,69.7,18.1,13.3,0.39,0.01,0.39,0.01
+progression,30,Normal,banked to 30,50,2628.3,354.7,204.7,172.7,149.3,79.6,84.9,0.49,0.11,0.49,0.09
+progression,30,Normal,banked to 30,100,6139.3,964.0,589.7,526.7,479.5,100.0,100.0,0.50,0.32,0.50,0.32
+progression,30,Normal,banked to 30,200,13265.3,2214.8,1416.7,1301.7,1228.6,100.0,100.0,0.50,0.42,0.50,0.42
+progression,30,Normal,banked to 30,500,34643.0,5967.0,3897.9,3626.7,3476.1,100.0,100.0,0.50,0.47,0.50,0.47
+progression,30,HighQuality,enemy, random,1,243.5,14.1,6.3,7.7,7.2,0.0,0.0,0.07,0.00,0.07,0.00
+progression,30,HighQuality,enemy, random,10,613.6,62.2,37.5,36.5,34.2,0.0,0.0,0.26,0.00,0.25,0.00
+progression,30,HighQuality,enemy, random,20,1078.5,127.3,80.2,75.0,70.1,21.3,15.3,0.40,0.01,0.39,0.01
+progression,30,HighQuality,enemy, random,30,1592.7,203.7,129.9,120.7,112.6,61.2,55.0,0.47,0.06,0.47,0.04
+progression,30,HighQuality,enemy, random,50,2744.7,385.0,246.9,229.7,215.2,97.8,97.3,0.50,0.18,0.50,0.17
+progression,30,HighQuality,enemy, random,100,6123.0,952.8,614.3,574.0,544.7,100.0,100.0,0.50,0.34,0.50,0.33
+progression,30,HighQuality,enemy, random,200,13248.9,2203.5,1441.4,1349.0,1293.8,100.0,100.0,0.50,0.42,0.50,0.42
+progression,30,HighQuality,enemy, random,500,34626.7,5955.7,3922.5,3673.9,3541.3,100.0,100.0,0.50,0.47,0.50,0.47
+progression,30,Elite,enemy, random,1,275.8,14.1,6.3,7.7,7.2,0.0,0.0,0.07,0.00,0.07,0.00
+progression,30,Elite,enemy, random,10,686.0,70.5,44.6,39.7,38.3,0.0,0.0,0.27,0.00,0.27,0.00
+progression,30,Elite,enemy, random,20,1194.1,144.7,94.8,81.6,78.8,29.3,21.3,0.42,0.01,0.42,0.01
+progression,30,Elite,enemy, random,30,1745.5,229.7,151.5,130.5,125.6,66.0,69.7,0.48,0.07,0.48,0.06
+progression,30,Elite,enemy, random,50,2944.3,422.9,279.1,244.2,235.0,98.7,99.3,0.50,0.19,0.50,0.19
+progression,30,Elite,enemy, random,100,6394.5,1009.1,662.6,597.7,576.6,100.0,100.0,0.50,0.34,0.50,0.34
+progression,30,Elite,enemy, random,200,13520.4,2259.8,1489.6,1372.7,1325.7,100.0,100.0,0.50,0.42,0.50,0.42
+progression,30,Elite,enemy, random,500,34898.2,6012.1,3970.7,3697.7,3573.2,100.0,100.0,0.50,0.47,0.50,0.47

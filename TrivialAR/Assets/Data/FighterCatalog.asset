@@ -89,5 +89,73 @@ MonoBehaviour:
     playerPrefab: {fileID: 0}
     enemyPrefab: {fileID: 5370580764246496844, guid: d6aa69195d39c3e4ab7ad8c04059da22, type: 3}
     large: 0
+  - id: 4GTN
+    playerPrefab: {fileID: 5887727340681387950, guid: 71417118e0024eb47a1278dfc192f3eb, type: 3}
+    enemyPrefab: {fileID: 0}
+    large: 1
+  - id: OrcBrute
+    playerPrefab: {fileID: 2024984575054563020, guid: a6566d40e900f6e4a8fc5e7e81fa59cc, type: 3}
+    enemyPrefab: {fileID: 0}
+    large: 1
+  - id: Monstrosity
+    playerPrefab: {fileID: 3529939285668630511, guid: 09b9a5c43bed4f745b08b3ab242ffbf0, type: 3}
+    enemyPrefab: {fileID: 0}
+    large: 1
+  - id: Cleric
+    playerPrefab: {fileID: 3576110301350718250, guid: c2017a82df4bb9445a2fae58224cf347, type: 3}
+    enemyPrefab: {fileID: 0}
+    large: 0
+  - id: Lorekeeper
+    playerPrefab: {fileID: 6187783379259812729, guid: 060bf1a4915c3d842b993d9bc6fc265c, type: 3}
+    enemyPrefab: {fileID: 0}
+    large: 0
+  - id: Engineer
+    playerPrefab: {fileID: 8218351296832973497, guid: 32b9c3a34d4f15c4297356fc47ee5f35, type: 3}
+    enemyPrefab: {fileID: 0}
+    large: 0
+  - id: Male_Farmer
+    playerPrefab: {fileID: 7489480165133329118, guid: 6f601c35fd55a014d813e571fced99ef, type: 3}
+    enemyPrefab: {fileID: 0}
+    large: 0
+  - id: Female_Farmer
+    playerPrefab: {fileID: 6843224926485089699, guid: a1cb24d8ede424a46be9f2535f1caef8, type: 3}
+    enemyPrefab: {fileID: 0}
+    large: 0
+  - id: SpaceRanger
+    playerPrefab: {fileID: 8215883482488472489, guid: 3b712f4352d93e84ba79ec5c83b12dd1, type: 3}
+    enemyPrefab: {fileID: 0}
+    large: 0
+  - id: 4GTN_Forgotten
+    playerPrefab: {fileID: 1742374279070641513, guid: d6541d44939a6be4f943fe03e6b1b280, type: 3}
+    enemyPrefab: {fileID: 0}
+    large: 1
+  - id: Knight
+    playerPrefab: {fileID: 3844157233020163760, guid: dd213bcae4c0bc54f8d42f8a2f2dd9ef, type: 3}
+    enemyPrefab: {fileID: 8061512358466247545, guid: 1fbaf0b53123d534e80f7902098b71ca, type: 3}
+    large: 0
+  - id: Mage
+    playerPrefab: {fileID: 2672364890645273338, guid: 2f55dec6f4d3f8a4a9174a34a458f9fa, type: 3}
+    enemyPrefab: {fileID: 3698877489854219541, guid: 0378bf8f4c62bd747ba0998b56284aee, type: 3}
+    large: 0
+  - id: Skeleton_Mage
+    playerPrefab: {fileID: 7382287161467164617, guid: 72d4c08e9d89366499c538c06b463b81, type: 3}
+    enemyPrefab: {fileID: 3534358630344568348, guid: b45279a1df56e6b419d08a0471354a02, type: 3}
+    large: 0
+  - id: Druid
+    playerPrefab: {fileID: 0}
+    enemyPrefab: {fileID: 305489174728386585, guid: 37e051f1ff253a745b16dcfd2a3b594c, type: 3}
+    large: 0
+  - id: Witch
+    playerPrefab: {fileID: 0}
+    enemyPrefab: {fileID: 3735310142063780075, guid: 03bb119f479f2424ca2a01aa40a3452e, type: 3}
+    large: 0
+  - id: CombatMech
+    playerPrefab: {fileID: 0}
+    enemyPrefab: {fileID: 2999510289323527530, guid: 5cf5e3521995cf4489b34def759f310d, type: 3}
+    large: 0
+  - id: Robot_Two
+    playerPrefab: {fileID: 0}
+    enemyPrefab: {fileID: 5726260211282245853, guid: 241657bc10074d74f88e7935b43c2aeb, type: 3}
+    large: 0
   archetypes: {fileID: 11400000, guid: 02416cd270e9c1042aaacf2250959a24, type: 2}
   expansion: {fileID: 11400000, guid: 2b617051342f2e64c902b97d6acd25f2, type: 2}

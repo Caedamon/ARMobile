@@ -18,7 +18,7 @@ namespace Game
     ///     marker objects (the keeper's spot, one anchor per shelf, the till lid) that this script fills in.
     ///  2. No prefab: the stall is built from plain boxes and cylinders, so the AR shop works before any model is imported.
     ///
-    /// The stall stocks one scroll per item and quality of the shop catalog on the shelves. Books (tomes, category Books) stand upright on a shelf
+    /// The stall stocks one scroll per item and quality of what ShopStock lists (the same list as the 2D shop, ascension scroll included) on the shelves. Books (tomes, category Books) stand upright on a shelf
     /// of their own as book models, so they read as books and not as more scrolls. Tapping a scroll selects it (it lifts and bobs, the
     /// screen sheet shows its details, the shopkeeper comments). Tapping the shopkeeper makes him talk. Everything is drawn in code; no colliders
     /// or physics are needed: a tap picks the scroll nearest to the finger on the screen.
@@ -127,17 +127,9 @@ namespace Game
             if (!HasParts()) BuildFallback();
             if (tillLid != null) _lidRest = tillLid.localRotation;
 
-            var sorted = new List<ShopItemDefinition>();
-            if (items != null) foreach (var i in items) if (i != null) sorted.Add(i);
-            sorted.Sort((a, b) =>
-            {
-                int c = a.sortOrder.CompareTo(b.sortOrder);
-                return c != 0 ? c : string.CompareOrdinal(a.displayName, b.displayName);
-            });
-
             float bubbleSize = bubblePixelSize * Mathf.Max(0.01f, transform.lossyScale.x) / 0.06f;     // the bubble follows the stall's size
             _bubble = ShopBubble.Create(transform.parent, bubbleSize, bubblePaper, bubbleInk);
-            StockShelves(sorted);
+            Restock(items);
 
             Keeper = keeperSlot.GetComponent<ArShopKeeper>();
             if (Keeper == null) Keeper = keeperSlot.gameObject.AddComponent<ArShopKeeper>();
@@ -162,6 +154,18 @@ namespace Game
             _materials.Clear();
         }
 
+        /// <summary>
+        /// Puts these items on the shelves (whatever was there goes; nothing is selected afterwards). The list is ShopStock.ForHero, the same one
+        /// the 2D shop shows: Gold scrolls and books, and the hero's next ascension scroll (paid in Gems).
+        /// </summary>
+        public void Restock(IList<ShopItemDefinition> items)
+        {
+            var sorted = new List<ShopItemDefinition>();
+            if (items != null) foreach (var i in items) if (i != null && !sorted.Contains(i)) sorted.Add(i);
+            sorted.Sort(ShopStock.Compare);
+            StockShelves(sorted);
+        }
+
         // ------------------------------------------------------------------ the scrolls
         void StockShelves(List<ShopItemDefinition> items)
         {
@@ -184,7 +188,9 @@ namespace Game
 
             for (int i = 0; i < scrollItems.Count; i++)
             {
-                int shelf = scrollShelves[i % scrollShelves.Count];
+                // the emptiest scroll shelf (the first of them on a tie), so a new item never piles up on one shelf
+                int shelf = scrollShelves[0];
+                foreach (int sh in scrollShelves) if (perShelf[sh].Count < perShelf[shelf].Count) shelf = sh;
                 for (int q = 0; q < 3; q++)
                 {
                     var quality = (ItemQuality)q;
@@ -213,7 +219,7 @@ namespace Game
             LayoutBooks(bookList);
         }
 
-        static bool IsBook(ShopItemDefinition item) { return item != null && item.category == ShopCategory.Books; }
+        static bool IsBook(ShopItemDefinition item) { return ShopStock.IsBook(item); }
 
         // The books stand side by side like on a real bookcase, filling the compartments evenly (left one first).
         void LayoutBooks(List<Scroll> list)

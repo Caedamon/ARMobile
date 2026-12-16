@@ -542,6 +542,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 3072465877417049067, guid: 188b3432848cace4eac0b236ba48c4c7, type: 3}
     - target: {fileID: 6135136774426218196, guid: 37afcd9d86de3d3499f512d9637b6c42, type: 3}
+      propertyPath: arVaultPrefab
+      value: 
+      objectReference: {fileID: 522550294879887360, guid: 6bff806413b7bcb42bbd83a39eb8ec50, type: 3}
+    - target: {fileID: 6135136774426218196, guid: 37afcd9d86de3d3499f512d9637b6c42, type: 3}
       propertyPath: newGameResetsShop
       value: 0
       objectReference: {fileID: 0}

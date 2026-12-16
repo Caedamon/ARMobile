@@ -119,6 +119,48 @@ namespace Fighters.EditorTools
             new Row("Bone Reconstruction", "Blood mage", 39),   // Skeleton Golem
             new Row("Harvest Remains", "Blood mage", 38),   // Skeleton Golem
             new Row("Deathly Presence", "DeBuff", 41),   // Skeleton Golem
+            // ---- Expansion (keyed by the unique skill id, not the display name)
+            new Row("Farmer_HeartyMeal", "Druid", 37),   // Farmer: A Hearty Meal
+            new Row("Farmer_HardDaysWork", "Spearman", 29),   // Farmer: Hard Day's Work
+            new Row("Farmer_HarvestSeason", "Druid", 14),   // Farmer: Harvest Season
+            new Row("Farmer_EmergencyRations", "Druid", 2),   // Farmer: Emergency Rations
+            new Row("Farmer_GetOffMyLand", "Spearman", 2),   // Farmer: Get Off My Land!
+            // First picks by theme, one pack per archetype; swap any by changing the number here (or the sprite in the library).
+            new Row("4GTN_ForgottenTechnique", "Monk", 3),   // 4GTN: Forgotten Technique
+            new Row("4GTN_PerfectPrecision", "Monk", 12),   // 4GTN: Perfect Precision
+            new Row("4GTN_CalculatedCounter", "Monk", 19),   // 4GTN: Calculated Counter
+            new Row("4GTN_SilentMotion", "Monk", 36),   // 4GTN: Silent Motion
+            new Row("4GTN_TheForgottenOne", "Monk", 45),   // 4GTN: The Forgotten One
+            new Row("OrcBrute_BrutalOverpower", "Berserker", 8),   // Orc Brute: Brutal Overpower
+            new Row("OrcBrute_ThickHide", "Berserker", 13),   // Orc Brute: Thick Hide
+            new Row("OrcBrute_BannerOfConquest", "Berserker", 20),   // Orc Brute: Banner of Conquest
+            new Row("OrcBrute_BloodAndFury", "Berserker", 29),   // Orc Brute: Blood and Fury
+            new Row("OrcBrute_CrushingCharge", "Berserker", 42),   // Orc Brute: Crushing Charge
+            new Row("Cleric_DivineIntervention", "Prist", 1),   // Cleric: Divine Intervention
+            new Row("Cleric_SmiteTheUnholy", "Prist", 10),   // Cleric: Smite the Unholy
+            new Row("Cleric_Consecration", "Prist", 20),   // Cleric: Consecration
+            new Row("Cleric_BlessingOfProtection", "Prist", 30),   // Cleric: Blessing of Protection
+            new Row("Cleric_SacredRestoration", "Prist", 40),   // Cleric: Sacred Restoration
+            new Row("Engineer_DeployTurret", "Lightning mage", 5),   // Engineer: Deploy Turret
+            new Row("Engineer_ImprovisedEngineering", "Lightning mage", 15),   // Engineer: Improvised Engineering
+            new Row("Engineer_EmergencyRepairs", "Lightning mage", 25),   // Engineer: Emergency Repairs
+            new Row("Engineer_Overclock", "Lightning mage", 35),   // Engineer: Overclock
+            new Row("Engineer_ConcussiveBlast", "Lightning mage", 45),   // Engineer: Concussive Blast
+            new Row("Lorekeeper_KnowledgeIsPower", "Bard", 4),   // Lorekeeper: Knowledge Is Power
+            new Row("Lorekeeper_ExposeWeakness", "Bard", 14),   // Lorekeeper: Expose Weakness
+            new Row("Lorekeeper_Foreknowledge", "Bard", 24),   // Lorekeeper: Foreknowledge
+            new Row("Lorekeeper_AncientWords", "Bard", 34),   // Lorekeeper: Ancient Words
+            new Row("Lorekeeper_ScholarOfTheArena", "Bard", 44),   // Lorekeeper: Scholar of the Arena
+            new Row("Monstrosity_UnnaturalConstitution", "Earth magician", 6),   // Monstrosity: Unnatural Constitution
+            new Row("Monstrosity_AbominableRegeneration", "Earth magician", 16),   // Monstrosity: Abominable Regeneration
+            new Row("Monstrosity_BehindTheBarnDoor", "Earth magician", 26),   // Monstrosity: Behind the Barn Door
+            new Row("Monstrosity_Earthshaker", "Earth magician", 36),   // Monstrosity: Earthshaker
+            new Row("Monstrosity_TooAngryToDie", "Earth magician", 46),   // Monstrosity: Too Angry to Die
+            new Row("SpaceRanger_JetpackEvasion", "Archer", 7),   // Space Ranger: Jetpack Evasion
+            new Row("SpaceRanger_EnergyShield", "Archer", 17),   // Space Ranger: Energy Shield
+            new Row("SpaceRanger_TargetingComputer", "Archer", 27),   // Space Ranger: Targeting Computer
+            new Row("SpaceRanger_OverchargedWeaponry", "Archer", 37),   // Space Ranger: Overcharged Weaponry
+            new Row("SpaceRanger_CloseQuartersProtocol", "Archer", 47),   // Space Ranger: Close Quarters Protocol
         };
 
         [MenuItem("Tools/Kaiju/Skills/Fill Skill Icon Library")]

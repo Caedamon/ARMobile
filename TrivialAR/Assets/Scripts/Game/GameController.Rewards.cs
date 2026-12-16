@@ -1,4 +1,5 @@
 // File: Assets/Scripts/Game/GameController.Rewards.cs
+using System.Collections.Generic;
 using Economy;
 using Fighters;
 using UnityEngine;
@@ -64,11 +65,51 @@ namespace Game
             _rewards.cards.Add(RewardCard.Gold(amount, purse ? "A purse of Gold" : "Gold", purse ? "Dropped by a fallen foe" : "Prize money"));
         }
 
-        /// <summary>Gems are not in the game yet: whatever awards them later calls this, and the Gem card is shown.</summary>
-        void RewardGems(int amount, string why)
+        /// <summary>A Gem card for the reveal (the Gems were already added). The gem picture and colour follow the boss difficulty.</summary>
+        void RewardGems(int amount, string why, BossDifficulty look = BossDifficulty.Normal)
         {
             if (_rewards == null || amount <= 0) return;
-            _rewards.cards.Add(RewardCard.Gems(amount, why));
+            var skin = ShopConfig.Current.skin;
+            _rewards.cards.Add(RewardCard.Gems(amount, why, skin != null ? skin.Gem(look) : null, BossDifficulties.Colour(look)));
+        }
+
+        // ------------------------------------------------------------------ Gems from bosses (earn-only; numbers in ShopConfig)
+        /// <summary>Called when finale cards are rolled: each Boss card gets a difficulty, and Hard / Epic bosses a few extra levels.</summary>
+        void RollBossDifficulties(List<FightCard> cards)
+        {
+            if (cards == null) return;
+            var cfg = ShopConfig.Current;
+            foreach (var c in cards)
+            {
+                if (c == null || c.mode != FightMode.Boss || c.enemy == null) continue;
+                c.bossDifficulty = cfg.RollBossDifficulty(_rng);
+                int extra = cfg.BossExtraLevels(c.bossDifficulty);
+                if (extra > 0) ProgressionRules.ScaleToLevel(c.enemy, c.enemy.level + extra, _rng);
+                if (debugLogs) Debug.Log("[Game] Boss difficulty: " + c.bossDifficulty + " (Lv " + c.enemy.level + ")");
+            }
+        }
+
+        BossDifficulty CurrentBossDifficulty
+        {
+            get { return _card != null && _card.mode == FightMode.Boss ? _card.bossDifficulty : BossDifficulty.Normal; }
+        }
+
+        /// <summary>A boss was beaten: rolls the Gems, adds them (saved at once in shop.json), a line for the result screen and a Gem card.</summary>
+        void BossGems()
+        {
+            var d = CurrentBossDifficulty;
+            int gems = ShopConfig.Current.RollBossGems(d, _rng);
+            if (gems <= 0) return;
+            GemWallet.Add(gems, BossDifficulties.Label(d) + " boss");
+            _goldLine = JoinLines(_goldLine, "+" + gems + (gems == 1 ? " Gem" : " Gems"));
+            RewardGems(gems, BossDifficulties.Label(d) + " boss defeated", d);
+        }
+
+        /// <summary>The victory cue for a boss: Epic bosses have their own (falls back to the boss cue when it has no clips).</summary>
+        ArenaSoundPool BossVictoryCue()
+        {
+            if (CurrentBossDifficulty == BossDifficulty.Epic && Sounds.epicBossVictory != null && Sounds.epicBossVictory.HasAny) return Sounds.epicBossVictory;
+            return Sounds.bossVictory;
         }
 
         void RewardLoot(LootDrops.Result loot)

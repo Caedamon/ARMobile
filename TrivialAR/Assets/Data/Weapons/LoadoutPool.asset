@@ -25,6 +25,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 6
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -41,6 +43,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 2
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -57,6 +61,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 1
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -73,6 +79,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 2
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -89,6 +97,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 1
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -105,6 +115,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 2
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -121,6 +133,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 7
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -137,6 +151,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 1
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -153,6 +169,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 2
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -169,6 +187,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 3
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -185,6 +205,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 0
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -201,6 +223,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 3
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -217,6 +241,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 1
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -233,6 +259,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 1
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -249,6 +277,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 6
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -265,6 +295,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 6
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -281,6 +313,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 2
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -297,6 +331,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 2
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -313,6 +349,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 2
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -329,6 +367,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 7
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -345,6 +385,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 7
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -361,6 +403,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 7
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -377,6 +421,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 1
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -393,6 +439,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 1
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -409,6 +457,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 1
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -425,6 +475,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 8
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -441,6 +493,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 8
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -457,6 +511,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 8
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -474,6 +530,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 5
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -490,6 +548,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 5
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -506,6 +566,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 2
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -522,6 +584,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 1
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -538,6 +602,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 1
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -554,6 +620,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 11400000, guid: 038d20084a8d0654b846630bcf1652d6, type: 2}
+    category: 4
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -570,6 +638,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 2
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -586,6 +656,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 5
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -602,6 +674,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 5
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -618,6 +692,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 5
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -634,6 +710,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 5
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -650,6 +728,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 11400000, guid: 038d20084a8d0654b846630bcf1652d6, type: 2}
+    category: 4
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -666,6 +746,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 3
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -682,6 +764,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 3
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -698,6 +782,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 3
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -714,6 +800,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 3
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -730,6 +818,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 4
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -746,6 +836,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 11400000, guid: 038d20084a8d0654b846630bcf1652d6, type: 2}
+    category: 4
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -762,6 +854,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 11400000, guid: 038d20084a8d0654b846630bcf1652d6, type: 2}
+    category: 4
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -778,6 +872,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 1
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -794,6 +890,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 1
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -810,6 +908,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 1
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -826,6 +926,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 2
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -842,6 +944,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 3
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -859,6 +963,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 10
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -875,6 +981,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 10
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -891,6 +999,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 10
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -907,6 +1017,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 10
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -923,6 +1035,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 10
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -939,6 +1053,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 10
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -955,6 +1071,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 10
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -971,6 +1089,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 11400000, guid: 038d20084a8d0654b846630bcf1652d6, type: 2}
+    category: 10
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -987,6 +1107,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 10
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -1003,6 +1125,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 10
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -1019,6 +1143,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 10
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -1035,6 +1161,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 10
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -1052,6 +1180,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 11
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -1068,6 +1198,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 11
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -1085,6 +1217,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 2
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -1101,6 +1235,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 1
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -1117,6 +1253,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 7
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}
@@ -1133,6 +1271,8 @@ MonoBehaviour:
     nameLocked: 1
     alwaysPaired: 0
     template: {fileID: 0}
+    category: 8
+    expansionOnly: 0
     mainEuler: {x: 0, y: 0, z: 0}
     mainOffset: {x: 0, y: 0, z: 0}
     offhandEuler: {x: 0, y: 0, z: 0}

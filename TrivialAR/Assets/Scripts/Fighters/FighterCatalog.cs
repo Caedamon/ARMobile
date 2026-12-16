@@ -28,13 +28,16 @@ namespace Fighters
         [Tooltip("The archetypes (classes): lore for the Codex pages and small stat modifiers. Optional: without it every fighter fights as before.")]
         public ArchetypeLibrary archetypes;
 
-        [Tooltip("The buyable expansion characters (Tools > Kaiju > Fighters > Register Expansion Characters). While one is unavailable it is never rolled, even if its model is in this catalog.")]
+        [Tooltip("The purchasable characters (Tools > Kaiju > Expansion). They are never random opponents, allies or bosses, and are recruits only once bought (CharacterAvailability), whatever prefabs they have here.")]
         public ExpansionCharacters expansion;
+
+        // Lets code without a catalog (ProgressionRules, GrowthRules) find a fighter's archetype for its growth multipliers.
+        void OnEnable() { GrowthRules.RegisterArchetypeResolver(ArchetypeOf); }
 
         /// <summary>The archetype of a model id, or null.</summary>
         public ArchetypeDefinition ArchetypeOf(string modelId)
         {
-            return archetypes != null ? archetypes.Find(modelId) : null;
+            return archetypes != null ? archetypes.FindForFighter(modelId) : null;   // also expansion archetypes that are not in the Codex yet (skills, talent pages)
         }
 
         public Model Find(string id)
@@ -60,17 +63,19 @@ namespace Fighters
             return tag != null ? tag.Gender : FighterGender.NotSet;
         }
 
-        public List<Model> ForSide(FighterSide side)
+        /// <summary>The models that may be rolled for this pool (CharacterAvailability decides; standard characters as always).</summary>
+        public List<Model> ForPool(FighterPool pool)
         {
             var list = new List<Model>();
             foreach (var m in models)
-            {
-                if (m == null) continue;
-                if (expansion != null && expansion.BlocksRandom(m.id)) continue;   // expansion-only: never among the random recruits (or opponents)
-                var prefab = side == FighterSide.Player ? m.playerPrefab : m.enemyPrefab;
-                if (prefab != null) list.Add(m);
-            }
+                if (CharacterAvailability.InPool(this, m, pool)) list.Add(m);
             return list;
+        }
+
+        /// <summary>The older two-way question: Player = the recruit pool, Enemy = the random-opponent pool.</summary>
+        public List<Model> ForSide(FighterSide side)
+        {
+            return ForPool(side == FighterSide.Player ? FighterPool.Recruit : FighterPool.Enemy);
         }
     }
 }

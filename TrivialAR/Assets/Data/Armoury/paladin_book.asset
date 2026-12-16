@@ -21,14 +21,19 @@ MonoBehaviour:
 
     <i>Off-hand
     weapon: held in the left hand next to a one-handed weapon.</i>'
+  category: 11
+  offhandCategory: 0
+  expansionOnly: 0
   visualPrefab: {fileID: 7510669722162865991, guid: f14bba57be838b647a596f876bb61d1b, type: 3}
   offhandVisualPrefab: {fileID: 0}
   baseDamage: 10
   damageScalar: 1
   reach: 0.1
+  offhandDamagePart: 0
   attackClips: []
   moveset: {fileID: 0}
   largeOnly: 0
+  bossOnly: 0
   armouryType: Magic, one-handed (off-hand)
   hideStats: 1
   mainEuler: {x: 0, y: 0, z: 0}

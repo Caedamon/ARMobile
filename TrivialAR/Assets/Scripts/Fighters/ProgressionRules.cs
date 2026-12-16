@@ -10,7 +10,8 @@ namespace Fighters
         public int levelsGained;
         public int pointsGained;                              // free stat points earned (spent on the Hero pages of the Book)
         public int talentPointsGained;                        // talent points earned (same amount as the stat points)
-        public List<string> statGains = new List<string>();   // e.g. "MIGHT +1"
+        public List<string> statGains = new List<string>();   // e.g. "MIGHT +1", and the growth lines ("Maximum HP +27")
+        public GrowthGain growth;                              // permanent stats added by these levels, all together (stats overhaul)
     }
 
     /// <summary>
@@ -87,6 +88,7 @@ namespace Fighters
             while (d.xp >= XpToNext(d.level))
             {
                 d.xp -= XpToNext(d.level);
+                result.growth.Add(GrowthRules.ApplyLevelUp(d));   // from the attributes as they are now, before this level's points
                 d.level++;
                 result.levelsGained++;
                 int pts = PointsForReaching(d.level);
@@ -96,6 +98,7 @@ namespace Fighters
                 d.talentPointsEarned += pts;
                 result.talentPointsGained += pts;
             }
+            if (result.levelsGained > 0) result.statGains.AddRange(GrowthRules.Lines(result.growth));
             return result;
         }
 
@@ -104,6 +107,7 @@ namespace Fighters
         {
             while (d.level < level)
             {
+                GrowthRules.ApplyLevelUp(d);   // same growth as a hero, from the attributes it has before this level's point
                 d.level++;
                 GrowStat(d, rng);
             }
@@ -140,8 +144,16 @@ namespace Fighters
         public const string Shield = "Shield";
         public const string TwoHand = "TwoHand";
         public const string Dual = "Dual";
+        // Ranged1 (Expansion Arena only): shooting (bows, crossbows, guns) and spellcasting (wands, staves). Stored in the same
+        // FighterData.proficiency list under these keys, so old saves simply start at 0. Not in ProfKeys on purpose: the Standard Arena
+        // screens that list proficiencies stay as they are until there is UI for these two.
+        public const string Ranged = "Ranged";
+        public const string Magic = "Magic";
         public const int ProfMaxLevel = 10;
         public static readonly string[] ProfKeys = { Unarmed, OneHand, Shield, TwoHand, Dual };
+
+        /// <summary>The proficiency a ranged hit of this damage kind trains and uses: Physical = Ranged, Magical = Magic.</summary>
+        public static string RangedStyleKey(DamageKind kind) { return kind == DamageKind.Magical ? Magic : Ranged; }
 
         public static string StyleKey(WeaponDefinition def)
         {
@@ -169,6 +181,8 @@ namespace Fighters
                 case Shield:  return "Sword & shield";
                 case TwoHand: return "Two-handed";
                 case Dual:    return "Dual wield";
+                case Ranged:  return "Ranged";
+                case Magic:   return "Magic";
                 default:      return key;
             }
         }

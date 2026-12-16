@@ -60,6 +60,8 @@ namespace Weaponary
         float _baseAttackRange;
         bool _rangeCaptured;
         GameObject _rightVisual, _leftVisual;
+        Quaternion _rightGrip = Quaternion.identity;   // the main-hand model's normal rotation in the socket (set in Equip)
+        bool _shootGrip;
         QualityAura _rightAura, _leftAura;
         int _lastClipIndex = -1;
         bool _warned;
@@ -104,6 +106,8 @@ namespace Weaponary
                     _rightVisual.transform.localRotation = Quaternion.Euler(def.mainEuler);
                     _rightVisual.transform.localPosition = CreatorOffset(def.visualPrefab) + def.mainOffset;
                 }
+                _rightGrip = _rightVisual.transform.localRotation;
+                _shootGrip = false;
 
                 var wd = _rightVisual.GetComponent<WeaponDamage>();
                 if (wd == null) wd = _rightVisual.AddComponent<WeaponDamage>();
@@ -140,6 +144,19 @@ namespace Weaponary
             }
 
             if (_motor != null) _motor.attackRange = def.reach;
+        }
+
+        /// <summary>
+        /// While a ranged shot plays the main-hand model takes the weapon's Shoot Grip Turn on top of its grip; back to the grip otherwise.
+        /// Called by FighterBrain on every state change; does nothing for weapons without a turn.
+        /// </summary>
+        public void SetShootGrip(bool shooting)
+        {
+            if (_rightVisual == null || Current == null) return;
+            if (!shooting && !_shootGrip) return;
+            _shootGrip = shooting;
+            var turn = Current.shootGripTurn;
+            _rightVisual.transform.localRotation = shooting && turn != Vector3.zero ? _rightGrip * Quaternion.Euler(turn) : _rightGrip;
         }
 
         public void Unequip()

@@ -30,7 +30,7 @@ namespace Game
         public MerchantTalk(IList<ShopItemDefinition> stock = null)
         {
             _data = MerchantDialogue.Current;
-            if (stock != null) foreach (var s in stock) if (s != null) _stock.Add(s);
+            if (stock != null) foreach (var s in stock) if (s != null && !s.PaidInGems) _stock.Add(s);   // he recommends what is on the shelf; ascension is not
         }
 
         public string MerchantName { get { return string.IsNullOrEmpty(_data.merchantName) ? "Murray" : _data.merchantName; } }
@@ -87,9 +87,10 @@ namespace Game
         public string Browse(ShopItemDefinition item, ItemQuality quality)
         {
             if (item == null) return null;
+            bool gems = item.PaidInGems;   // an ascension scroll: only his own comments on it (the general lines quote a price in Gold)
 
-            // his own opinion about THIS item, when it has any (most of the time)
-            if (item.murrayComments != null && item.murrayComments.Length > 0 && _rng.NextDouble() < 0.85)
+            // his own opinion about THIS item, when it has any (most of the time; always for an ascension scroll)
+            if (item.murrayComments != null && item.murrayComments.Length > 0 && (gems || _rng.NextDouble() < 0.85))
             {
                 int last;
                 if (!_lastComment.TryGetValue(item.Id, out last)) last = -1;
@@ -97,6 +98,7 @@ namespace Game
                 _lastComment[item.Id] = last;
                 if (!string.IsNullOrEmpty(own)) return own;
             }
+            if (gems) return null;
 
             if (_stock.Count > 1 && _rng.NextDouble() < 0.25)
             {

@@ -10,9 +10,6 @@ namespace Game
     /// </summary>
     public static class RunPlanner
     {
-        // Opponent level compared to the hero's. Mostly even, sometimes easier, sometimes a risky one.
-        static readonly int[] LevelOffsets = { -1, 0, 0, 1, 1, 2 };
-
         /// <summary>
         /// Three cards for one of the regular fights: a mix of Death Matches, Duels and Group Fights.
         /// A Group Fight is the hero + groupAllies teammates against groupFoes opponents.
@@ -23,7 +20,8 @@ namespace Game
             var modes = new FightMode[3];
             for (int i = 0; i < 3; i++)
             {
-                offsets[i] = LevelOffsets[rng.Next(LevelOffsets.Length)];
+                // Same band as everywhere else (ProgressionRules.RollEnemyLevel): within +/-1, a tougher +2/+3 only from level 6.
+                offsets[i] = ProgressionRules.RollEnemyLevel(hero.level, rng) - hero.level;
                 double r = rng.NextDouble();
                 modes[i] = r < 0.40 ? FightMode.DeathMatch : (r < 0.70 ? FightMode.Duel : FightMode.Group);
             }
@@ -70,7 +68,7 @@ namespace Game
 
             for (int i = 0; i < Math.Max(0, allies); i++)
             {
-                var a = FighterGenerator.Generate(catalog, FighterSide.Player, rng, hero.level);
+                var a = FighterGenerator.Generate(catalog, FighterPool.Ally, rng, hero.level);   // random teammates: standard characters only
                 ProgressionRules.ScaleToLevel(a, Math.Max(1, hero.level + rng.Next(-1, 1)), rng);   // a level below you, or level with you
                 card.allies.Add(a);
             }
@@ -93,7 +91,7 @@ namespace Game
             FighterData best = null;
             for (int i = 0; i < 300; i++)
             {
-                var e = FighterGenerator.Generate(catalog, FighterSide.Enemy, rng, hero.level);
+                var e = FighterGenerator.Generate(catalog, FighterPool.Boss, rng, hero.level);
                 if (best == null || e.tier > best.tier) best = e;
                 if (best.tier == FighterTier.Elite) break;
             }

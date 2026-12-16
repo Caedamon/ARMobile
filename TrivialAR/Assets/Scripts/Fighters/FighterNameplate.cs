@@ -22,6 +22,10 @@ namespace Fighters
 
         TextMeshPro _text;
         Camera _cam;
+        FighterData _data;                  // the hero shown: the label follows their quality, level and name (an ascension in the shop changes the quality)
+        FighterTier _shownTier;
+        int _shownLevel;
+        string _shownName;
 
         public void Build(FighterData d)
         {
@@ -36,49 +40,59 @@ namespace Fighters
             _text.alignment = autoHeight ? TextAlignmentOptions.Bottom : TextAlignmentOptions.Center;
             if (autoHeight) _text.rectTransform.pivot = new Vector2(0.5f, 0f);
             _text.fontSize = fontSize;
-            _text.color = FighterTiers.Tint(d.tier);
-            _text.text = d.displayName + "\n<size=70%>" + FighterTiers.Label(d.tier) + " - Lv " + d.level + "</size>";
+            _data = d;
+            ShowData();
+        }
+
+        void ShowData()
+        {
+            if (_text == null || _data == null) return;
+            _shownTier = _data.tier; _shownLevel = _data.level; _shownName = _data.displayName;
+            _text.color = FighterTiers.Tint(_data.tier);
+            _text.text = _data.displayName + "\n<size=70%>" + FighterTiers.Label(_data.tier) + " - Lv " + _data.level + "</size>";
         }
 
         // Where the bottom of the label goes: just above the top of the body mesh (or the head bone, if the mesh can't be measured).
         float PlateHeight()
         {
             if (!autoHeight) return height;
+            return TopOfHead(transform, height - gapAboveHead) + gapAboveHead;
+        }
 
+        /// <summary>The top of the fighter's head in its own local units (also used by EnemyHealthBar); 'fallback' when nothing can be measured.</summary>
+        public static float TopOfHead(Transform root, float fallback)
+        {
             // Head bone (humanoid head, or the PortraitAnchor that FighterIdentity puts on the head).
             Transform head = null;
-            var anim = GetComponentInChildren<Animator>();
+            var anim = root.GetComponentInChildren<Animator>();
             if (anim != null && anim.isHuman) head = anim.GetBoneTransform(HumanBodyBones.Head);
             if (head == null)
             {
-                foreach (var t in GetComponentsInChildren<Transform>())
+                foreach (var t in root.GetComponentsInChildren<Transform>())
                     if (t.name == "PortraitAnchor") { head = t; break; }
             }
             bool haveHead = head != null;
-            float headY = haveHead ? transform.InverseTransformPoint(head.position).y : 0f;
+            float headY = haveHead ? root.InverseTransformPoint(head.position).y : 0f;
 
             // Top of the body (skinned meshes only, so a raised weapon doesn't count).
             float topY = float.NegativeInfinity;
-            foreach (var r in GetComponentsInChildren<SkinnedMeshRenderer>())
+            foreach (var r in root.GetComponentsInChildren<SkinnedMeshRenderer>())
             {
                 var wb = r.bounds;
-                float y = transform.InverseTransformPoint(new Vector3(wb.center.x, wb.max.y, wb.center.z)).y;
+                float y = root.InverseTransformPoint(new Vector3(wb.center.x, wb.max.y, wb.center.z)).y;
                 if (y > topY) topY = y;
             }
             bool haveTop = !float.IsNegativeInfinity(topY);
 
-            float result;
-            if (haveTop && haveHead) result = Mathf.Max(Mathf.Min(topY, headY + 1.0f), headY + 0.25f);   // never inside the head, never absurdly high
-            else if (haveTop) result = topY;
-            else if (haveHead) result = headY + 0.45f;
-            else return height;
-
-            return result + gapAboveHead;
+            if (haveTop && haveHead) return Mathf.Max(Mathf.Min(topY, headY + 1.0f), headY + 0.25f);   // never inside the head, never absurdly high
+            if (haveTop) return topY;
+            return haveHead ? headY + 0.45f : fallback;
         }
 
         void LateUpdate()
         {
             if (_text == null) return;
+            if (_data != null && (_data.tier != _shownTier || _data.level != _shownLevel || _data.displayName != _shownName)) ShowData();
             if (_cam == null) _cam = Camera.main;
             if (_cam == null) return;
             _text.transform.rotation = _cam.transform.rotation;

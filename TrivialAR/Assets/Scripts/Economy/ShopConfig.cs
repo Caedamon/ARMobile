@@ -7,7 +7,7 @@ namespace Economy
 {
     /// <summary>
     /// The shop's settings in one asset (Assets/Resources/ShopConfig.asset, made by Tools > Kaiju > Shop > Set Up Shop):
-    /// the list of items for sale, how much Gold a fight pays, and a few shop rules. Prices and effect strengths are on the item assets.
+    /// the list of items for sale, how much Gold a fight pays, how many Gems a boss gives, and a few shop rules. Prices and effect strengths are on the item assets.
     /// </summary>
     [CreateAssetMenu(fileName = "ShopConfig", menuName = "Kaiju/Shop Config")]
     public sealed class ShopConfig : ScriptableObject
@@ -71,6 +71,66 @@ namespace Economy
         [Min(0f)] public float resurrectionDropWeight = 0.5f;
         [Tooltip("When an item drops, how its quality is rolled: Normal, Magical, Legendary (relative). Only qualities the item is sold in can drop.")]
         public float[] dropQualityWeights = { 65f, 25f, 10f };
+
+        [Header("Gems (earn-only: never sold for Gold or real money). Index 0 Normal, 1 Hard, 2 Epic.")]
+        [Tooltip("How often a finale boss is Normal, Hard or Epic (relative).")]
+        public float[] bossDifficultyWeights = { 60f, 30f, 10f };
+        [Tooltip("Extra levels a Normal, Hard or Epic boss gets on top of the GameController's Boss Level Bonus.")]
+        public int[] bossDifficultyExtraLevels = { 0, 1, 2 };
+        [Tooltip("Fewest Gems a boss victory gives, per difficulty.")]
+        public int[] bossGemsMin = { 1, 2, 3 };
+        [Tooltip("Most Gems a boss victory gives, per difficulty. Every whole number from Min to Max is equally likely.")]
+        public int[] bossGemsMax = { 3, 4, 5 };
+        [Min(1)] public int maxGems = 999999;
+
+        [Header("Ascension (Gems). Index = the quality a hero ascends FROM: 0 Pathetic, 1 Normal, 2 High Quality, 3 Elite (Legendary: expansion only).")]
+        [Tooltip("Attribute points one ascension step gives, to place on the Hero pages. Points that cannot fit under the attribute cap become talent points instead. The Gem price is on each scroll asset.")]
+        public int[] ascensionStatPoints = { 5, 7, 8, 7 };
+
+        static int Pick(int[] values, BossDifficulty d, int fallback)
+        {
+            int i = (int)d;
+            if (values == null || values.Length == 0) return fallback;
+            return values[Mathf.Clamp(i, 0, values.Length - 1)];
+        }
+
+        public int AscensionStatPoints(FighterTier from)
+        {
+            int i = (int)from;
+            if (ascensionStatPoints == null || i < 0 || i >= ascensionStatPoints.Length) return 0;
+            return Mathf.Max(0, ascensionStatPoints[i]);
+        }
+
+        public BossDifficulty RollBossDifficulty(System.Random rng)
+        {
+            float total = 0f;
+            int n = bossDifficultyWeights != null ? Mathf.Min(3, bossDifficultyWeights.Length) : 0;
+            for (int i = 0; i < n; i++) total += Mathf.Max(0f, bossDifficultyWeights[i]);
+            if (total <= 0f) return BossDifficulty.Normal;
+            double r = rng.NextDouble() * total;
+            for (int i = 0; i < n; i++)
+            {
+                r -= Mathf.Max(0f, bossDifficultyWeights[i]);
+                if (r < 0) return (BossDifficulty)i;
+            }
+            return (BossDifficulty)(n - 1);
+        }
+
+        public int BossExtraLevels(BossDifficulty d) { return Mathf.Max(0, Pick(bossDifficultyExtraLevels, d, 0)); }
+
+        public void BossGemRange(BossDifficulty d, out int min, out int max)
+        {
+            min = Mathf.Max(0, Pick(bossGemsMin, d, 1));
+            max = Mathf.Max(min, Pick(bossGemsMax, d, min));
+        }
+
+        /// <summary>A random whole number in the difficulty's range, every value equally likely.</summary>
+        public int RollBossGems(BossDifficulty d, System.Random rng)
+        {
+            int min, max;
+            BossGemRange(d, out min, out max);
+            return rng.Next(min, max + 1);
+        }
 
         public int FinaleGold(FightMode mode)
         {

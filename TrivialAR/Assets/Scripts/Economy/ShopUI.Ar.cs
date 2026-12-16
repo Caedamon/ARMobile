@@ -21,6 +21,10 @@ namespace Economy
         public event Action<ItemQuality> ArQualityChosen;
         /// <summary>Buy was tapped. Raised after the attempt, bought or not (the shopkeeper reacts to both).</summary>
         public event Action<PurchaseResult, ShopItemDefinition, ItemQuality> ArPurchased;
+        /// <summary>Murray has something to say (reading a book, ascending ...): the stall's shopkeeper says it in his bubble.</summary>
+        public event Action<string> ArMurraySays;
+        /// <summary>What is for sale changed during the visit (the hero ascended, so their next ascension scroll is another one): the stall restocks.</summary>
+        public event Action ArStockChanged;
 
         const float ArSheetW = 980f, ArSheetH = 640f;
 
@@ -118,6 +122,7 @@ namespace Economy
             }
 
             var item = _arItem; var q = _arQuality;
+            if (item.PaidInGems) { AddArAscension(r, item); RefreshGoldTexts(); return; }
             var qc = ItemQualities.Colour(q);
             int price = item.Price(q);
             var check = ShopService.CanBuy(item, q);
@@ -185,10 +190,55 @@ namespace Economy
             RefreshGoldTexts();
         }
 
+        // The sheet for the hero's ascension scroll: the same facts and the same Ascend as the Ascension tab of the 2D shop (TryAscend there).
+        void AddArAscension(RectTransform r, ShopItemDefinition item)
+        {
+            var hero = FighterSession.PlayerFighter;
+            if (hero == null) return;
+            var next = (FighterTier)Mathf.Min((int)hero.tier + 1, (int)Ascension.Top);
+            var tint = FighterTiers.Tint(next);
+            int cost = Ascension.Cost(item);
+            string why;
+            bool can = Ascension.CanAscend(hero, item, out why);
+            bool poor = !GemWallet.CanAfford(cost);
+            var gemColour = BossDifficulties.Colour(BossDifficulty.Normal);
+
+            AddSlot(r, item, tint, 24f, 24f, 160f);
+
+            var name = FitTxt(r, "Name", item.displayName, 42f, 24f, tint, TextAlignmentOptions.Left, FontStyles.Bold);
+            Place(name.rectTransform, 204f, 18f, 470f, 56f);
+
+            var who = FitTxt(r, "For", "For " + hero.displayName + " (" + FighterTiers.Label(hero.tier) + ").  You have " + GemWallet.Gems + (GemWallet.Gems == 1 ? " Gem." : " Gems."),
+                             26f, 18f, _skin.mutedText, TextAlignmentOptions.Left);
+            Place(who.rectTransform, 204f, 74f, 470f, 34f);
+
+            var lore = FitTxt(r, "Lore", item.LoreText, 26f, 18f, _skin.mutedText, TextAlignmentOptions.TopLeft, FontStyles.Italic);
+            lore.textWrappingMode = TextWrappingModes.Normal;
+            Place(lore.rectTransform, 204f, 108f, 470f, 94f);
+
+            var desc = FitTxt(r, "Desc", "Effect: " + Ascension.Preview(hero).Replace("\n", ".  "), 29f, 20f, _skin.text, TextAlignmentOptions.TopLeft, FontStyles.Bold);
+            desc.textWrappingMode = TextWrappingModes.Normal;
+            Place(desc.rectTransform, 24f, 206f, 640f, 88f);
+
+            var gem = Img(r, "Gem", _skin.gemSmall, gemColour, false);
+            gem.preserveAspect = true;
+            Place(gem.rectTransform, 696f, 40f, 40f, 46f);
+            var pt = FitTxt(r, "Price", cost + (cost == 1 ? " Gem" : " Gems"), 40f, 22f, poor ? _skin.bad : gemColour, TextAlignmentOptions.Left, FontStyles.Bold);
+            Place(pt.rectTransform, 744f, 36f, 210f, 54f);
+
+            var buy = Btn(r, "Ascend", "Ascend", _skin.buttonNormal, _skin.buttonPressed, _skin.buttonDisabled,
+                          680f, 130f, 276f, 100f, 46f, Color.white, new Color(0.55f, 0.12f, 0.10f));
+            buy.dimmed = !can;
+            buy.Apply();
+            var ai = item;
+            buy.onClick = () => TryAscend(ai);
+        }
+
         // ------------------------------------------------------------------ buying
         void TryBuyAr()
         {
             if (_arItem == null) { SetArMessage("Tap a scroll or book first.", _skin.mutedText); return; }
+            if (_arItem.PaidInGems) { TryAscend(_arItem); return; }
             var item = _arItem; var q = _arQuality;
             var check = ShopService.CanBuy(item, q);
             if (check != PurchaseResult.Ok)

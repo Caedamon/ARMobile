@@ -16,12 +16,22 @@ MonoBehaviour:
   weaponClass: 4
   description: A knight's sword behind a tall steel tower shield. When it blocks,
     it rings.
+  category: 1
+  offhandCategory: 10
+  expansionOnly: 0
   visualPrefab: {fileID: 4716712336500514737, guid: 3b1010f3dabc4874aaa44790167ed977, type: 3}
   offhandVisualPrefab: {fileID: 3552314190583999119, guid: 9722cfa65a5d9f44dab7caf7467da53a, type: 3}
   baseDamage: 26
   damageScalar: 1
   reach: 0.1
+  offhandDamagePart: 0
   attackClips: []
   moveset: {fileID: 11400000, guid: d390bcf25599a4147aeaab0ad1c9c382, type: 2}
+  largeOnly: 0
+  bossOnly: 0
+  armouryType: 
+  hideStats: 0
+  mainEuler: {x: 0, y: 0, z: 0}
+  mainOffset: {x: 0, y: 0, z: 0}
   offhandEuler: {x: 0, y: 0, z: 0}
   offhandOffset: {x: 0, y: 0, z: 0}

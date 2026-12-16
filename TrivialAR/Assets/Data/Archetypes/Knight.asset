@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb6a05155c6dfc9438082102e82b62d9, type: 3}
+  m_Name: Knight
+  m_EditorClassIdentifier: Assembly-CSharp::Fighters.ArchetypeDefinition
+  archetypeId: Knight
+  displayName: Knight
+  classification: 0
+  modelIds:
+  - Knight
+  description: Trained in the disciplined arts of warfare, Knights rely on sturdy
+    armour, unwavering resolve and reliable martial techniques. They may lack the
+    raw ferocity of Barbarians, but few opponents can match their endurance in prolonged
+    combat.
+  modifiers:
+  - kind: 0
+    points: 1
+  - kind: 5
+    points: 1
+  - kind: 4
+    points: -1
+  baseStats:
+    hasBaseStats: 1
+    maxHealth: 150
+    physicalPower: 14
+    magicalPower: 2
+    healingPower: 4
+    armour: 14
+    resistance: 6
+    hpGrowth: 1.2
+    physicalGrowth: 1.2
+    magicalGrowth: 0.5
+    healingGrowth: 0.6
+    armourGrowth: 1.4
+    resistanceGrowth: 0.9
+  abilities: []
+  skills: []
+  creatureTags: 1
+  variantModelIds: []
+  signatureLoadout: {fileID: 0}
+  combatNature: 1
+  isCharacter: 0
+  portraitModelId: 
+  classLabel: 
+  unlockCounterKey: 
+  undiscoveredHint: 
+  profile: []
+  weaknessLabel: Known weaknesses
+  weakness: 
+  footerLeft: 
+  footerRight: 

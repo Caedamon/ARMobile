@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Economy;
 using Fighters;
 
 namespace Game
@@ -30,6 +31,9 @@ namespace Game
         {
             get { return mode == FightMode.Boss || mode == FightMode.GroupDeathMatch || mode == FightMode.LastHero; }
         }
+
+        /// <summary>Boss cards only: how hard this boss is (decides the Gems it gives). Rolled with the card; old saves read Normal.</summary>
+        public BossDifficulty bossDifficulty = BossDifficulty.Normal;
 
         /// <summary>A card that can't be picked yet (fight types that are not built). Shows lockedTitle and "Coming soon".</summary>
         public bool locked;

@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb6a05155c6dfc9438082102e82b62d9, type: 3}
+  m_Name: Engineer
+  m_EditorClassIdentifier: Assembly-CSharp::Fighters.ArchetypeDefinition
+  archetypeId: Engineer
+  displayName: Engineer
+  classification: 0
+  modelIds:
+  - Engineer
+  description: Graduates of the Imperial workshops rather than its martial academies,
+    Engineers solve their problems with spanners, springs and a generous quantity
+    of black powder. What they lack in refined technique they make up for in ingenuity,
+    deploying contraptions that fight on their behalf. Imperial scholars dispute
+    whether this constitutes cultivation at all; the Engineers rarely stop working
+    long enough to care.
+  modifiers:
+  - kind: 4
+    points: 1
+  - kind: 5
+    points: 1
+  - kind: 3
+    points: -1
+  baseStats:
+    hasBaseStats: 1
+    maxHealth: 120
+    physicalPower: 10
+    magicalPower: 8
+    healingPower: 10
+    armour: 8
+    resistance: 6
+    hpGrowth: 1
+    physicalGrowth: 0.8
+    magicalGrowth: 1
+    healingGrowth: 1.2
+    armourGrowth: 1.1
+    resistanceGrowth: 0.9
+  abilities: []
+  skills:
+  - skill: {fileID: 11400000, guid: 25b87d54906e82d4ea39e588eb96da38, type: 2}
+    innate: 1
+  - skill: {fileID: 11400000, guid: 8ea899d1a50748c429acee724db3f5b3, type: 2}
+    innate: 1
+  - skill: {fileID: 11400000, guid: 24521744e7d31a74cb13b7c56e9280cf, type: 2}
+    innate: 0
+  - skill: {fileID: 11400000, guid: 11f09f192091cf84d9ff45c51d2d76af, type: 2}
+    innate: 0
+  - skill: {fileID: 11400000, guid: e363c481a0dd93c48822fd99f6abb980, type: 2}
+    innate: 0
+  creatureTags: 1
+  variantModelIds: []
+  signatureLoadout: {fileID: 11400000, guid: 6f494b7dddc3518469d36ef55798dfab, type: 2}
+  combatNature: 3
+  isCharacter: 0
+  portraitModelId: 
+  classLabel: 
+  unlockCounterKey: 
+  undiscoveredHint: 
+  profile: []
+  weaknessLabel: Known weaknesses
+  weakness: 
+  footerLeft: 
+  footerRight: 

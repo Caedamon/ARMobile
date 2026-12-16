@@ -443,6 +443,7 @@ namespace Game
                 case FightMode.Group: return "Team Battle";
                 case FightMode.GroupDeathMatch: return "Group Death Match";
                 case FightMode.LastHero: return "Last Hero Standing";
+                case FightMode.Expansion: return "Expansion Arena";
                 default: return "Arena Fight to the Death";
             }
         }
@@ -456,6 +457,7 @@ namespace Game
                 case FightMode.Group: return "Team Battle";
                 case FightMode.GroupDeathMatch: return "Group Death Match";
                 case FightMode.LastHero: return "Last Hero Standing";
+                case FightMode.Expansion: return "Expansion Arena";
                 default: return "Arena Fight to the Death";
             }
         }
@@ -543,6 +545,10 @@ namespace Game
                 case FightMode.LastHero:
                     o.Add("Fell in Last Hero Standing, beaten by " + who + " in " + poss + " " + nth + ".");
                     o.Add("Lost " + poss + " life in Last Hero Standing against " + who + ".");
+                    break;
+                case FightMode.Expansion:
+                    o.Add("Held the line in the Expansion Arena until " + who + " broke through.");
+                    o.Add("Fell in the Expansion Arena, struck down by " + who + " in " + poss + " " + nth + ".");
                     break;
                 default:
                     o.Add("Fell against " + who + " in an Arena Fight to the Death!");

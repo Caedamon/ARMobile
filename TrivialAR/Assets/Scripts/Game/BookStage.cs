@@ -46,6 +46,12 @@ namespace Game
         [SerializeField] string howToName = "Arena Rules";
         [Tooltip("Names shown in the Index (and on the tabs under the book, see GameUI > Book Tab Names). Memento Mori = remember that you will die.")]
         [SerializeField] string graveyardTitle = "Memento Mori";
+        [Header("Graves1: the Expansion Fallen (a part of Memento Mori, after the arena's graves)")]
+        [SerializeField] string expansionFallenTitle = "The Expansion Fallen";
+        [TextArea(2, 5)] [SerializeField] string expansionFallenIntro = "Those who went beyond the arena and did not come back. The company remembers them; the stash has already forgotten.";
+        [TextArea(2, 5)] [SerializeField] string expansionFallenEmpty = "No names here yet. Keep it that way, if you can.";
+        /// <summary>Graves1: show the Expansion Fallen even while it is empty (set by the GameController once the Expansion Arena is open).</summary>
+        public static bool ExpansionFallenVisible;
         [Tooltip("Name of the Hero pages (the level-up pages): on their bookmark and in the Index.")]
         [SerializeField] string heroName = "Hero";
         [Tooltip("Name of the section that explains what each stat means (the Stats text pages): on its bookmark and in the Index.")]
@@ -470,6 +476,8 @@ namespace Game
                 foreach (var a in codexLibrary.entries)
                 {
                     if (a == null) continue;
+                    // Purchasable archetypes are not part of the base game's Codex: no '???' page for them until they are bought.
+                    if (!CharacterAvailability.ShowInCodex(codexCatalog != null ? codexCatalog.expansion : null, a)) continue;
                     list.Add(new Spec { kind = Kind.CodexLeft, archetype = a });
                     list.Add(new Spec { kind = Kind.CodexRight, archetype = a });
                     codexEntries++;
@@ -504,22 +512,29 @@ namespace Game
             {
                 // EVERY fallen hero, newest first: the memorial on the left, the legacy on the right. A hero who fell more than once gets two more: the chronicle of his deaths.
                 // These pages are drawn on demand like the Codex (see below), so a long graveyard costs no more memory than a short one.
+                // Graves1: the arena's fallen here; those who fell in the Expansion Arena get their own part after them (see below)
                 for (int i = fallen.Count - 1; i >= 0; i--)
                 {
-                    if (fallen[i] == null) continue;
-                    bool chronicle = fallen[i].TimesFallen > 1;
-                    list.Add(new Spec { kind = Kind.GraveLeft, fallen = fallen[i] });
-                    list.Add(new Spec { kind = Kind.GraveRight, fallen = fallen[i] });
-                    if (chronicle)
-                    {
-                        list.Add(new Spec { kind = Kind.GraveLeft, fallen = fallen[i], chronicle = true });
-                        list.Add(new Spec { kind = Kind.GraveRight, fallen = fallen[i], chronicle = true });
-                    }
+                    if (fallen[i] == null || FellInExpansion(fallen[i])) continue;
+                    AddGrave(list, fallen[i]);
                     shown++;
                 }
             }
             if (shown == 0) list.Add(new Spec { kind = Kind.Empty });
             Pad(list);
+
+            // Graves1: "The Expansion Fallen", newest first, behind a title page of its own. Only once the Expansion Arena is open to the player.
+            int expShown = 0;
+            if (fallen != null) foreach (var g in fallen) if (g != null && FellInExpansion(g)) expShown++;
+            if (ExpansionFallenVisible || expShown > 0)
+            {
+                list.Add(new Spec { kind = Kind.Text, text = new BookTextPage(expansionFallenTitle,
+                    new BookTextEntry("", expShown > 0 ? expansionFallenIntro : expansionFallenEmpty)) });
+                list.Add(new Spec { kind = Kind.Blank });
+                for (int i = fallen != null ? fallen.Count - 1 : -1; i >= 0; i--)
+                    if (fallen[i] != null && FellInExpansion(fallen[i])) AddGrave(list, fallen[i]);
+                Pad(list);
+            }
             // the Roster and memorial pages join the pages drawn on demand (they lie right after the Codex)
             int tailFirst = _sectionPage[(int)Section.Roster] > 0 ? _sectionPage[(int)Section.Roster] : _sectionPage[(int)Section.Graveyard];
             if (list.Count >= tailFirst)
@@ -528,6 +543,26 @@ namespace Game
                 _codexLast = list.Count;
             }
             return list;
+        }
+
+        // A memorial spread (left: the memorial, right: the legacy), plus the Chronicle of Deaths spread for a hero who fell more than once.
+        static void AddGrave(List<Spec> list, FallenFighter g)
+        {
+            list.Add(new Spec { kind = Kind.GraveLeft, fallen = g });
+            list.Add(new Spec { kind = Kind.GraveRight, fallen = g });
+            if (g.TimesFallen > 1)
+            {
+                list.Add(new Spec { kind = Kind.GraveLeft, fallen = g, chronicle = true });
+                list.Add(new Spec { kind = Kind.GraveRight, fallen = g, chronicle = true });
+            }
+        }
+
+        /// <summary>Graves1: the hero's latest death was in the Expansion Arena (the same rule as GameController.GraveBelongsToExpansion).</summary>
+        public static bool FellInExpansion(FallenFighter g)
+        {
+            if (g == null) return false;
+            var latest = g.Latest;
+            return latest != null ? latest.mode == FightMode.Expansion : g.mode == FightMode.Expansion;
         }
 
         static void Pad(List<Spec> list)
@@ -846,6 +881,8 @@ namespace Game
         public event Action<int, int> HeroAdjusted;
         public event Action HeroConfirmed;
         public event Action HeroReset;
+        /// <summary>The "Look" button on the Hero page (a hero with another model, see FighterSkins).</summary>
+        public event Action HeroSkinPressed;
 
         /// <summary>True while the open spread is the Hero spread (the + / - / Confirm buttons belong to it).</summary>
         public bool OnHeroSpread
@@ -1353,8 +1390,9 @@ namespace Game
             {
                 var model = codexCatalog.Find(id);
                 if (model == null) continue;
+                bool purchasable = CharacterAvailability.IsPurchasable(codexCatalog, id);   // a hero only: never met as an opponent
                 if (model.playerPrefab != null) hero = true;
-                if (model.enemyPrefab != null) foe = true;
+                if (model.enemyPrefab != null && !purchasable) foe = true;
             }
             if (hero && foe) return "Hero  /  Opponent";
             return hero ? "Hero" : (foe ? "Opponent" : "");
@@ -1931,6 +1969,7 @@ namespace Game
             else if (w >= HeroSpreadView.WidgetPlus && w < HeroSpreadView.WidgetPlus + 4) Raise2(HeroAdjusted, w - HeroSpreadView.WidgetPlus, 1);
             else if (w == HeroSpreadView.WidgetReset) Raise(HeroReset);
             else if (w == HeroSpreadView.WidgetConfirm) Raise(HeroConfirmed);
+            else if (w == HeroSpreadView.WidgetSkin) Raise(HeroSkinPressed);
         }
 
         void StartDrag(Vector2 pos)

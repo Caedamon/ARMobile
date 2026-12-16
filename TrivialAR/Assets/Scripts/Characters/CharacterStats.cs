@@ -1,3 +1,4 @@
+using Fighters;
 using UnityEngine;
 
 namespace Characters
@@ -22,11 +23,11 @@ namespace Characters
         // Base 5% + 0.5% per INSIGHT + 0.5% per LUCK, clamped
         public float GetCritChance01()
         {
-            float c = 0.05f + 0.005f * (Mathf.Max(0f, INSIGHT) + Mathf.Max(0f, LUCK));
+            float c = 0.05f + 0.005f * (StatTuning.Eff(Mathf.Max(0f, INSIGHT)) + StatTuning.Eff(Mathf.Max(0f, LUCK)));   // above 15 counts half with the new stats
             return Mathf.Clamp01(c);
         }
 
         // 1.5x base + 1% per INSIGHT
-        public float GetCritMultiplier() => 1.5f + 0.01f * Mathf.Max(0f, INSIGHT);
+        public float GetCritMultiplier() => 1.5f + 0.01f * StatTuning.Eff(Mathf.Max(0f, INSIGHT));
     }
-}
+}

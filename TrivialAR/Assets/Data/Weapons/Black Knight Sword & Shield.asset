@@ -16,12 +16,22 @@ MonoBehaviour:
   weaponClass: 4
   description: 'Dark steel for a cold fighter: a well-made sword and a metal shield
     that rings when it blocks.'
+  category: 1
+  offhandCategory: 10
+  expansionOnly: 0
   visualPrefab: {fileID: 5649156845068097607, guid: ea137f379a5f6344c9729289c37e2dd0, type: 3}
   offhandVisualPrefab: {fileID: 4157038299145157429, guid: 4c1006ebcd5e80645a1f0969b6942bb7, type: 3}
   baseDamage: 28
   damageScalar: 1
   reach: 0.1
+  offhandDamagePart: 0
   attackClips: []
   moveset: {fileID: 11400000, guid: d390bcf25599a4147aeaab0ad1c9c382, type: 2}
+  largeOnly: 0
+  bossOnly: 0
+  armouryType: 
+  hideStats: 0
+  mainEuler: {x: 0, y: 0, z: 0}
+  mainOffset: {x: 0, y: 0, z: 0}
   offhandEuler: {x: 0, y: 0, z: 0}
   offhandOffset: {x: 0, y: 0, z: 0}

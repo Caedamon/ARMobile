@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb6a05155c6dfc9438082102e82b62d9, type: 3}
+  m_Name: Druid
+  m_EditorClassIdentifier: Assembly-CSharp::Fighters.ArchetypeDefinition
+  archetypeId: Druid
+  displayName: Druid
+  classification: 1
+  modelIds:
+  - Druid
+  description: Drawing strength from the natural world, Druids command the forces
+    of growth, renewal and decay. Their ability to restore life makes them particularly
+    dangerous when fighting alongside other combatants.
+  modifiers:
+  - kind: 0
+    points: 1
+  - kind: 5
+    points: 1
+  - kind: 1
+    points: -1
+  baseStats:
+    hasBaseStats: 1
+    maxHealth: 110
+    physicalPower: 8
+    magicalPower: 14
+    healingPower: 16
+    armour: 6
+    resistance: 10
+    hpGrowth: 1
+    physicalGrowth: 0.7
+    magicalGrowth: 1.3
+    healingGrowth: 1.4
+    armourGrowth: 0.8
+    resistanceGrowth: 1.1
+  abilities: []
+  skills: []
+  creatureTags: 1
+  variantModelIds: []
+  signatureLoadout: {fileID: 0}
+  combatNature: 2
+  isCharacter: 0
+  portraitModelId: 
+  classLabel: 
+  unlockCounterKey: 
+  undiscoveredHint: 
+  profile: []
+  weaknessLabel: Known weaknesses
+  weakness: 
+  footerLeft: 
+  footerRight: 

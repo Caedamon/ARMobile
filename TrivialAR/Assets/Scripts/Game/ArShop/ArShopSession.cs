@@ -94,6 +94,8 @@ namespace Game
             _ui.ArLeave += OnLeave;
             _ui.ArQualityChosen += OnQualityChosen;
             _ui.ArPurchased += OnPurchased;
+            _ui.ArMurraySays += OnMurraySays;
+            _ui.ArStockChanged += OnStockChanged;
 
             _ui.OpenAr();
             _stage.Open(items, catalog, pack, new MerchantTalk(items));
@@ -120,6 +122,8 @@ namespace Game
                 _ui.ArLeave -= OnLeave;
                 _ui.ArQualityChosen -= OnQualityChosen;
                 _ui.ArPurchased -= OnPurchased;
+                _ui.ArMurraySays -= OnMurraySays;
+                _ui.ArStockChanged -= OnStockChanged;
             }
         }
 
@@ -158,6 +162,21 @@ namespace Game
             if (_leaving || _stage == null) return;
             if (_stage.Keeper != null) _stage.Keeper.OnPurchase(result, item, quality);
             _stage.PlayPurchase(result);
+        }
+
+        // reading a book, ascending ...: the screen has a line for Murray, the shopkeeper on the counter says it
+        void OnMurraySays(string line)
+        {
+            if (_leaving || _stage == null || _stage.Keeper == null) return;
+            _stage.Keeper.Say(line);
+        }
+
+        // the hero ascended: their next ascension scroll is a different one (or none), so the shelves are stocked again from the shared list
+        void OnStockChanged()
+        {
+            if (_leaving || _stage == null) return;
+            _stage.Restock(ShopStock.ForHero(FighterSession.PlayerFighter));
+            if (_ui != null) _ui.SetArSelection(null, ItemQuality.Normal);
         }
 
         void OnLeave()

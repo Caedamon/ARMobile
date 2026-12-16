@@ -17,11 +17,15 @@ MonoBehaviour:
   description: Fashioned from the living wood of an ancient tree, this gnarled staff
     is associated with practitioners of Wood-aligned Mana. Its subtle hum has inspired
     tales of a lingering connection to the grove from which it was taken.
+  category: 5
+  offhandCategory: 0
+  expansionOnly: 0
   visualPrefab: {fileID: 3283592608000204598, guid: 86fef28679290024f8056da7832a3c26, type: 3}
   offhandVisualPrefab: {fileID: 0}
   baseDamage: 30
   damageScalar: 1
   reach: 0.14
+  offhandDamagePart: 0
   attackClips:
   - {fileID: -3183232228448455838, guid: 96e4fd5c8dba8244ba33fb769a8a3457, type: 3}
   - {fileID: 6561345739285688216, guid: 96e4fd5c8dba8244ba33fb769a8a3457, type: 3}
@@ -30,6 +34,7 @@ MonoBehaviour:
   - {fileID: 5005478036900451222, guid: 96e4fd5c8dba8244ba33fb769a8a3457, type: 3}
   moveset: {fileID: 11400000, guid: 87e7166dc47ec5a40a84ba8338c30ec4, type: 2}
   largeOnly: 0
+  bossOnly: 0
   armouryType: Magic, two-handed
   hideStats: 0
   mainEuler: {x: 0, y: 0, z: 0}

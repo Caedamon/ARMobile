@@ -30,6 +30,24 @@ namespace Economy
         public Sprite goldBar;
         public Sprite coin;
 
+        [Header("Gems (rendered from the gem models by Tools > Kaiju > Gems > Set Up Gems)")]
+        [Tooltip("Small blue gem: Normal bosses, and the Gem readout on the hub.")]
+        public Sprite gemSmall;
+        [Tooltip("Medium green gem: Hard bosses.")]
+        public Sprite gemMedium;
+        [Tooltip("Large red gem: Epic bosses.")]
+        public Sprite gemLarge;
+
+        public Sprite Gem(BossDifficulty d)
+        {
+            switch (d)
+            {
+                case BossDifficulty.Hard: return gemMedium != null ? gemMedium : gemSmall;
+                case BossDifficulty.Epic: return gemLarge != null ? gemLarge : gemSmall;
+                default:                  return gemSmall;
+            }
+        }
+
         [Header("Questions")]
         [Tooltip("The 'Are you sure?' box.")]
         public Sprite dialog;

@@ -209,7 +209,7 @@ namespace Combat
             if (IsBoss) BossPhaseCheck();
 
             if (_target != null) _hadTarget = true;
-            else if (_hadTarget && !_cheered && (_state == State.Engage || _state == State.Approach)) StartCheer();
+            else if (_hadTarget && !_cheered && !Leashed && (_state == State.Engage || _state == State.Approach)) StartCheer();   // Expansion heroes never cheer: more enemies are coming
 
             switch (_state)
             {
@@ -243,6 +243,9 @@ namespace Combat
             _state = s;
             _stateTime = 0f;
             Log("state -> " + s);
+            if (CombatTelemetry.Enabled) CombatTelemetry.State(gameObject, s.ToString());   // Combat Laboratory only: records, changes nothing
+            if (_holder != null) _holder.SetShootGrip(s == State.Attack && _attackDelivery == AttackDelivery.Projectile);   // guns the right way up while firing (FighterBrain.Ranged.cs)
+            if (s == State.Engage && _targetBrain != null) SkillFirstEngagement();   // Engage = a hostile is within effective attack range (once per encounter)
         }
 
         // ------------------------------------------------------------------ targeting
@@ -254,7 +257,7 @@ namespace Combat
             if (_state == State.Attack && !bad) return;   // finish the swing on the same enemy
 
             _retargetTimer = retargetInterval;
-            var best = Smart ? FindSmartTarget() : FindNearestEnemy();
+            var best = Leashed ? FindLeashedTarget() : (Smart ? FindSmartTarget() : FindNearestEnemy());   // Expansion heroes: zone leash (FighterBrain.Leash.cs)
             if (best != _target)
             {
                 _target = best;
@@ -280,13 +283,14 @@ namespace Combat
         // ------------------------------------------------------------------ states
         void TickSpawn()
         {
-            if (_stateTime >= _spawnDelay) { SkillBattleStart(); EnterState(State.Approach); }
+            if (_stateTime >= _spawnDelay) { SkillArenaEntry(); SkillBattleStart(); EnterState(State.Approach); }
         }
 
         void TickApproach(float dt)
         {
             if (TryStartSeeking()) return;
-            if (_target == null) return;
+            if (_target == null) { TickLeashIdle(dt); return; }   // Expansion heroes walk back to their zone; nobody else moves
+            if (TickRangedApproach(dt)) return;                   // Expansion, ranged weapon (FighterBrain.Ranged.cs)
 
             float stop = StopDist();
             if (FlatDist(_target.transform.position) <= stop + 0.003f) { EnterState(State.Engage); return; }
@@ -295,11 +299,12 @@ namespace Combat
 
         void TickEngage(float dt)
         {
-            if (_target == null) return;
+            if (_target == null) { TickLeashIdle(dt); return; }
             if (TryStartSeeking()) return;
 
             Vector3 to = _target.transform.position - transform.position;
             to.y = 0f;
+            if (TickRangedEngage(dt, to)) return;   // Expansion, ranged weapon: shoots from range (FighterBrain.Ranged.cs)
             if (Smart) { TickEngageSmart(dt, to); return; }
             FaceDirection(to, dt);
 
@@ -312,6 +317,7 @@ namespace Combat
         bool TryStartSeeking()
         {
             if (_seeker == null || _holder == null || _holder.IsArmed) return false;
+            if (ArenaRules.IsExpansion) return false;   // no floor weapons there: an unarmed fighter fights unarmed
             if (Time.time < _nextSeekPlan) return false;
             _nextSeekPlan = Time.time + 0.25f;
             if (!_seeker.PlanSeek()) return false;
@@ -371,14 +377,16 @@ namespace Combat
 
         float AttackSpeed()
         {
-            return Mathf.Max(0.3f, _move.speed * TierSpeedMul * StyleNow().speedMul * (1f + T.attackSpeedPerInsight * (Insight() - 5f))
-                                   * (1f + T.profAttackSpeedPerLevel * ProfLevelFor(ProgressionRules.Dual)) * ArchAttackSpeedMul * SkillAttackSpeedMul);
+            float bonus = (1f + T.attackSpeedPerInsight * (Insight() - 5f)) * (1f + T.profAttackSpeedPerLevel * ProfLevelFor(ProgressionRules.Dual)) * ArchAttackSpeedMul * SkillAttackSpeedMul;
+            if (StatTuning.On) bonus = Mathf.Min(bonus, StatTuning.Current.attackSpeedCeiling);   // new stats: at most double speed from stats and skills
+            return Mathf.Max(0.3f, _move.speed * TierSpeedMul * StyleNow().speedMul * bonus);
         }
 
         void StartAttack()
         {
             var set = CurrentMoveset();
-            _move = PickMove(set);
+            _attackDelivery = AttackDeliveryNow;   // how this attack lands (FighterBrain.Ranged.cs)
+            _move = _attackDelivery == AttackDelivery.Projectile ? RangedMove() : PickMove(set);
             if (_move == null) _move = FallbackMove;
             _lastMove = _move;
 
@@ -402,8 +410,9 @@ namespace Combat
             float len = _move.clip != null ? _move.clip.length : 0.7f;
             float hitDelay = len * _move.hitAt / AttackSpeed();
             if (sounds != null) sounds.PlaySwing(hitDelay, _voicePitch, _voiceStyle);
-            if (_targetBrain != null) _targetBrain.OnIncomingAttack(this, hitDelay);
+            if (_targetBrain != null) _targetBrain.OnIncomingAttack(this, hitDelay + RangedFlightSeconds());   // a projectile also has to fly there
 
+            SkillFirstAttack();
             EnterState(State.Attack);
             Log("attack '" + _move.label + "' hit in " + hitDelay.ToString("0.00") + "s");
         }
@@ -445,7 +454,7 @@ namespace Combat
                 }
             }
 
-            if (!_hitDone && n >= _move.hitAt) { _hitDone = true; ResolveHit(); }
+            if (!_hitDone && n >= _move.hitAt) { _hitDone = true; Strike(); }   // Melee: ResolveHit; Projectile: LaunchProjectile
             if (n >= _move.endAt) FinishAttack();
         }
 
@@ -466,9 +475,12 @@ namespace Combat
         {
             var set = CurrentMoveset();
             Vector2 range = set != null ? set.cooldownRange : new Vector2(0.3f, 0.6f);
+            var rangedNow = _attackDelivery == AttackDelivery.Projectile ? RangedProfileNow : null;
+            if (rangedNow != null) range = rangedNow.cooldownRange;
             float insightFactor = Mathf.Clamp(1f + 0.04f * (Insight() - 5f), 0.6f, 1.6f);
             _cooldown = Random.Range(range.x, range.y) * StyleNow().cooldownMul / insightFactor;
             if (Smart) _cooldown *= CooldownFactor();
+            if (CombatTelemetry.Enabled) CombatTelemetry.Event(gameObject, "AttackEnd");
             bool combo = IsBoss && _lastHitLanded && Random.value < ComboChance;
             if (combo) _cooldown = Mathf.Min(_cooldown, Tune.comboCooldown);
             if (!combo && TryTacticalStep()) return;
@@ -487,8 +499,8 @@ namespace Combat
             float reach = BodyGap() + WeaponReach() * Mathf.Max(1f, _move.reachMul) + reachSlackFactor * _height + _lungeApplied * 0.5f;
             bool inCone = dist < 1e-4f || Vector3.Angle(transform.forward, to) <= hitConeDegrees;
 
-            if (dist > reach || !inCone) { Log("whiff (range/angle)"); SkillMiss(); return; }
-            if (_targetBrain != null && _targetBrain.IsInvulnerable) { Log("target dodged"); SkillMiss(); return; }
+            if (dist > reach || !inCone) { Log("whiff (range/angle)"); SkillMiss(); if (CombatTelemetry.Enabled) CombatTelemetry.Event(gameObject, "Miss"); return; }
+            if (_targetBrain != null && _targetBrain.IsInvulnerable) { Log("target dodged"); SkillMiss(); if (CombatTelemetry.Enabled) CombatTelemetry.Event(gameObject, "DodgedByTarget"); return; }
 
             var data = Data();
             string style = ProgressionRules.StyleKey(_holder != null ? _holder.Current : null);
@@ -497,24 +509,51 @@ namespace Combat
 
             float fallback = _meleeCombat != null ? _meleeCombat.damage : 25f;
             float skillMul = SkillBeforeHit();   // skills: bonuses for this hit (conditions, chances, stacks)
-            float dmg = DamageCalculator.ComputeMelee(gameObject, _target.gameObject, fallback) * _move.damageMul * StyleNow().damageMul * TierDamageMul * ArchDamageMul * skillMul * (1f + profBonus) * (_targetBrain != null ? _targetBrain.IncomingDamageFactor(this) : 1f);
-            // One-handed proficiency: an extra, separate chance to crit.
+            // Same calls in the same order as before (weapon first, the target's incoming factor last); split only so the Laboratory can read the parts.
+            float rawHit = DamageCalculator.ComputeMelee(gameObject, _target.gameObject, fallback);
+            float incoming = _targetBrain != null ? _targetBrain.IncomingDamageFactor(this) : 1f;
+            float dmg = rawHit * _move.damageMul * StyleNow().damageMul * TierDamageMul * ArchDamageMul * skillMul * (1f + profBonus) * incoming;
+            float preCrit = dmg;
             bool crit = false;
-            if (style == ProgressionRules.OneHand && profLevel > 0f && Random.value < T.profCritPerLevel * profLevel)
+            if (StatTuning.On)
             {
-                dmg *= Stats != null ? Stats.GetCritMultiplier() : 1.5f;
-                crit = true;
+                // New stats: one roll for every crit source (stats, one-handed proficiency, skills), capped.
+                float critMul;
+                if (RollCrit(style == ProgressionRules.OneHand ? T.profCritPerLevel * profLevel : 0f, out critMul)) { dmg *= critMul; crit = true; }
             }
-            // Skills: extra crit chance / damage (Fatal Precision, Cheap Shot ...).
-            float skillCritChance, skillCritAdd;
-            SkillCrit(out skillCritChance, out skillCritAdd);
-            if (skillCritChance > 0f && Random.value < skillCritChance)
+            else
             {
-                dmg *= (Stats != null ? Stats.GetCritMultiplier() : 1.5f) + skillCritAdd;
-                crit = true;
+                // One-handed proficiency: an extra, separate chance to crit.
+                if (style == ProgressionRules.OneHand && profLevel > 0f && Random.value < T.profCritPerLevel * profLevel)
+                {
+                    dmg *= Stats != null ? Stats.GetCritMultiplier() : 1.5f;
+                    crit = true;
+                }
+                // Skills: extra crit chance / damage (Fatal Precision, Cheap Shot ...).
+                float skillCritChance, skillCritAdd;
+                SkillCrit(out skillCritChance, out skillCritAdd);
+                if (skillCritChance > 0f && Random.value < skillCritChance)
+                {
+                    dmg *= (Stats != null ? Stats.GetCritMultiplier() : 1.5f) + skillCritAdd;
+                    crit = true;
+                }
             }
+            float critOnly = dmg;
             if (crit && _targetBrain != null) dmg *= _targetBrain.SkillCritTakenFactor;   // Reinforced Chassis
+            float hpBefore = hp.CurrentHP;
             hp.TakeDamage(dmg);
+            if (CombatTelemetry.Enabled)
+            {
+                var parts = _targetBrain != null ? _targetBrain.LastIncomingParts : Vector3.one;
+                float offence = _move.damageMul * StyleNow().damageMul * TierDamageMul * ArchDamageMul * skillMul * (1f + profBonus);
+                CombatTelemetry.Hits(new CombatTelemetry.Hit
+                {
+                    attacker = gameObject, target = hp.gameObject, kind = DamageKind.Physical, weapon = rawHit, offence = offence, skillOffence = skillMul,
+                    profOffence = 1f + profBonus, shieldFactor = parts.x, defenceFactor = parts.y, skillTaken = parts.z,
+                    critFactor = preCrit > 0f ? critOnly / preCrit : 1f, critTaken = critOnly > 0f ? dmg / critOnly : 1f, crit = crit,
+                    blocked = _targetBrain != null && _targetBrain.IsBlocking, final = dmg, hpBefore = hpBefore, hpAfter = hp.CurrentHP,
+                });
+            }
             _lastHitLanded = true;
             BattleEvents.AnnounceDamage(_target, dmg);
             SkillAfterHit(hp.IsDead, dmg);
@@ -564,13 +603,13 @@ namespace Combat
             // Shield users prefer to block.
             if (_holder != null && _holder.HasShield && Time.time >= _nextBlockAt)
             {
-                float blockChance = Mathf.Clamp01((T.BlockChance(Insight()) + T.profBlockPerLevel * ProfLevelFor(ProgressionRules.Shield)) * defMul);
+                float blockChance = StatTuning.Ceil((T.BlockChance(Insight()) + T.profBlockPerLevel * ProfLevelFor(ProgressionRules.Shield)) * defMul, StatTuning.Current.blockCeiling);
                 if (Random.value <= blockChance) { StartBlock(attacker.transform.position, hitDelay); return; }
             }
 
             if (Time.time < _nextDodgeAt) return;
 
-            float chance = Mathf.Clamp01((T.DodgeChance(Insight()) + T.profDodgePerLevel * ProfLevelFor(ProgressionRules.Unarmed) + ArchDodgeAdd + SkillDodgeAdd) * defMul);
+            float chance = StatTuning.Ceil((T.DodgeChance(Insight()) + T.profDodgePerLevel * ProfLevelFor(ProgressionRules.Unarmed) + ArchDodgeAdd + SkillDodgeAdd) * defMul, StatTuning.Current.dodgeCeiling);
             if (Random.value > chance) return;
             StartDodge(attacker.transform.position);
             SkillDodged();
@@ -610,16 +649,42 @@ namespace Combat
             if (_fa != null) _fa.PrepareBlockHit();
             _ma.PlayHit(null);
             Log("blocked a hit");
+            SkillBlocked();
         }
 
-        /// <summary>Multiplier on damage this fighter takes (blocking, or just carrying a shield).</summary>
-        public float IncomingDamageFactor(FighterBrain attacker = null)
+        /// <summary>Multiplier on damage this fighter takes (armour or resistance with the new stats, blocking, or just carrying a shield, skills).</summary>
+        public float IncomingDamageFactor(FighterBrain attacker = null, DamageKind kind = DamageKind.Physical)
         {
             bool shield = _holder != null && _holder.HasShield;
             float f = T.IncomingFactor(_state == State.Block, shield);
             // the quality of THIS shield changes how much it takes away (Normal leaves the number exactly as the tuning asset has it)
             if (shield) f = WeaponQualityConfig.Current.ScaleShieldFactor(f, _holder.ShieldDefenceMul);
-            return f * SkillTakenFactorFrom(attacker);
+            float defence = DefenceFactor(attacker, kind);
+            float skillTaken = SkillTakenFactorFrom(attacker);
+            _lastIncomingParts = new Vector3(f, defence, skillTaken);
+            return f * defence * skillTaken;
+        }
+
+        Vector3 _lastIncomingParts = Vector3.one;
+        /// <summary>The last IncomingDamageFactor in parts: x shield or block, y armour or resistance, z skills (Combat Laboratory telemetry).</summary>
+        public Vector3 LastIncomingParts { get { return _lastIncomingParts; } }
+
+        /// <summary>New stats: the two-layer Armour (physical) or Magical Resistance (magical). Armour penetration and ignoring come from the attacker's skills. 1 when off.</summary>
+        float DefenceFactor(FighterBrain attacker, DamageKind kind)
+        {
+            if (!StatTuning.On) return 1f;
+            var mine = FighterStats.Of(gameObject);
+            if (mine == null) return 1f;
+            var theirs = attacker != null ? FighterStats.Of(attacker.gameObject) : null;
+            int level = theirs != null ? theirs.Level : mine.Level;
+            var ar = attacker != null ? attacker.GetComponent<SkillRunner>() : null;
+            if (kind == DamageKind.Magical)
+            {
+                if (ar == null) return StatTuning.ResistanceFactor(mine.Now.resistance, level, 0f, 0f, false);
+                return StatTuning.ResistanceFactor(mine.Now.resistance, level, ar.PendingResistancePen, ar.PendingResistancePenFlat, ar.PendingIgnoresResistance);
+            }
+            if (ar == null) return StatTuning.ArmourFactor(mine.Now.armour, level, 0f, 0f, false);
+            return StatTuning.ArmourFactor(mine.Now.armour, level, ar.PendingArmourPen, ar.PendingArmourPenFlat, ar.PendingIgnoresArmour);
         }
 
         void StartDodge(Vector3 fromPos, bool tactical = false)
@@ -677,13 +742,13 @@ namespace Combat
             if (dir.sqrMagnitude < 1e-6f) dir = -transform.forward;
             dir.Normalize();
 
-            bool resist = _state == State.Roar || SkillUnflinching || (_state == State.Attack && Random.value < Ego() * T.egoPoisePerPoint + T.profPoisePerLevel * ProfLevelFor(ProgressionRules.TwoHand) + TierPoise + ArchPoiseAdd + SkillPoiseAdd);
+            bool resist = _state == State.Roar || SkillUnflinching || (_state == State.Attack && Random.value < StatTuning.Ceil(Ego() * T.egoPoisePerPoint + T.profPoisePerLevel * ProfLevelFor(ProgressionRules.TwoHand) + TierPoise + ArchPoiseAdd + SkillPoiseAdd, StatTuning.Current.poiseCeiling));
             float kb = knockbackModelMeters * Scale() * (resist ? 0.4f : 1f);
             _kbDir = dir;
             _kbRemaining = kb;
             _kbRate = kb / Mathf.Max(0.05f, knockbackSeconds);
 
-            if (resist) { Log("shrugged off the flinch"); return; }
+            if (resist) { Log("shrugged off the flinch"); if (CombatTelemetry.Enabled) CombatTelemetry.Event(gameObject, "PoiseResist"); return; }
 
             _stunSeconds = hitStunSeconds * Mathf.Max(0.2f, stagger) * SkillStaggerMul;
             if (_fa != null) _fa.PrepareHit();
@@ -788,7 +853,7 @@ namespace Combat
         }
 
         // How far from the target's centre this fighter stands to attack.
-        float StopDist() { return BodyGap() + WeaponReach(); }
+        float StopDist() { return UsesRangedDelivery ? RangedStopDist() : BodyGap() + WeaponReach(); }   // ranged: shooting distance (Expansion only)
 
         float MeasureHeight()
         {
@@ -831,8 +896,21 @@ namespace Combat
             return _identity != null ? _identity.Data : null;
         }
 
-        float Insight() { var s = Stats; return s != null ? s.INSIGHT : 5f; }
-        float Ego()     { var s = Stats; return s != null ? s.EGO : 5f; }
+        // With the new stats, points above 15 count half here (dodge, block, poise, speed, cooldowns). Unchanged when off.
+        float Insight() { var s = Stats; return s != null ? StatTuning.Eff(s.INSIGHT) : 5f; }
+        float Ego()     { var s = Stats; return s != null ? StatTuning.Eff(s.EGO) : 5f; }
+
+        /// <summary>New stats: one crit roll for the whole hit. chance = stats + extraChance (proficiency) + skills, capped; multiplier capped, plus skill crit damage.</summary>
+        bool RollCrit(float extraChance, out float multiplier)
+        {
+            float skillChance, skillAdd;
+            SkillCrit(out skillChance, out skillAdd);
+            var s = Stats;
+            var t = StatTuning.Current;
+            float chance = Mathf.Min(t.critChanceCap, (s != null ? s.GetCritChance01() : 0.05f) + Mathf.Max(0f, extraChance) + skillChance);
+            multiplier = Mathf.Min(t.critMultiplierCap, s != null ? s.GetCritMultiplier() : 1.5f) + skillAdd;
+            return Random.value < chance;
+        }
 
         void Log(string message)
         {

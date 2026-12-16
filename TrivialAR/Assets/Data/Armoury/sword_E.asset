@@ -17,11 +17,15 @@ MonoBehaviour:
   description: Named for the great beasts that haunt the oldest martial tales, this
     heavy sword embodies the ambition of cultivators who seek opponents beyond mortal
     measure. Whether it has ever faced a true dragon remains unknown.
+  category: 1
+  offhandCategory: 0
+  expansionOnly: 0
   visualPrefab: {fileID: 3656654025085045661, guid: 4afb4df8a0642574cbb76c6e592acdbc, type: 3}
   offhandVisualPrefab: {fileID: 0}
   baseDamage: 40
   damageScalar: 1
   reach: 0.14
+  offhandDamagePart: 0
   attackClips:
   - {fileID: -3183232228448455838, guid: 96e4fd5c8dba8244ba33fb769a8a3457, type: 3}
   - {fileID: 6561345739285688216, guid: 96e4fd5c8dba8244ba33fb769a8a3457, type: 3}
@@ -30,6 +34,7 @@ MonoBehaviour:
   - {fileID: 5005478036900451222, guid: 96e4fd5c8dba8244ba33fb769a8a3457, type: 3}
   moveset: {fileID: 11400000, guid: 87e7166dc47ec5a40a84ba8338c30ec4, type: 2}
   largeOnly: 0
+  bossOnly: 0
   armouryType: 
   hideStats: 0
   mainEuler: {x: 0, y: 0, z: 0}

@@ -52,7 +52,7 @@ namespace Fighters
         public static bool Recruit(CodexProgress p, ArchetypeLibrary lib, string modelId)
         {
             var a = lib != null ? lib.Find(modelId) : null;
-            if (p == null || a == null) return false;
+            if (p == null || a == null || !CharacterAvailability.ShowInCodex(a)) return false;   // a purchasable archetype joins the Codex once bought
             var k = p.GetOrCreate(a.Id);
             bool isNew = !k.discovered;
             k.discovered = true;
@@ -63,7 +63,7 @@ namespace Fighters
         public static bool RecordEncounter(CodexProgress p, ArchetypeLibrary lib, string modelId)
         {
             var a = lib != null ? lib.Find(modelId) : null;
-            if (p == null || a == null) return false;
+            if (p == null || a == null || !CharacterAvailability.ShowInCodex(a)) return false;
             var k = p.GetOrCreate(a.Id);
             k.encounters++;
             bool isNew = !k.discovered;
@@ -76,33 +76,56 @@ namespace Fighters
         /// A battle was won. Every defeated opponent counts as a victory over its archetype and rolls for a fragment about it;
         /// winning as the hero's archetype rolls once for practical experience. Returns what was gained (possibly nothing).
         /// </summary>
+        /// <param name="extraChance">Added to both fragment chances, at most 100% (Scholar of the Arena; see SkillFragmentBonus).</param>
         public static List<CodexGain> OnVictory(CodexProgress p, ArchetypeLibrary lib, string heroModelId,
-                                                IList<string> defeatedModelIds, Random rng)
+                                                IList<string> defeatedModelIds, Random rng, float extraChance = 0f)
         {
             var gains = new List<CodexGain>();
             if (p == null || lib == null) return gains;
             var s = lib.codex ?? new CodexSettings();
+            double chanceOnVictory = Math.Min(1.0, s.fragmentChanceOnVictory + Math.Max(0f, extraChance));
+            double chanceAsHero = Math.Min(1.0, s.fragmentChanceAsHero + Math.Max(0f, extraChance));
 
             if (defeatedModelIds != null)
                 foreach (var id in defeatedModelIds)
                 {
                     var a = lib.Find(id);
-                    if (a == null) continue;
+                    if (a == null || !CharacterAvailability.ShowInCodex(a)) continue;
                     var k = p.GetOrCreate(a.Id);
                     k.discovered = true;
                     k.victories++;
-                    if (rng.NextDouble() < s.fragmentChanceOnVictory) Add(gains, AwardFragment(p, a, s, rng));
+                    if (rng.NextDouble() < chanceOnVictory) Add(gains, AwardFragment(p, a, s, rng));
                 }
 
             var hero = lib.Find(heroModelId);
-            if (hero != null)
+            if (hero != null && CharacterAvailability.ShowInCodex(hero))
             {
                 var k = p.GetOrCreate(hero.Id);
                 k.discovered = true;
                 k.winsAs++;
-                if (rng.NextDouble() < s.fragmentChanceAsHero) Add(gains, AwardFragment(p, hero, s, rng));
+                if (rng.NextDouble() < chanceAsHero) Add(gains, AwardFragment(p, hero, s, rng));
             }
             return gains;
+        }
+
+        /// <summary>
+        /// Extra fragment chance the hero's own skills give (Scholar of the Arena: Codex Fragment Chance on a Passive skill the hero has),
+        /// bigger at higher talent ranks like every other skill number. 0 when the hero has none.
+        /// </summary>
+        public static float SkillFragmentBonus(ArchetypeLibrary lib, FighterData hero)
+        {
+            var a = lib != null && hero != null ? lib.FindForFighter(hero.modelId) : null;
+            if (a == null || a.skills == null) return 0f;
+            float bonus = 0f;
+            foreach (var entry in a.skills)
+            {
+                var d = entry.skill;
+                if (d == null || d.codexFragmentChance <= 0f || d.trigger != SkillTrigger.Passive) continue;
+                int rank = TalentRules.RankOf(hero, entry);
+                if (rank <= 0 && !SkillRules.GiveEverySkillForTesting) continue;
+                bonus += d.codexFragmentChance * TalentRules.RankMultiplier(Math.Max(1, rank));
+            }
+            return bonus;
         }
 
         static void Add(List<CodexGain> list, CodexGain g)
@@ -114,7 +137,7 @@ namespace Fighters
         public static CodexGain AwardFragment(CodexProgress p, ArchetypeDefinition a, CodexSettings s, Random rng)
         {
             var gain = new CodexGain { archetype = a, kind = CodexGainKind.None };
-            if (p == null || a == null) return gain;
+            if (p == null || a == null || !CharacterAvailability.ShowInCodex(a)) return gain;   // nothing about a purchasable archetype before it is bought
             if (s == null) s = new CodexSettings();
 
             var k = p.GetOrCreate(a.Id);

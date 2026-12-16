@@ -39,6 +39,18 @@ namespace Fighters
             return null;
         }
 
+        [Tooltip("Archetypes that fighters use but the Codex does not list yet (expansion archetypes before any of their models is available). Fights, skills, talent pages and the hero page find them here; the Codex pages only read 'entries'. Filled by Tools > Kaiju > Expansion > Set Up Expansion Archetypes.")]
+        public List<ArchetypeDefinition> outsideCodex = new List<ArchetypeDefinition>();
+
+        /// <summary>The archetype of a fighter's model: the Codex list first, then the archetypes that are not in the Codex yet.</summary>
+        public ArchetypeDefinition FindForFighter(string modelId)
+        {
+            var a = Find(modelId);
+            if (a != null || string.IsNullOrEmpty(modelId) || outsideCodex == null) return a;
+            foreach (var x in outsideCodex) if (x != null && x.AppliesTo(modelId)) return x;
+            return null;
+        }
+
         public ArchetypeDefinition FindById(string archetypeId)
         {
             if (string.IsNullOrEmpty(archetypeId)) return null;

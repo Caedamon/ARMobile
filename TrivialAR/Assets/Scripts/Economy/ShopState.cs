@@ -14,7 +14,7 @@ namespace Economy
         public int count;
     }
 
-    /// <summary>What is saved: the Gold and the items owned. Its own file, so it belongs to the player, not to one hero or one run.</summary>
+    /// <summary>What is saved: the Gold, the Gems and the items owned. Its own file, so it belongs to the player, not to one hero or one run.</summary>
     [Serializable]
     public sealed class ShopSave
     {
@@ -23,7 +23,19 @@ namespace Economy
         public int gold;
         public long totalEarned;
         public long totalSpent;
+        // Gems: earn-only (boss victories). Old shop.json files have none of these and load with 0.
+        public int gems;
+        public long gemsEarned;
+        public long gemsSpent;
         public List<InventoryEntry> items = new List<InventoryEntry>();
+        // Archetypes bought for good (account-wide, by archetype ID; see ArchetypeUnlocks). Old shop.json files have none and load empty.
+        public List<string> unlockedArchetypes = new List<string>();
+        // Expansion Arena gear (Armoury1): every piece the player owns there, one entry per piece. Old shop.json files load empty.
+        public List<StashItem> expansionStash = new List<StashItem>();
+        public bool expansionStarterGiven;   // the one-off starter set has been given
+        // Loot1: how often each weapon was seen on Expansion enemies, and the blueprints learned (ExpansionLoot). Old files load empty.
+        public List<WeaponSighting> expansionSightings = new List<WeaponSighting>();
+        public List<string> expansionBlueprints = new List<string>();
     }
 
     /// <summary>shop.json in the persistent data folder (like codex.json), separate from the run save.</summary>
@@ -41,6 +53,10 @@ namespace Economy
                     if (s != null)
                     {
                         if (s.items == null) s.items = new List<InventoryEntry>();
+                        if (s.expansionStash == null) s.expansionStash = new List<StashItem>();
+                        if (s.expansionSightings == null) s.expansionSightings = new List<WeaponSighting>();
+                        if (s.expansionBlueprints == null) s.expansionBlueprints = new List<string>();
+                        if (s.gems < 0) s.gems = 0;
                         return s;
                     }
                 }
@@ -67,7 +83,7 @@ namespace Economy
     {
         static ShopSave _data;
 
-        /// <summary>Gold or items changed (the shop screens listen to update their numbers).</summary>
+        /// <summary>Gold, Gems or items changed (the shop screens listen to update their numbers).</summary>
         public static event Action Changed;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -100,9 +116,12 @@ namespace Economy
         /// <summary>Forgets everything (new game with 'reset shop' on, or the testing menu).</summary>
         public static void ResetAll()
         {
+            // Bought archetypes are permanent purchases: they survive a shop reset (Tools > Kaiju > Expansion > Reset Archetype Unlocks clears them).
+            var keep = Data.unlockedArchetypes != null ? new List<string>(Data.unlockedArchetypes) : null;
             ShopStore.Delete();
             _data = null;
             var d = Data;      // reloads: empty, with the starting Gold
+            if (keep != null && keep.Count > 0) { d.unlockedArchetypes = new List<string>(keep); ShopStore.Save(d); }
             if (Changed != null) Changed();
         }
     }

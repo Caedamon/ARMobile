@@ -218,6 +218,48 @@ MonoBehaviour:
     extraPropYaw: 0
     extraPropScale: 1
     extraOnTopOfProp: 0
+  - label: Sawing
+    clip: {fileID: 7306311048131245232, guid: 261ef755f2640314495048dbb084ecad, type: 3}
+    holdLastFrame: 0
+    restSeconds: {x: 0, y: 0}
+    ownWeapon: 0
+    tool: {fileID: 0}
+    handProp: {fileID: 919132149155446097, guid: 138ef6d0357c9cb4ba636784677cfd5d, type: 3}
+    handPropOffset: {x: 0, y: 0, z: 0}
+    handPropEuler: {x: 0, y: 0, z: 0}
+    heroYaw: -45
+    heroOffset: {x: 0, y: 0, z: 0}
+    prop: {fileID: 919132149155446097, guid: bb920b442448cf342a80c50cbf5d81dc, type: 3}
+    propOffset: {x: 0, y: 0, z: 0.9}
+    propYaw: 90
+    propScale: 1
+    propMaterial: {fileID: 0}
+    extraProp: {fileID: 0}
+    extraPropOffset: {x: 0, y: 0, z: 0}
+    extraPropYaw: 0
+    extraPropScale: 1
+    extraOnTopOfProp: 0
+  - label: Digging
+    clip: {fileID: -1457069560952101480, guid: 261ef755f2640314495048dbb084ecad, type: 3}
+    holdLastFrame: 0
+    restSeconds: {x: 0, y: 0}
+    ownWeapon: 0
+    tool: {fileID: 0}
+    handProp: {fileID: 919132149155446097, guid: 3a296e249e59f8543baa4eaff0d690f2, type: 3}
+    handPropOffset: {x: 0, y: 0, z: 0}
+    handPropEuler: {x: 0, y: 0, z: 0}
+    heroYaw: 45
+    heroOffset: {x: 0, y: 0, z: 0}
+    prop: {fileID: 0}
+    propOffset: {x: 0, y: 0, z: 0}
+    propYaw: 0
+    propScale: 1
+    propMaterial: {fileID: 0}
+    extraProp: {fileID: 0}
+    extraPropOffset: {x: 0, y: 0, z: 0}
+    extraPropYaw: 0
+    extraPropScale: 1
+    extraOnTopOfProp: 0
   atEaseClips:
   - {fileID: -5624545281902316504, guid: d207b6c4e175a5248a4a9f1e6a929775, type: 3}
   - {fileID: 345275505875579249, guid: d207b6c4e175a5248a4a9f1e6a929775, type: 3}

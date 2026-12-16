@@ -17,14 +17,16 @@ using Weaponary;
 //  3. three CampSpot_0..2 markers are added to the prefab (move them to move the spots). Markers still standing where the
 //     first version put them are moved to the new spots (left, behind the middle, right); a fourth such marker is removed.
 //     A marker you moved yourself is left alone,
-//  4. the camp activities are added (chopping wood, chopping food, training, resting by the fire, sleeping, fishing, picking a lock).
+//  4. the camp activities are added (chopping wood, chopping food, training, resting by the fire, sleeping, fishing, picking a lock, sawing).
 //     An activity that is already in the list (same label) keeps your tweaks; only a clip this tool put there itself and has since
 //     replaced with a better one is swapped (Chopping food: Chop -> Working_A from Rig_Medium_Tools),
 //  5. the relaxed standing poses for the circle are filled in, if that list is empty,
 //  6. the ground: building_dirt in place of the floor disc and carpet_round_large under each camp hero (only where those fields are still empty),
 //  7. log and table placements: the chopping log further off, the food table smaller and further off (only while still at the first values),
 //  8. second props and hand placements: log_A to chop with a log pile behind, a jack-o'-lantern on the food table, the fishing rod as held in the
-//     test scene, no pause between wood-chopping swings (only where those are still empty or at this tool's earlier values).
+//     test scene, no pause between wood-chopping swings (only where those are still empty or at this tool's earlier values),
+//  9. sawing (Sawing from Rig_Medium_Tools, the saw in hand turned 180 on Y, a log in front). The saw is a prop held in the hand, not a
+//     weapon, and gets the tools_bits_texture material like the fishing rod. A "Digging" activity from an earlier run is removed.
 namespace KaijuTools
 {
     public static class RosterCampSetup
@@ -43,6 +45,8 @@ namespace KaijuTools
         // "Fishing": the rod in the hand (Carl's placement by hand in the test scene)
         static readonly Vector3 RodOffset = new Vector3(-0.007f, 0.044f, -0.024f);
         static readonly Vector3 RodEuler = new Vector3(20f, -95f, -70f);
+        // "Sawing": the saw came in backwards, turned around on Y (Carl)
+        static readonly Vector3 SawEuler = new Vector3(0f, 180f, 0f);
         // "Fishing": the water bucket beside him, a good deal bigger (Carl's placement by hand in the test scene)
         static readonly Vector3 BucketOffset = new Vector3(0.75f, 0f, 0.30f);
         const float BucketScale = 3.5f;
@@ -59,7 +63,7 @@ namespace KaijuTools
             bool dummyFixed = FixDummy(dummy, barbarian, log);
 
             var props = new List<string>();
-            foreach (var n in new[] { "log_split", "log_A", "log_stacks", "pumpkin_yellow_jackolantern", "Table_Small", "Campfire_Logs", "bed_floor", "bucket_water", "fishing_rod", "chest", "building_dirt", "carpet_round_large" })
+            foreach (var n in new[] { "log_split", "log_A", "log_stacks", "pumpkin_yellow_jackolantern", "Table_Small", "Campfire_Logs", "bed_floor", "bucket_water", "fishing_rod", "saw", "log_B", "chest", "building_dirt", "carpet_round_large" })
             {
                 var m = FindModel(n);
                 if (m != null) props.Add(AssetDatabase.GetAssetPath(m));
@@ -292,6 +296,29 @@ namespace KaijuTools
                 log.AppendLine("  Fishing: skipped (" + (rod == null ? "no fishing rod model (a name with 'FishingRod' or 'fishing_rod')" : "") +
                                (rod == null && fishing == null ? " and " : "") + (fishing == null ? "no fishing animation (a clip called Fishing_Idle or Fishing)" : "") +
                                "). Add it and run this again.");
+
+            var sawing = Clip("Sawing", "Saw");
+            var saw = FindModel("saw");
+            if (sawing != null && saw != null)
+                wanted.Add(new RosterStage.CampActivity
+                {
+                    label = "Sawing", clip = sawing, heroYaw = -45f, handProp = saw, handPropEuler = SawEuler,
+                    prop = FindModel("log_B") ?? FindModel("log_A"), propOffset = new Vector3(0f, 0f, 0.9f), propYaw = 90f
+                });
+            else if (!have.Contains("Sawing"))
+                log.AppendLine("  Sawing: skipped (" + (saw == null ? "no model called saw" : "no Sawing animation") + ").");
+
+            // Digging was taken out (the shovel did not work with the animation): remove it if an earlier run added it
+            int dug = rs.campActivities.RemoveAll(a => a != null && a.label == "Digging");
+            if (dug > 0) { have.Remove("Digging"); log.AppendLine("  Digging: removed."); }
+
+            // the saw is held backwards at the first rotation: turned 180 on Y, but only while still at zero (your own rotation is kept)
+            foreach (var a in rs.campActivities)
+                if (a != null && a.label == "Sawing" && a.handPropEuler == Vector3.zero)
+                {
+                    a.handPropEuler = SawEuler;
+                    log.AppendLine("  Sawing: the saw is turned around (180 on Y).");
+                }
 
             // better clips for activities this tool added earlier, but only where the old default is still there (your own choice is kept)
             // the chest of "Picking a lock" stood inside the hero; moved back, but only if it is still at the first distance

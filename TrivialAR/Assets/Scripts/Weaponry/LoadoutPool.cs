@@ -36,6 +36,13 @@ namespace Weaponary
             public bool alwaysPaired;
             [Tooltip("Gives the attack clips and moveset instead of the class default (for example the Spear definition for spear-like weapons).")]
             public WeaponDefinition template;
+            [Tooltip("What kind of weapon this is (skill conditions). None = not tagged (old name matching).")]
+            public WeaponCategory category = WeaponCategory.None;
+            [Tooltip("ON = only the Expansion Arena puts this on the floor. The Standard Arena never uses it.")]
+            public bool expansionOnly;
+
+            /// <summary>Made for the large fighters (the Black Knight's Large sword and shield): never in an ordinary loadout.</summary>
+            public bool IsLarge { get { return WeaponDefinition.IsLargeModel(prefab); } }
             [Header("When held in the RIGHT (main) hand (tune if it sits wrong)")]
             public Vector3 mainEuler;
             public Vector3 mainOffset;
@@ -79,17 +86,21 @@ namespace Weaponary
         /// <summary>True when the pool holds boss weapons (so a Boss fight has something special to put on the floor).</summary>
         public bool HasBossGear { get { return Boss(twoHand) > 0 || Boss(shields) > 0; } }
 
+        /// <summary>The Standard Arena never uses parts marked 'expansion only' (signature weapons).</summary>
+        // Carl: the Black Knight's Large weapons and shield never spawn in the Standard Arena (not even as boss gear)
+        static bool InArena(Part p) { return p != null && ArenaRules.Allows(p.expansionOnly) && !(p.IsLarge && !ArenaRules.IsExpansion); }
+
         static int Normal(List<Part> list)
         {
             int n = 0;
-            foreach (var p in list) if (p != null && p.prefab != null && !p.bossOnly) n++;
+            foreach (var p in list) if (p != null && p.prefab != null && InArena(p) && !p.bossOnly && !p.IsLarge) n++;
             return n;
         }
 
         static int Boss(List<Part> list)
         {
             int n = 0;
-            foreach (var p in list) if (p != null && p.prefab != null && p.bossOnly) n++;
+            foreach (var p in list) if (p != null && p.prefab != null && InArena(p) && p.bossOnly) n++;
             return n;
         }
 
@@ -97,7 +108,7 @@ namespace Weaponary
         static Part PickNormal(List<Part> list, System.Random rng)
         {
             var ok = new List<Part>();
-            foreach (var p in list) if (p != null && p.prefab != null && !p.bossOnly) ok.Add(p);
+            foreach (var p in list) if (p != null && p.prefab != null && InArena(p) && !p.bossOnly && !p.IsLarge) ok.Add(p);
             return ok.Count > 0 ? Pick(ok, rng) : null;
         }
 
@@ -175,9 +186,9 @@ namespace Weaponary
         public WeaponDefinition RollGiant(System.Random rng)
         {
             var big = new List<Part>();
-            foreach (var p in twoHand) if (p != null && p.prefab != null && !p.isMagic && !p.bossOnly) big.Add(p);
+            foreach (var p in twoHand) if (p != null && p.prefab != null && InArena(p) && !p.isMagic && !p.bossOnly) big.Add(p);
             var small = new List<Part>();
-            foreach (var p in oneHand) if (p != null && p.prefab != null && !p.isMagic && !p.alwaysPaired && !p.bossOnly) small.Add(p);
+            foreach (var p in oneHand) if (p != null && p.prefab != null && InArena(p) && !p.isMagic && !p.alwaysPaired && !p.bossOnly) small.Add(p);
             if (big.Count == 0 || small.Count == 0) return null;
 
             var main = Pick(big, rng);
@@ -197,9 +208,9 @@ namespace Weaponary
         public WeaponDefinition RollBoss(System.Random rng)
         {
             var bigTwo = new List<Part>();
-            foreach (var p in twoHand) if (p != null && p.prefab != null && p.bossOnly) bigTwo.Add(p);
+            foreach (var p in twoHand) if (p != null && p.prefab != null && InArena(p) && p.bossOnly) bigTwo.Add(p);
             var bigShields = new List<Part>();
-            foreach (var p in shields) if (p != null && p.prefab != null && p.bossOnly) bigShields.Add(p);
+            foreach (var p in shields) if (p != null && p.prefab != null && InArena(p) && p.bossOnly) bigShields.Add(p);
             if (bigTwo.Count == 0 && bigShields.Count == 0) return null;
 
             WeaponDefinition def = null;
@@ -217,7 +228,7 @@ namespace Weaponary
         Part PickMain(bool allowPaired, System.Random rng)
         {
             var list = new List<Part>();
-            foreach (var p in oneHand) if (p != null && p.prefab != null && !p.leftHandOnly && !p.bossOnly && (allowPaired || !p.alwaysPaired)) list.Add(p);
+            foreach (var p in oneHand) if (p != null && p.prefab != null && InArena(p) && !p.leftHandOnly && !p.bossOnly && !p.IsLarge && (allowPaired || !p.alwaysPaired)) list.Add(p);
             return list.Count > 0 ? Pick(list, rng) : null;
         }
 
@@ -237,11 +248,11 @@ namespace Weaponary
             if (main.ownOffhandPrefab != null && rng.NextDouble() < matchingPairChance)
                 return new Part { name = main.name, prefab = main.ownOffhandPrefab, damage = main.damage, offhandEuler = main.offhandEuler, offhandOffset = main.offhandOffset };
             var candidates = new List<Part>();
-            foreach (var p in offhandOnly) if (p.prefab != null && !p.noOffhand) candidates.Add(p);
-            foreach (var p in oneHand) if (p != main && p.leftHandOnly && p.prefab != null) candidates.Add(p);       // wands
-            foreach (var p in books) if (p != null && p.prefab != null) candidates.Add(p);                            // books
+            foreach (var p in offhandOnly) if (p != null && p.prefab != null && InArena(p) && !p.noOffhand && !p.IsLarge) candidates.Add(p);
+            foreach (var p in oneHand) if (p != null && p != main && p.leftHandOnly && p.prefab != null && InArena(p) && !p.IsLarge) candidates.Add(p);       // wands
+            foreach (var p in books) if (p != null && p.prefab != null && InArena(p) && !p.IsLarge) candidates.Add(p);                            // books
             if (anyWeaponInLeftHand || candidates.Count == 0)
-                foreach (var p in oneHand) if (p != main && !p.noOffhand && !p.leftHandOnly && p.prefab != null) candidates.Add(p);
+                foreach (var p in oneHand) if (p != null && p != main && !p.noOffhand && !p.leftHandOnly && p.prefab != null && InArena(p) && !p.IsLarge) candidates.Add(p);
             return candidates.Count > 0 ? Pick(candidates, rng) : null;
         }
 
@@ -258,6 +269,11 @@ namespace Weaponary
             def.mainEuler = main.mainEuler;
             def.mainOffset = main.mainOffset;
             def.displayName = off != null ? main.name + " & " + off.name : main.name;
+            def.category = main.category;
+            def.offhandCategory = off != null ? off.category : WeaponCategory.None;
+            def.expansionOnly = main.expansionOnly || (off != null && off.expansionOnly);
+            // a Large model anywhere in it: only the large fighters can hold it, however it was rolled
+            if (main.IsLarge || (off != null && off.IsLarge)) def.largeOnly = true;
 
             float dmg = main.damage;
             if (off != null)

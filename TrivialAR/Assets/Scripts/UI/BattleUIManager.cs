@@ -161,6 +161,7 @@ namespace UI
             var allies = new List<MeleeAI>();
             var foes = new List<MeleeAI>();
             Gather(hero, allies, foes);
+            if (IsExpansionFight()) foes.Clear();   // Expansion Arena: the heroes' portraits only (no enemy portraits, so no enemy portrait cameras)
 
             bool ring = hero != null && hero.freeForAll;
             _ringLayout = ring;
@@ -252,11 +253,17 @@ namespace UI
             return first;
         }
 
+        static bool IsExpansionFight()
+        {
+            var spawner = FindFirstObjectByType<Fighters.ArenaFighterSpawner>();
+            return spawner != null && spawner.IsExpansionArena;
+        }
+
         // Teammates and opponents, in the order they were spawned (the arena keeps the lists); without the arena, whoever is there.
         static void Gather(MeleeAI hero, List<MeleeAI> allies, List<MeleeAI> foes)
         {
             var spawner = FindFirstObjectByType<Fighters.ArenaFighterSpawner>();
-            if (spawner != null && spawner.Foes != null && spawner.Foes.Count > 0)
+            if (spawner != null && (spawner.IsExpansionArena || (spawner.Foes != null && spawner.Foes.Count > 0)))   // Expansion: the team is there before any enemy
             {
                 foreach (var id in spawner.Allies) { var a = id != null ? id.GetComponent<MeleeAI>() : null; if (a != null && a != hero) allies.Add(a); }
                 foreach (var id in spawner.Foes)   { var f = id != null ? id.GetComponent<MeleeAI>() : null; if (f != null && f != hero) foes.Add(f); }

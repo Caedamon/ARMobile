@@ -1,0 +1,230 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4caa531c32e277f4a9d660c5f6732328, type: 3}
+  m_Name: ExpansionSettings
+  m_EditorClassIdentifier: Assembly-CSharp::Fighters.ExpansionSettings
+  productionEnabled: 0
+  unlockHeroCount: 3
+  expansionRosterMax: 6
+  devTools: 1
+  minStat: 10
+  requireMasteredSkills: 1
+  waveSizes: 080000000c000000100000001400000018000000
+  openingPulseMin: 5
+  openingPulseMax: 6
+  pulseMin: 2
+  pulseMax: 3
+  pulseTriggerAlive: 2
+  pulseInterval: 8
+  maxOnField: 6
+  waveBreak: 5
+  spawnStagger: 0.25
+  escalateEveryKills: 10
+  maxEscalation: 5
+  minLevelsBelow: 5
+  levelSpread: 2
+  maxEnemyTier: 2
+  waveChampion: 1
+  bossLevelsAbove: 3
+  bossMaxTier: 3
+  bossSize: 1.1
+  finalBoss: 1
+  finalBossLevelsAbove: 3
+  finalBossSize: 1.25
+  finalBossEscorts: 4
+  defaultEncounter: 0
+  exterminationTarget: 30
+  enduranceSeconds: 180
+  closeX: -0.2
+  midX: -0.5
+  farX: -0.8
+  zoneHalfDepth: 0.15
+  laneSpacing: 0.22
+  laneHalfWidth: 0.4
+  entryX: 0.85
+  showZoneLines: 1
+  zoneLineColour: {r: 0.95, g: 0.8, b: 0.35, a: 1}
+  frontLineX: 0
+  chaseSlack: 0.25
+  threatRadius: 0.35
+  breakthroughMargin: 0.05
+  selfDefenceBodies: 2
+  returnSpeed: 0.7
+  homeTolerance: 0.04
+  rangedProfiles:
+  - category: 9
+    damageKind: 0
+    delivery: 1
+    effectiveRange: 1.1
+    minimumRange: 0.22
+    projectileSpeed: 3
+    maxLifetime: 1.5
+    projectilePrefab: {fileID: 0}
+    fallbackSize: 0.03
+    shootClip: {fileID: 384764189124304619, guid: 50a43842b64358a4ca933964ab53ec1e, type: 3}
+    releaseAt: 0.35
+    endAt: 0.9
+    cooldownRange: {x: 0.6, y: 1}
+    damageMul: 1
+    knockbackModelMeters: 0.1
+    stagger: 0.6
+  - category: 6
+    damageKind: 1
+    delivery: 1
+    effectiveRange: 0.9
+    minimumRange: 0.2
+    projectileSpeed: 2
+    maxLifetime: 2
+    projectilePrefab: {fileID: 0}
+    fallbackSize: 0.03
+    shootClip: {fileID: 4467039709948147482, guid: 50a43842b64358a4ca933964ab53ec1e, type: 3}
+    releaseAt: 0.5
+    endAt: 0.9
+    cooldownRange: {x: 0.6, y: 1}
+    damageMul: 1
+    knockbackModelMeters: 0.1
+    stagger: 0.6
+  - category: 5
+    damageKind: 1
+    delivery: 1
+    effectiveRange: 0.9
+    minimumRange: 0.2
+    projectileSpeed: 1.8
+    maxLifetime: 2
+    projectilePrefab: {fileID: 0}
+    fallbackSize: 0.03
+    shootClip: {fileID: 4467039709948147482, guid: 50a43842b64358a4ca933964ab53ec1e, type: 3}
+    releaseAt: 0.5
+    endAt: 0.9
+    cooldownRange: {x: 0.6, y: 1}
+    damageMul: 1.15
+    knockbackModelMeters: 0.1
+    stagger: 0.6
+  logRangedHits: 1
+  armouryWeapons:
+  - {fileID: 11400000, guid: c08ce980d7a65ab4982c1cfc4b5070d8, type: 2}
+  - {fileID: 11400000, guid: 9b019fc9870d40b4997ffbb587fc2aa2, type: 2}
+  - {fileID: 11400000, guid: 7adada029307cbf4abae656d0e84e29c, type: 2}
+  - {fileID: 11400000, guid: b4ac4281ef16706449cf62b26615f69e, type: 2}
+  - {fileID: 11400000, guid: 940833b5c1366e94e86809d300ac5eea, type: 2}
+  - {fileID: 11400000, guid: f17ae8bccd32e6e4481e5139f343b1d4, type: 2}
+  - {fileID: 11400000, guid: 137fc15af2a7270438fa9650841a3c92, type: 2}
+  - {fileID: 11400000, guid: 6944afc6d4d65ae4f9b44daf9c11e418, type: 2}
+  - {fileID: 11400000, guid: 895c2799f53df9e43bc963b8061957bc, type: 2}
+  - {fileID: 11400000, guid: 16238d0293fc0294bbead015a8dbbb8e, type: 2}
+  - {fileID: 11400000, guid: a07198936b0aee248abd10887b26daff, type: 2}
+  - {fileID: 11400000, guid: d7dc14926a95e3e44828645e02845478, type: 2}
+  - {fileID: 11400000, guid: cef7edf7644ac7f4ba9a8363ad8d78ec, type: 2}
+  - {fileID: 11400000, guid: 655b12b41ce978746ae0f6362282fa4a, type: 2}
+  - {fileID: 11400000, guid: 28101cd0a350bd14d956c7afaf94a4bd, type: 2}
+  - {fileID: 11400000, guid: 96b5ae1562965f940aaa14a71a771aa4, type: 2}
+  - {fileID: 11400000, guid: a267ebd0dac16c549b31b428e7be78d8, type: 2}
+  - {fileID: 11400000, guid: cf4f434601d214c4196f5e8a8fa7b440, type: 2}
+  - {fileID: 11400000, guid: 5938d278ef1f5d0448bd13e0c6cd182e, type: 2}
+  - {fileID: 11400000, guid: 1039c06e676f5e24b955c5f9b11caaad, type: 2}
+  - {fileID: 11400000, guid: 4ebbdac7c0fc25b438f72b424f2a79c2, type: 2}
+  - {fileID: 11400000, guid: d59962196e57d9b43b764360f26c9ee3, type: 2}
+  - {fileID: 11400000, guid: cfd7c8bd62cacbb44812394b14156f33, type: 2}
+  - {fileID: 11400000, guid: 792b9c099ac7b8549954d04277d12b26, type: 2}
+  - {fileID: 11400000, guid: c4aaa341559fb5744bc5cb592df1dc28, type: 2}
+  - {fileID: 11400000, guid: bdfdb389f1429a745a8f46fd6ec52126, type: 2}
+  - {fileID: 11400000, guid: eabc9a7ea7e17f54095b1d7fa2afb17d, type: 2}
+  - {fileID: 11400000, guid: 7372cd53ccc960941b48d4670d55a188, type: 2}
+  - {fileID: 11400000, guid: efe740ff01e861d4faf6e6c2d979a66b, type: 2}
+  - {fileID: 11400000, guid: 07c95af7607f9d74188fcb3b3b0adde8, type: 2}
+  - {fileID: 11400000, guid: 213d5f67efd2b99449ebc84d4ca4844b, type: 2}
+  - {fileID: 11400000, guid: 1d8aeec08f0f245498d00cafef182961, type: 2}
+  - {fileID: 11400000, guid: 41124781492c8ef4993d361b453e2145, type: 2}
+  - {fileID: 11400000, guid: c2d2bd33c2113f24ebe9b2ca842c35bd, type: 2}
+  - {fileID: 11400000, guid: 7b57d0033d90a704ab15515b1a509f43, type: 2}
+  - {fileID: 11400000, guid: 1e28b5120c94057469c92955b9b69cc4, type: 2}
+  - {fileID: 11400000, guid: 8d4915a83fd217147b2757fb15c50a60, type: 2}
+  - {fileID: 11400000, guid: 34aef6757c32523488e11523befdeb00, type: 2}
+  - {fileID: 11400000, guid: 32abbaa90325c7c4fbbd70283fa954fa, type: 2}
+  - {fileID: 11400000, guid: d4973a65864749c4b8bd9eafa539564d, type: 2}
+  - {fileID: 11400000, guid: d234e07955a937b4d9248388fdc9cc39, type: 2}
+  - {fileID: 11400000, guid: c57ceca3c855ab34c840a84b22e5cc41, type: 2}
+  - {fileID: 11400000, guid: 132a3a4ddc08d8e44a5a43e548b444b1, type: 2}
+  - {fileID: 11400000, guid: 98846a5f82812354498a72d234739c7e, type: 2}
+  - {fileID: 11400000, guid: f649ee957e90d774fb496dd5a0ee0220, type: 2}
+  - {fileID: 11400000, guid: f467aa061a1499c46b978dec50fa653f, type: 2}
+  - {fileID: 11400000, guid: bcc7e85520f2e234b8fcb099d86e79c3, type: 2}
+  - {fileID: 11400000, guid: bee6362ae8b210d4f9a4aa716656db41, type: 2}
+  - {fileID: 11400000, guid: 44bc01ed9e260694f9645c896fa06ee4, type: 2}
+  - {fileID: 11400000, guid: 40f797b5c7110274ebfd3e01f1d62c0b, type: 2}
+  - {fileID: 11400000, guid: d4c6e4f996385f84dac818b07985beea, type: 2}
+  - {fileID: 11400000, guid: f7b40ca4676122a40bb36ba20410e2df, type: 2}
+  - {fileID: 11400000, guid: 8761b4d6a28d738409df43514e71b552, type: 2}
+  - {fileID: 11400000, guid: 9918560115fd20d47a5af95a91be3f93, type: 2}
+  - {fileID: 11400000, guid: 422af502fda06c445badd4006d678e21, type: 2}
+  - {fileID: 11400000, guid: eda365db637bbaf4f80d82654c5b7e3b, type: 2}
+  - {fileID: 11400000, guid: ff93fb2bc04eff045a5979b285607c64, type: 2}
+  - {fileID: 11400000, guid: 75aaff29c9adb64468a16e5d5d512b88, type: 2}
+  - {fileID: 11400000, guid: ba041662949d9ff43922fce546e02b7c, type: 2}
+  - {fileID: 11400000, guid: af2e25252d999ac4a8ce29afbdb0b25a, type: 2}
+  - {fileID: 11400000, guid: ba2942c10344be84f9575e1912cda22b, type: 2}
+  - {fileID: 11400000, guid: 031d5de43ba70b949bcf5759831a5da0, type: 2}
+  - {fileID: 11400000, guid: 873c919208ae6b242b5e4af2657b2ce9, type: 2}
+  - {fileID: 11400000, guid: 6808f1d249151f842bc7c9dd3a360743, type: 2}
+  - {fileID: 11400000, guid: 0b19114a601d1f84cae0bce268ba7458, type: 2}
+  - {fileID: 11400000, guid: b9abb67b1f625ac46ac6d11a83a4247c, type: 2}
+  - {fileID: 11400000, guid: 6f494b7dddc3518469d36ef55798dfab, type: 2}
+  - {fileID: 11400000, guid: dc51b217f6fd27740945de7c8f6913cc, type: 2}
+  - {fileID: 11400000, guid: 9732022907688c2469149f8376ab1693, type: 2}
+  - {fileID: 11400000, guid: ec63e6bbd5d409146b63a59a9ca5d20b, type: 2}
+  - {fileID: 11400000, guid: 7885c9f2b71f72c4a8abeeebde9f0f70, type: 2}
+  - {fileID: 11400000, guid: 88f057e2cf494ec48b5569e6f676ac7b, type: 2}
+  - {fileID: 11400000, guid: 8b05d682cc4fbe646bc342a1d5a5bb76, type: 2}
+  - {fileID: 11400000, guid: ffc978261b7ca2b4880225e721632947, type: 2}
+  - {fileID: 11400000, guid: 473c344a11beef145b54331bf282028c, type: 2}
+  starterStash:
+  - weapon: {fileID: 11400000, guid: 9b019fc9870d40b4997ffbb587fc2aa2, type: 2}
+    quality: 0
+  - weapon: {fileID: 11400000, guid: d4973a65864749c4b8bd9eafa539564d, type: 2}
+    quality: 0
+  - weapon: {fileID: 11400000, guid: b4ac4281ef16706449cf62b26615f69e, type: 2}
+    quality: 0
+  - weapon: {fileID: 11400000, guid: 7adada029307cbf4abae656d0e84e29c, type: 2}
+    quality: 0
+  ownerWeaponBonus: 0.25
+  fallDeathChance: 0.3
+  wipeDeathChance: 0.4
+  blueprintSightings: 10
+  bossDropChance: 1
+  goldDropChance: 0.4
+  blueDropChance: 0.25
+  otherDropChance: 0
+  dropLowWeight: 40
+  dropNormalWeight: 40
+  dropMagicalWeight: 15
+  dropLegendaryWeight: 5
+  keepDropsOnDefeat: 0
+  heroXpPerKill: 0.25
+  testHeroes:
+  - modelId: Male_Farmer
+    tier: 1
+    level: 5
+    combatClass: 0
+    zone: 0
+    startingWeapon: {fileID: 0}
+  - modelId: Cleric
+    tier: 1
+    level: 5
+    combatClass: 2
+    zone: 1
+    startingWeapon: {fileID: 11400000, guid: 7adada029307cbf4abae656d0e84e29c, type: 2}
+  - modelId: SpaceRanger
+    tier: 1
+    level: 5
+    combatClass: 1
+    zone: 2
+    startingWeapon: {fileID: 11400000, guid: ab62ede9338aefb438a798d879df6f5e, type: 2}

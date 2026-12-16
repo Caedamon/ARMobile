@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb6a05155c6dfc9438082102e82b62d9, type: 3}
+  m_Name: Skeleton_Mage
+  m_EditorClassIdentifier: Assembly-CSharp::Fighters.ArchetypeDefinition
+  archetypeId: Skeleton_Mage
+  displayName: Skeleton Mage
+  classification: 0
+  modelIds:
+  - Skeleton_Mage
+  description: Death has done little to diminish the arcane knowledge of these skeletal
+    spellcasters. Freed from the burdens of mortal flesh, they continue their studies
+    long after their living contemporaries have turned to dust.
+  modifiers:
+  - kind: 1
+    points: 1
+  - kind: 5
+    points: 1
+  - kind: 0
+    points: -1
+  baseStats:
+    hasBaseStats: 1
+    maxHealth: 85
+    physicalPower: 4
+    magicalPower: 20
+    healingPower: 0
+    armour: 3
+    resistance: 12
+    hpGrowth: 0.6
+    physicalGrowth: 0.4
+    magicalGrowth: 1.6
+    healingGrowth: 0
+    armourGrowth: 0.6
+    resistanceGrowth: 1.2
+  abilities: []
+  skills: []
+  creatureTags: 2
+  variantModelIds: []
+  signatureLoadout: {fileID: 0}
+  combatNature: 2
+  isCharacter: 0
+  portraitModelId: 
+  classLabel: 
+  unlockCounterKey: 
+  undiscoveredHint: 
+  profile: []
+  weaknessLabel: Known weaknesses
+  weakness: 
+  footerLeft: 
+  footerRight: 

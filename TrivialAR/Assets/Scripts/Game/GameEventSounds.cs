@@ -75,7 +75,7 @@ namespace Game
         public ArenaSoundPool victory = new ArenaSoundPool();
         [Tooltip("A win against a Normal or Hard boss. ARena_Boss_Victory. Replaces the regular victory cue.")]
         public ArenaSoundPool bossVictory = new ArenaSoundPool();
-        [Tooltip("A win against an Epic boss. Boss difficulty does not exist yet, so this is not played; it is here for when it does.")]
+        [Tooltip("A win against an Epic boss. Empty = the boss cue above is played instead.")]
         public ArenaSoundPool epicBossVictory = new ArenaSoundPool();
         [Tooltip("Lost, but the hero lives (also a won team fight in which the hero fell, and a lost duel). ARena_Defeat_Survived_A / _B.")]
         public ArenaSoundPool defeatSurvived = new ArenaSoundPool();

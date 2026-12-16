@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb6a05155c6dfc9438082102e82b62d9, type: 3}
+  m_Name: Farmer
+  m_EditorClassIdentifier: Assembly-CSharp::Fighters.ArchetypeDefinition
+  archetypeId: Farmer
+  displayName: Farmer
+  classification: 0
+  modelIds:
+  - Male_Farmer
+  - Female_Farmer
+  description: Not every warrior is forged in an academy. Farmers have spent their
+    lives coaxing crops from unforgiving soil, driving off wolves and enduring long
+    harvests, and the work has made them remarkably difficult to put down. They fight
+    with whatever lies to hand, most often a pitchfork, and show a stubborn disregard
+    for the size of whatever happens to be standing on their land.
+  modifiers:
+  - kind: 0
+    points: 2
+  - kind: 1
+    points: -1
+  baseStats:
+    hasBaseStats: 1
+    maxHealth: 140
+    physicalPower: 12
+    magicalPower: 2
+    healingPower: 5
+    armour: 5
+    resistance: 5
+    hpGrowth: 1.2
+    physicalGrowth: 1
+    magicalGrowth: 0.6
+    healingGrowth: 1
+    armourGrowth: 1
+    resistanceGrowth: 1
+  abilities: []
+  skills:
+  - skill: {fileID: 11400000, guid: b1d069b0fe82d5e4db9662f24848a7b2, type: 2}
+    innate: 1
+  - skill: {fileID: 11400000, guid: a83b2631f7a1c404b84d54fa5c6ce342, type: 2}
+    innate: 1
+  - skill: {fileID: 11400000, guid: 28699dfed57bcf641a1590bc937fbe62, type: 2}
+    innate: 0
+  - skill: {fileID: 11400000, guid: 39e5fd8d715b7e44ea17e30da9ba41a3, type: 2}
+    innate: 0
+  - skill: {fileID: 11400000, guid: af23c3bfdb9d1214f96051dc61de5d6a, type: 2}
+    innate: 0
+  creatureTags: 1
+  variantModelIds: []
+  signatureLoadout: {fileID: 11400000, guid: 9732022907688c2469149f8376ab1693, type: 2}
+  combatNature: 1
+  isCharacter: 0
+  portraitModelId: 
+  classLabel: 
+  unlockCounterKey: 
+  undiscoveredHint: 
+  profile: []
+  weaknessLabel: Known weaknesses
+  weakness: 
+  footerLeft: 
+  footerRight: 

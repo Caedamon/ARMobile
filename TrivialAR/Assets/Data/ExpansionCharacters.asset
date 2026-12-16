@@ -19,33 +19,110 @@ MonoBehaviour:
     available: 0
     store: 0
     price: 0
+    archetypeId: 4GTN
+    variantOnly: 0
   - id: 4GTN_Forgotten
     prefab: {fileID: 1742374279070641513, guid: d6541d44939a6be4f943fe03e6b1b280, type: 3}
     large: 1
     available: 0
     store: 0
     price: 0
+    archetypeId: 4GTN
+    variantOnly: 1
   - id: Monstrosity
     prefab: {fileID: 3529939285668630511, guid: 09b9a5c43bed4f745b08b3ab242ffbf0, type: 3}
     large: 1
     available: 0
     store: 0
     price: 0
+    archetypeId: Monstrosity
+    variantOnly: 0
   - id: OrcBrute
     prefab: {fileID: 2024984575054563020, guid: a6566d40e900f6e4a8fc5e7e81fa59cc, type: 3}
     large: 1
     available: 0
     store: 0
     price: 0
+    archetypeId: OrcBrute
+    variantOnly: 0
   - id: Cleric
     prefab: {fileID: 3576110301350718250, guid: c2017a82df4bb9445a2fae58224cf347, type: 3}
     large: 0
     available: 0
     store: 0
     price: 0
+    archetypeId: Cleric
+    variantOnly: 0
   - id: Lorekeeper
     prefab: {fileID: 6187783379259812729, guid: 060bf1a4915c3d842b993d9bc6fc265c, type: 3}
     large: 0
     available: 0
     store: 0
     price: 0
+    archetypeId: Lorekeeper
+    variantOnly: 0
+  - id: Engineer
+    prefab: {fileID: 8218351296832973497, guid: 32b9c3a34d4f15c4297356fc47ee5f35, type: 3}
+    large: 0
+    available: 0
+    store: 2
+    price: 0
+    archetypeId: Engineer
+    variantOnly: 0
+  - id: Male_Farmer
+    prefab: {fileID: 7489480165133329118, guid: 6f601c35fd55a014d813e571fced99ef, type: 3}
+    large: 0
+    available: 1
+    store: 2
+    price: 0
+    archetypeId: Farmer
+    variantOnly: 0
+  - id: Female_Farmer
+    prefab: {fileID: 6843224926485089699, guid: a1cb24d8ede424a46be9f2535f1caef8, type: 3}
+    large: 0
+    available: 1
+    store: 2
+    price: 0
+    archetypeId: Farmer
+    variantOnly: 0
+  - id: SpaceRanger
+    prefab: {fileID: 8215883482488472489, guid: 3b712f4352d93e84ba79ec5c83b12dd1, type: 3}
+    large: 0
+    available: 0
+    store: 2
+    price: 0
+    archetypeId: SpaceRanger
+    variantOnly: 0
+  - id: SpaceRanger_FlightMode
+    prefab: {fileID: 0}
+    large: 0
+    available: 0
+    store: 0
+    price: 0
+    archetypeId: SpaceRanger
+    variantOnly: 1
+  offers:
+  - archetypeId: 4GTN
+    price: 10000
+    forSale: 0
+  - archetypeId: OrcBrute
+    price: 10000
+    forSale: 0
+  - archetypeId: Cleric
+    price: 10000
+    forSale: 0
+  - archetypeId: Engineer
+    price: 10000
+    forSale: 0
+  - archetypeId: Farmer
+    price: 10000
+    forSale: 0
+  - archetypeId: Lorekeeper
+    price: 10000
+    forSale: 0
+  - archetypeId: Monstrosity
+    price: 10000
+    forSale: 0
+  - archetypeId: SpaceRanger
+    price: 10000
+    forSale: 0

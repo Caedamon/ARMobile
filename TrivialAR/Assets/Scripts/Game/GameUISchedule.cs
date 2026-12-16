@@ -187,7 +187,9 @@ namespace Game
                 _scheduleCard[i].interactable = true;
                 img.color = CardColor(c.mode);
 
-                _scHead[i].text = RunPlanner.ModeLabel(c.mode);
+                _scHead[i].text = c.mode == FightMode.Boss
+                    ? global::Economy.BossDifficulties.Label(c.bossDifficulty).ToUpperInvariant() + " BOSS"   // NORMAL / HARD / EPIC BOSS
+                    : RunPlanner.ModeLabel(c.mode);
                 _scHead[i].color = HeadColor(c.mode);
 
                 // long names and team lines shrink to fit instead of running off the card
@@ -201,6 +203,12 @@ namespace Game
                 _scTag[i].text = RunPlanner.DangerLabel(danger);
                 _scTag[i].color = DangerColor(danger);
                 _scNote[i].text = RunPlanner.RulesLine(c);
+                if (c.mode == FightMode.Boss)
+                {
+                    int gMin, gMax;
+                    global::Economy.ShopConfig.Current.BossGemRange(c.bossDifficulty, out gMin, out gMax);
+                    _scNote[i].text = "Loser dies  -  " + (gMin == gMax ? gMin.ToString() : gMin + "-" + gMax) + " Gems";
+                }
                 int xp = xpPreview != null && i < xpPreview.Length ? xpPreview[i] : 0;
                 _scXp[i].text = xp > 0 ? "XP  " + xp : "";
             }

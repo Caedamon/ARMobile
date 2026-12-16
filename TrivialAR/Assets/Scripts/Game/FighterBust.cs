@@ -117,7 +117,7 @@ namespace Game
         }
 
         // Put a humanoid model into one frame of a clip: a one-off, manually evaluated playable graph on its animator.
-        static void ApplyPose(Animator animator, AnimationClip clip, float time)
+        internal static void ApplyPose(Animator animator, AnimationClip clip, float time)
         {
             PlayableGraph graph = default(PlayableGraph);
             try
@@ -141,7 +141,7 @@ namespace Game
 
         // Remove everything that could run or collide. Scripts depend on each other (RequireComponent), so remove the ones nothing
         // depends on first, and repeat. The animator stays until the head has been found.
-        static void Strip(GameObject go)
+        internal static void Strip(GameObject go)
         {
             for (int pass = 0; pass < 8; pass++)
             {

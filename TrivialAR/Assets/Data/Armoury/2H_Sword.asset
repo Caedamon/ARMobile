@@ -17,11 +17,15 @@ MonoBehaviour:
   description: A conventional two-handed sword forged for trained warriors. Its considerable
     reach and weight require greater commitment than a shortsword, but reward a fighter
     who has mastered the fundamentals of powerful, controlled strikes.
+  category: 1
+  offhandCategory: 0
+  expansionOnly: 0
   visualPrefab: {fileID: 1215958244493936621, guid: 58e2776b205335c40be5c07198088f10, type: 3}
   offhandVisualPrefab: {fileID: 0}
   baseDamage: 40
   damageScalar: 1
   reach: 0.14
+  offhandDamagePart: 0
   attackClips:
   - {fileID: -3183232228448455838, guid: 96e4fd5c8dba8244ba33fb769a8a3457, type: 3}
   - {fileID: 6561345739285688216, guid: 96e4fd5c8dba8244ba33fb769a8a3457, type: 3}
@@ -30,6 +34,7 @@ MonoBehaviour:
   - {fileID: 5005478036900451222, guid: 96e4fd5c8dba8244ba33fb769a8a3457, type: 3}
   moveset: {fileID: 11400000, guid: 87e7166dc47ec5a40a84ba8338c30ec4, type: 2}
   largeOnly: 0
+  bossOnly: 0
   armouryType: 
   hideStats: 0
   mainEuler: {x: 0, y: 0, z: 0}

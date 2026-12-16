@@ -13,8 +13,8 @@ namespace Game
         Title        // a title the hero EARNS and keeps (stored on the hero: FighterData.titles); also the hook for future achievements
     }
 
-    /// <summary>When a Title rule is looked at.</summary>
-    public enum LegacyTrigger { OnDeath, OnResurrection }
+    /// <summary>When a Title rule is looked at. OnAscension rules see only the hero (LegacyContext.hero; there is no grave).</summary>
+    public enum LegacyTrigger { OnDeath, OnResurrection, OnAscension }
 
     /// <summary>What a rule can look at: one death of one hero, in the context of all the others.</summary>
     public sealed class LegacyContext
@@ -31,6 +31,7 @@ namespace Game
         public bool killerIsBoss;
         public string killer;             // "the boss Cryptkeeper" ... (as in the epitaph)
         public int seed;
+        public FighterData hero;          // the hero the titles are for (set by Award; the only thing OnAscension rules can look at)
     }
 
     /// <summary>
@@ -151,7 +152,8 @@ namespace Game
             var earned = new List<string>();
             if (hero == null) return earned;
             if (hero.titles == null) hero.titles = new List<string>();
-            var ctx = Context(grave);
+            var ctx = trigger == LegacyTrigger.OnAscension && grave == null ? new LegacyContext() : Context(grave);
+            ctx.hero = hero;
             foreach (var r in Rules)
             {
                 if (r.kind != LegacyKind.Title || r.trigger != trigger || r.when == null || hero.titles.Contains(r.id)) continue;
@@ -214,6 +216,14 @@ namespace Game
             Title("revenant", LegacyTrigger.OnDeath, "The Revenant", c => c.timesFallen >= 4);
             Title("unquiet", LegacyTrigger.OnDeath, "The Unquiet", c => c.timesFallen >= 5);
             Title("slow_learner", LegacyTrigger.OnDeath, "The Slow Learner", c => c.number >= 2 && c.sameKiller);
+
+            // ---- titles earned by ascension (quality bought with Gems; Economy.Ascension). The Legendary ones come with the expansion.
+            Title("awakened", LegacyTrigger.OnAscension, "The Awakened",
+                  c => c.hero != null && c.hero.ascensions != null && c.hero.ascensions.Exists(a => a.from == (int)FighterTier.Pathetic));
+            Title("self_made", LegacyTrigger.OnAscension, "Self-Made",
+                  c => c.hero != null && c.hero.OriginalTier == FighterTier.Pathetic && c.hero.HighestTier >= FighterTier.HighQuality);
+            Title("against_all_odds", LegacyTrigger.OnAscension, "Against All Odds",
+                  c => c.hero != null && c.hero.OriginalTier == FighterTier.Pathetic && c.hero.HighestTier >= FighterTier.Elite);
         }
 
         static void Epithet(string id, int priority, Func<LegacyContext, bool> when, params string[] lines)

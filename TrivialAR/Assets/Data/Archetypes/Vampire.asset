@@ -29,6 +29,20 @@ MonoBehaviour:
     points: 1
   - kind: 5
     points: -1
+  baseStats:
+    hasBaseStats: 1
+    maxHealth: 120
+    physicalPower: 15
+    magicalPower: 10
+    healingPower: 8
+    armour: 4
+    resistance: 10
+    hpGrowth: 1
+    physicalGrowth: 1.2
+    magicalGrowth: 1.1
+    healingGrowth: 1
+    armourGrowth: 0.7
+    resistanceGrowth: 1.1
   abilities: []
   skills:
   - skill: {fileID: 11400000, guid: 1e67666f81aed2a4bbb132cd38f701bf, type: 2}
@@ -41,3 +55,17 @@ MonoBehaviour:
     innate: 0
   - skill: {fileID: 11400000, guid: 1fbf7aec0d6d2bc418d96375f69d9ecb, type: 2}
     innate: 0
+  creatureTags: 2
+  variantModelIds: []
+  signatureLoadout: {fileID: 0}
+  combatNature: 4
+  isCharacter: 0
+  portraitModelId: 
+  classLabel: 
+  unlockCounterKey: 
+  undiscoveredHint: 
+  profile: []
+  weaknessLabel: Known weaknesses
+  weakness: 
+  footerLeft: 
+  footerRight: 

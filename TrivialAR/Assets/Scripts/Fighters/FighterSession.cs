@@ -3,7 +3,7 @@ using UnityEngine;
 namespace Fighters
 {
     /// <summary>DeathMatch: loser dies. Duel: nobody dies, the loser kneels. Boss: a death match against a much tougher fighter (the schedule's finale).</summary>
-    public enum FightMode { DeathMatch, Duel, Boss, Group, GroupDeathMatch, LastHero }
+    public enum FightMode { DeathMatch, Duel, Boss, Group, GroupDeathMatch, LastHero, Expansion }   // saved as numbers (graves): append only
 
     /// <summary>
     /// Which fighters the next arena should use. Temporary home until the roster and save system exist:

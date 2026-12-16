@@ -25,6 +25,8 @@ namespace Fighters
             public float poise;            // 0..1: chance to shrug off a flinch while attacking
             public float xpGain;           // 1 = 100%
             public float training;         // weapon proficiency gain, 1 = 100%
+            // stats overhaul: base + growth (FighterStats.Compute), the same numbers the fight uses
+            public float physicalPower, magicalPower, healingPower, armour, resistance;
         }
 
         /// <param name="plus">extra points on might, ego, education, insight (what the player is trying out); may be null</param>
@@ -44,19 +46,28 @@ namespace Fighters
 
             var a = ArchetypeEffects.Compute(archetype, d.level);
 
-            // health: the same formula as FighterIdentity (StatRules.MaxHP with the new might, times the class)
-            s.maxHealth = (StatRules.HpBase + StatRules.HpPerMight * s.might + StatRules.HpPerLevel * (d.level - 1)) * a.HealthMul;
+            // health: the same formula as FighterIdentity (base + the new might + growth, times the class where it still applies)
+            s.maxHealth = GrowthRules.UnmodifiedMaxHP(d, archetype, s.might) * a.HealthMul;
+
+            // With the new stats (StatTuning), points above 15 count half in the percentages below, and the ceilings apply. Unchanged when off.
+            var st = StatTuning.Current;
+            float em = StatTuning.Eff(s.might), ee = StatTuning.Eff(s.ego), ei = StatTuning.Eff(s.insight), el = StatTuning.Eff(d.luck);
 
             // CharacterStats: 5% melee damage per MIGHT; crit 5% + 0.5% per (INSIGHT + LUCK); crit damage 1.5x + 1% per INSIGHT
-            s.meleeDamage = (1f + 0.05f * Mathf.Max(0f, s.might)) * a.DamageMul;
-            s.critChance = Mathf.Clamp01(0.05f + 0.005f * (Mathf.Max(0f, s.insight) + Mathf.Max(0f, d.luck)));
-            s.critDamage = 1.5f + 0.01f * Mathf.Max(0f, s.insight);
+            s.meleeDamage = (1f + 0.05f * Mathf.Max(0f, em)) * a.DamageMul;
+            s.critChance = StatTuning.Ceil(0.05f + 0.005f * (Mathf.Max(0f, ei) + Mathf.Max(0f, el)), st.critChanceCap);
+            s.critDamage = 1.5f + 0.01f * Mathf.Max(0f, ei);
+            if (StatTuning.On) s.critDamage = Mathf.Min(s.critDamage, st.critMultiplierCap);
 
             // FighterBrain: swing speed per INSIGHT above 5, dodge per INSIGHT, poise per EGO
-            s.attackSpeed = Mathf.Max(0.3f, 1f + t.attackSpeedPerInsight * (s.insight - 5f)) * a.AttackSpeedMul;
+            s.attackSpeed = Mathf.Max(0.3f, 1f + t.attackSpeedPerInsight * (ei - 5f)) * a.AttackSpeedMul;
             s.movement = a.MoveMul;
-            s.dodge = Mathf.Clamp01(t.DodgeChance(s.insight) + a.DodgeAdd);
-            s.poise = Mathf.Clamp01(s.ego * t.egoPoisePerPoint + a.PoiseAdd);
+            s.dodge = StatTuning.Ceil(t.DodgeChance(ei) + a.DodgeAdd, st.dodgeCeiling);
+            s.poise = StatTuning.Ceil(ee * t.egoPoisePerPoint + a.PoiseAdd, st.poiseCeiling);
+
+            var fv = FighterStats.Compute(d, archetype);
+            s.physicalPower = fv.physicalPower; s.magicalPower = fv.magicalPower; s.healingPower = fv.healingPower;
+            s.armour = fv.armour; s.resistance = fv.resistance;
 
             // ProgressionRules: XP from a win and weapon training speed, both from EDUCATION
             s.xpGain = Mathf.Clamp(1f + 0.05f * (s.education - 5), 0.7f, 1.5f);
@@ -90,11 +101,13 @@ namespace Fighters
             }
             s.maxHealth *= Mathf.Max(0.3f, 1f + hp);
             s.meleeDamage *= Mathf.Max(0.2f, 1f + dmg);
-            s.critChance = Mathf.Clamp01(s.critChance + crit);
+            var st = StatTuning.Current;
+            s.critChance = StatTuning.Ceil(s.critChance + crit, st.critChanceCap);
             s.attackSpeed *= Mathf.Max(0.4f, 1f + atk);
+            if (StatTuning.On) s.attackSpeed = Mathf.Min(s.attackSpeed, st.attackSpeedCeiling);
             s.movement *= Mathf.Max(0.4f, 1f + move);
-            s.dodge = Mathf.Clamp01(s.dodge + dodge);
-            s.poise = Mathf.Clamp01(s.poise + poise);
+            s.dodge = StatTuning.Ceil(s.dodge + dodge, st.dodgeCeiling);
+            s.poise = StatTuning.Ceil(s.poise + poise, st.poiseCeiling);
         }
     }
 }

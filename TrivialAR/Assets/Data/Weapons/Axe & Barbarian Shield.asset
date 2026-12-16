@@ -16,12 +16,22 @@ MonoBehaviour:
   weaponClass: 4
   description: A rough axe and a rough shield, made for people who do not plan to
     retreat. A solid mix of attack and defence.
+  category: 2
+  offhandCategory: 10
+  expansionOnly: 0
   visualPrefab: {fileID: 7957021579786586840, guid: ed683ff9d6ff4b54ebf833afde73ae41, type: 3}
   offhandVisualPrefab: {fileID: 6776807723527391380, guid: 094f304dadf00df49a0b53555768a330, type: 3}
   baseDamage: 27
   damageScalar: 1
   reach: 0.1
+  offhandDamagePart: 0
   attackClips: []
   moveset: {fileID: 11400000, guid: d390bcf25599a4147aeaab0ad1c9c382, type: 2}
+  largeOnly: 0
+  bossOnly: 0
+  armouryType: 
+  hideStats: 0
+  mainEuler: {x: 0, y: 0, z: 0}
+  mainOffset: {x: 0, y: 0, z: 0}
   offhandEuler: {x: 0, y: 0, z: 0}
   offhandOffset: {x: 0, y: 0, z: 0}

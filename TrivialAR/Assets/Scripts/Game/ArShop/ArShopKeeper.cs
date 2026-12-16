@@ -23,6 +23,8 @@ namespace Game
         [Header("Small talk")]
         [Tooltip("Seconds between remarks while nothing else is happening (a random time between the two).")]
         public Vector2 idleSeconds = new Vector2(13f, 24f);
+        [Tooltip("Off = he only speaks when told to (the Hall of Legends turns it off: he comments on what you do there, never at random).")]
+        public bool smallTalk = true;
 
         [Header("Speech bubble")]
         [Tooltip("How far the tip of the speech bubble floats above the top of his head, as a share of his height. Raise it if the bubble covers his head.")]
@@ -99,7 +101,8 @@ namespace Game
             return true;
         }
 
-        static GameObject FindPrefab(FighterCatalog catalog, string modelId)
+        /// <summary>The model he is made from: the catalog's model of that id, else any small Skeleton (null when there is none).</summary>
+        internal static GameObject FindPrefab(FighterCatalog catalog, string modelId)
         {
             if (catalog == null) return null;
             var m = !string.IsNullOrEmpty(modelId) ? catalog.Find(modelId) : null;
@@ -184,7 +187,7 @@ namespace Game
             float now = Time.unscaledTime;
             if (now >= _nextIdle)
             {
-                if (_bubble != null && !_bubble.IsShowing && now >= _busyUntil) SmallTalk();
+                if (smallTalk && _bubble != null && !_bubble.IsShowing && now >= _busyUntil) SmallTalk();
                 ScheduleIdle(0f);
             }
         }
@@ -227,6 +230,17 @@ namespace Game
             _busyUntil = Time.unscaledTime + len + 1.5f;
             ScheduleIdle(len);
         }
+
+        /// <summary>Stops talking at once: the bubble goes and the jaw and nod stop.</summary>
+        public void Hush()
+        {
+            if (_bubble != null && _bubble.IsShowing) _bubble.Hide();
+            _talkUntil = 0f;
+            _busyUntil = 0f;
+        }
+
+        /// <summary>How tall he stands (world units), measured when he was built. Used to size a speech bubble to him.</summary>
+        public float Height { get { return _bubbleScaleRefHeight; } }
 
         void SmallTalk()
         {

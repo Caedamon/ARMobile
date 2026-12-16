@@ -9,7 +9,7 @@ namespace Fighters
     /// ARPlaceArena asks BattleManager and the UI to look for units right after instantiating the arena.
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed class ArenaFighterSpawner : MonoBehaviour
+    public sealed partial class ArenaFighterSpawner : MonoBehaviour
     {
         public FighterCatalog catalog;
         public Transform playerSpawn;
@@ -96,6 +96,13 @@ namespace Fighters
 
             Allies = new List<FighterIdentity>();
             Foes = new List<FighterIdentity>();
+
+            // Expansion Arena: the deployed heroes only; the enemies come from the ExpansionDirector (ArenaFighterSpawner.Expansion.cs)
+            if (Weaponary.ArenaRules.IsExpansion && ExpansionSession.Active)
+            {
+                SpawnExpansionTeam();
+                return;
+            }
 
             if (FighterSession.PlayerFighter == null)
                 FighterSession.PlayerFighter = FighterGenerator.Generate(catalog, FighterSide.Player);
@@ -273,10 +280,24 @@ namespace Fighters
             return sideBySide ? new Vector3(sign * 0.5f, groundOffset, 0f) : new Vector3(0f, groundOffset, sign * 0.5f);
         }
 
+        /// <summary>Combat Laboratory only (CombatLabRuntime sets it for its own runs and clears it afterwards): a model with no prefab for a side uses its other
+        /// prefab, with the team set for that side, so player-only and enemy-only characters can fill both sides of a lab fight. Always false in the game.</summary>
+        public static bool LabAnySidePrefab;
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetLabStatics() { LabAnySidePrefab = false; }
+
+        static GameObject PrefabFor(FighterCatalog.Model model, FighterSide side)
+        {
+            if (model == null) return null;
+            var prefab = side == FighterSide.Player ? model.playerPrefab : model.enemyPrefab;
+            if (prefab == null && LabAnySidePrefab) prefab = side == FighterSide.Player ? model.enemyPrefab : model.playerPrefab;
+            return prefab;
+        }
+
         FighterIdentity SpawnOne(FighterData d, FighterSide side, Transform at, Transform opponentSpawn)
         {
             var model = catalog.Find(d.modelId);
-            var prefab = model == null ? null : (side == FighterSide.Player ? model.playerPrefab : model.enemyPrefab);
+            var prefab = PrefabFor(model, side);
             if (prefab == null)
             {
                 Debug.LogError("[Fighters] No " + side + " prefab for model '" + d.modelId + "' in the catalog.", this);
@@ -295,7 +316,7 @@ namespace Fighters
         FighterIdentity SpawnAt(FighterData d, FighterSide side, Vector3 localPos, Vector3 localLook, bool freeForAll)
         {
             var model = catalog.Find(d.modelId);
-            var prefab = model == null ? null : (side == FighterSide.Player ? model.playerPrefab : model.enemyPrefab);
+            var prefab = PrefabFor(model, side);
             if (prefab == null)
             {
                 Debug.LogError("[Fighters] No " + side + " prefab for model '" + d.modelId + "' in the catalog.", this);
@@ -334,6 +355,12 @@ namespace Fighters
                 if (ai != null) ai.freeForAll = true;   // Last Hero Standing: an enemy of everyone
             }
 
+            if (LabAnySidePrefab)   // lab only: the other side's prefab carries the other team; FighterIdentity sets the layer from it below
+            {
+                var labAi = go.GetComponent<Combat.MeleeAI>();
+                if (labAi != null) labAi.team = side == FighterSide.Player ? Combat.Team.Main : Combat.Team.Enemy;
+            }
+
             var identity = go.GetComponent<FighterIdentity>();
             if (identity == null) identity = go.AddComponent<FighterIdentity>();
             identity.Apply(d, debugLogs, catalog != null ? catalog.ArchetypeOf(d.modelId) : null);
@@ -368,13 +395,21 @@ namespace Fighters
                 brain.aiTier = PickAiTier(d, side);
             }
 
-            if (showNameplates)
+            if (showNameplates && !(IsExpansionArena && side == FighterSide.Enemy))   // Expansion enemies get a health bar instead (SpawnReinforcement)
             {
                 var plate = go.AddComponent<FighterNameplate>();
                 plate.height = nameplateHeight;
                 plate.gapAboveHead = nameplateGap;
                 plate.fontSize = nameplateFontSize;
                 plate.Build(d);
+            }
+
+            // Expansion Arena only: the archetype's signature loadout. Never in the Standard Arena, where every fighter picks weapons up from the floor as before.
+            var arch = catalog != null ? catalog.ArchetypeOf(d.modelId) : null;
+            if (Weaponary.ArenaRules.IsExpansion && arch != null && arch.signatureLoadout != null)
+            {
+                var holder = go.GetComponent<Weaponary.WeaponHolder>();
+                if (holder != null) holder.Equip(arch.signatureLoadout);
             }
             return identity;
         }

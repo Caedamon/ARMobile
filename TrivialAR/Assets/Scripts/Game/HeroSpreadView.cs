@@ -17,9 +17,12 @@ namespace Game
         public int pointsLeft;          // stat points not yet placed (what is left after the ones you are trying out)
         public int talentPoints;
         public int timesFallen, timesResurrected;   // the hero's record of deaths (shown on their Roster spread, not on this page)
+        public string ascensionLine;                // "Born Pathetic, ascended twice" (empty for a hero who never ascended)
         public bool hasPending;
         public bool[] canAdd = new bool[4], canSub = new bool[4];   // which - and + buttons work right now
         public bool canConfirm;                                      // Confirm and Reset
+        public bool canSkin;                                         // the hero has another look (FighterSkins): the "Look" button
+        public string skinLabel;                                     // the look it would change to ("Forgotten", "Female")
         public StatSheet.Sheet current, preview;
 
         public struct Row { public string label, now, change; public int dir; }   // dir: +1 better, -1 worse, 0 same
@@ -43,6 +46,8 @@ namespace Game
             m.talentPoints = f.talentPoints;
             m.timesFallen = f.TimesFallen;
             m.timesResurrected = f.TimesResurrected;
+            int asc = f.AscensionCount;
+            m.ascensionLine = asc == 0 ? "" : "Born " + FighterTiers.Label(f.OriginalTier) + ", ascended " + (asc == 1 ? "once" : asc == 2 ? "twice" : asc + " times");
             for (int i = 0; i < 4; i++)
             {
                 m.canAdd[i] = m.pointsLeft > 0 && m.statValues[i] + m.pending[i] < ProgressionRules.StatCap;
@@ -123,7 +128,7 @@ namespace Game
         // ------------------------------------------------------------------ the buttons on the left page
         // Ids: 0-3 = "-" of Might, Ego, Education, Insight; 4-7 = "+" of the same; 8 = Reset; 9 = Confirm.
         // Rectangles are fractions of the PAGE (x, y from the bottom left, width, height). The drawing and the touch test both use these.
-        public const int WidgetMinus = 0, WidgetPlus = 4, WidgetReset = 8, WidgetConfirm = 9, WidgetCount = 10;
+        public const int WidgetMinus = 0, WidgetPlus = 4, WidgetReset = 8, WidgetConfirm = 9, WidgetSkin = 10, WidgetCount = 11;
 
         const float RowTop = 0.548f, RowStep = 0.078f, RowHeight = 0.070f;
 
@@ -133,6 +138,7 @@ namespace Game
             if (id >= WidgetPlus && id < WidgetPlus + 4)   return new Rect(0.74f, RowTop - (id - WidgetPlus) * RowStep - RowHeight, 0.11f, RowHeight);
             if (id == WidgetReset)   return new Rect(0.12f, 0.090f, 0.34f, 0.068f);
             if (id == WidgetConfirm) return new Rect(0.54f, 0.090f, 0.34f, 0.068f);
+            if (id == WidgetSkin)    return new Rect(0.70f, 0.640f, 0.20f, 0.065f);   // right of the portrait
             return new Rect(0f, 0f, 0f, 0f);
         }
 
@@ -140,6 +146,7 @@ namespace Game
         {
             if (id >= WidgetMinus && id < WidgetMinus + 4) return m.canSub[id - WidgetMinus];
             if (id >= WidgetPlus && id < WidgetPlus + 4)   return m.canAdd[id - WidgetPlus];
+            if (id == WidgetSkin) return m.canSkin;
             return m.canConfirm;   // Reset and Confirm
         }
 
@@ -193,6 +200,13 @@ namespace Game
                 Frac(raw.rectTransform, x0, y0, x1, y1);
             }
 
+            if (m.canSkin)
+            {
+                DrawButton(rt, m, WidgetSkin, "Look", Gold);
+                var r = WidgetRect(WidgetSkin);
+                Txt(rt, "SkinNext", m.skinLabel, 28f, InkSoft, TextAlignmentOptions.Center, FontStyles.Italic, r.xMin - 0.02f, r.yMin - 0.040f, r.xMax + 0.02f, r.yMin - 0.004f);
+            }
+
             Img(rt, "DividerTop", Frame, 0.12f, 0.562f, 0.88f, 0.566f);
             for (int i = 0; i < 4; i++)
             {
@@ -212,7 +226,8 @@ namespace Game
             DrawButton(rt, m, WidgetReset, "Reset", Frame);
             DrawButton(rt, m, WidgetConfirm, "Confirm", Gold);
             // (the hero's deaths and resurrections are on their Roster spread, not here: there is no room under the buttons)
-            Txt(rt, "Talents", "Talent points:  " + m.talentPoints, 32f, InkSoft, TextAlignmentOptions.Center, FontStyles.Italic, 0.10f, 0.048f, 0.90f, 0.086f);
+            Txt(rt, "Talents", "Talent points:  " + m.talentPoints + (string.IsNullOrEmpty(m.ascensionLine) ? "" : "   -   " + m.ascensionLine),
+                32f, InkSoft, TextAlignmentOptions.Center, FontStyles.Italic, 0.10f, 0.048f, 0.90f, 0.086f);
         }
 
         // A button drawn on the page: a coloured plate with a word, faded when it cannot be used now.

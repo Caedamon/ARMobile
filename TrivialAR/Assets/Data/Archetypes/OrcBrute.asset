@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb6a05155c6dfc9438082102e82b62d9, type: 3}
+  m_Name: OrcBrute
+  m_EditorClassIdentifier: Assembly-CSharp::Fighters.ArchetypeDefinition
+  archetypeId: OrcBrute
+  displayName: Orc Brute
+  classification: 0
+  modelIds:
+  - OrcBrute
+  description: Larger and heavier than the raiders of their clans, Orc Brutes are
+    raised for the front of the charge. Where a raider relies upon endurance, a Brute
+    relies upon sheer mass and a hide so thick that ordinary blades struggle to find
+    the flesh beneath. Clan banners follow them into battle, for wherever a Brute
+    advances, the rest of the warband is certain to follow.
+  modifiers:
+  - kind: 1
+    points: 1
+  - kind: 0
+    points: 1
+  - kind: 3
+    points: -1
+  baseStats:
+    hasBaseStats: 1
+    maxHealth: 220
+    physicalPower: 20
+    magicalPower: 1
+    healingPower: 1
+    armour: 12
+    resistance: 3
+    hpGrowth: 1.4
+    physicalGrowth: 1.4
+    magicalGrowth: 0.4
+    healingGrowth: 0.5
+    armourGrowth: 1.3
+    resistanceGrowth: 0.7
+  abilities: []
+  skills:
+  - skill: {fileID: 11400000, guid: 2c136064e17fdcd488c60cb853fe699a, type: 2}
+    innate: 1
+  - skill: {fileID: 11400000, guid: aefbebfd6e7268b4585d8cfb71677feb, type: 2}
+    innate: 1
+  - skill: {fileID: 11400000, guid: a5dac0c688eedd944be2e38feacdf16f, type: 2}
+    innate: 0
+  - skill: {fileID: 11400000, guid: bb43dd0aa3fc1014ca95f221a2f0b7b5, type: 2}
+    innate: 0
+  - skill: {fileID: 11400000, guid: ce19666e599189f47ab3778296ae8f59, type: 2}
+    innate: 0
+  creatureTags: 1
+  variantModelIds: []
+  signatureLoadout: {fileID: 11400000, guid: b9abb67b1f625ac46ac6d11a83a4247c, type: 2}
+  combatNature: 1
+  isCharacter: 0
+  portraitModelId: 
+  classLabel: 
+  unlockCounterKey: 
+  undiscoveredHint: 
+  profile: []
+  weaknessLabel: Known weaknesses
+  weakness: 
+  footerLeft: 
+  footerRight: 

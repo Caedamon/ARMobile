@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb6a05155c6dfc9438082102e82b62d9, type: 3}
+  m_Name: CombatMech
+  m_EditorClassIdentifier: Assembly-CSharp::Fighters.ArchetypeDefinition
+  archetypeId: CombatMech
+  displayName: Combat Mech
+  classification: 1
+  modelIds:
+  - CombatMech
+  description: Constructed for direct confrontation, Combat Mechs possess reinforced
+    frames and powerful mechanical limbs. Subtlety was evidently not included in
+    their original design specifications.
+  modifiers:
+  - kind: 0
+    points: 1
+  - kind: 1
+    points: 1
+  - kind: 3
+    points: -1
+  - kind: 2
+    points: -1
+  baseStats:
+    hasBaseStats: 1
+    maxHealth: 170
+    physicalPower: 17
+    magicalPower: 2
+    healingPower: 3
+    armour: 16
+    resistance: 4
+    hpGrowth: 1.3
+    physicalGrowth: 1.3
+    magicalGrowth: 0.4
+    healingGrowth: 0.4
+    armourGrowth: 1.5
+    resistanceGrowth: 0.6
+  abilities: []
+  skills: []
+  creatureTags: 8
+  variantModelIds: []
+  signatureLoadout: {fileID: 0}
+  combatNature: 3
+  isCharacter: 0
+  portraitModelId: 
+  classLabel: 
+  unlockCounterKey: 
+  undiscoveredHint: 
+  profile: []
+  weaknessLabel: Known weaknesses
+  weakness: 
+  footerLeft: 
+  footerRight: 

@@ -59,6 +59,7 @@ namespace Items
         public void SpawnAll()
         {
             ClearAll();
+            if (ArenaRules.IsExpansion) return;   // Expansion Arena: heroes bring their own gear (Armoury); nothing lies on the floor
             var rng = seed != 0 ? new System.Random(seed) : new System.Random();
             var used = new List<Vector2>();
             bool bossGearPlaced = false;
@@ -107,19 +108,26 @@ namespace Items
             }
 
             float total = 0f;
-            foreach (var e in table) if (e.weapon != null && e.weight > 0f) total += e.weight;
+            foreach (var e in table) if (Usable(e)) total += e.weight;
             if (total <= 0f) return null;
 
             double r = rng.NextDouble() * total;
             WeaponDefinition last = null;
             foreach (var e in table)
             {
-                if (e.weapon == null || e.weight <= 0f) continue;
+                if (!Usable(e)) continue;
                 last = e.weapon;
                 r -= e.weight;
                 if (r <= 0.0) return e.weapon;
             }
             return last;
+        }
+
+        // Carl: expansion-only weapons and the Black Knight's Large weapons and shield never spawn in the Standard Arena
+        bool Usable(Entry e)
+        {
+            if (e.weapon == null || e.weight <= 0f || !ArenaRules.Allows(e.weapon.expansionOnly)) return false;
+            return ArenaRules.IsExpansion || !e.weapon.HasLargeModel;
         }
 
         // Every piece gets its own quality here: the weapon and, in a set, the shield or second weapon beside it. Fist pairs are one pair: one roll.

@@ -33,9 +33,13 @@ namespace Fighters
         {
             var n = new Numbers { HealthMul = 1f, DamageMul = 1f, DodgeAdd = 0f, MoveMul = 1f, AttackSpeedMul = 1f, PoiseAdd = 0f };
             if (archetype == null || archetype.modifiers == null) return n;
-            float grow = ArchetypeRules.LevelFactor(level);
+            // Stats overhaul (archetypes with base stats, new stats on): base HP and power replace the Health and Damage modifiers, and the
+            // rest (dodge, movement, attack speed, poise) stay at their level 1 value instead of growing 10% per level.
+            bool overhaul = archetype.HasBaseStats && StatTuning.On;
+            float grow = overhaul ? 1f : ArchetypeRules.LevelFactor(level);
             foreach (var m in archetype.modifiers)
             {
+                if (overhaul && (m.kind == ArchetypeModifierKind.Health || m.kind == ArchetypeModifierKind.Damage)) continue;
                 float p = m.points * grow;
                 switch (m.kind)
                 {

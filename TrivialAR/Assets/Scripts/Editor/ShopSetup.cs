@@ -205,17 +205,17 @@ namespace KaijuTools
             if (cfg.catalog == null) return;
             foreach (var item in cfg.catalog)
             {
-                if (item == null) continue;
+                if (item == null || item.PaidInGems) continue;     // ascension scrolls are never owned
                 for (int i = 0; i < 3; i++) if (item.Offers((ItemQuality)i)) Inventory.AddNoCommit(item, (ItemQuality)i);
             }
             ShopState.Commit();
             Debug.Log("[Shop] One of every scroll (and quality) added.");
         }
 
-        [MenuItem("Tools/Kaiju/Shop/Testing/Reset Shop Save (Gold and scrolls)")]
+        [MenuItem("Tools/Kaiju/Shop/Testing/Reset Shop Save (Gold, scrolls and Gems)")]
         static void ResetShop()
         {
-            if (!EditorUtility.DisplayDialog("Reset the shop save", "This empties your Gold and all scrolls. Continue?", "Reset", "Cancel")) return;
+            if (!EditorUtility.DisplayDialog("Reset the shop save", "This empties your Gold, your Gems and all scrolls. Continue?", "Reset", "Cancel")) return;
             ShopState.ResetAll();
             Debug.Log("[Shop] Shop save reset. Balance: " + Wallet.Gold);
         }

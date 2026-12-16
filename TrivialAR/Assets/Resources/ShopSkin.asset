@@ -27,6 +27,9 @@ MonoBehaviour:
   tabSelected: {fileID: 21300000, guid: 4d6d7948de3d0e6449f848431337c143, type: 3}
   goldBar: {fileID: 21300000, guid: 4a7b9c1a75176e64b9747bc065d1276b, type: 3}
   coin: {fileID: 21300000, guid: 54de4ff567e2f9e468364e8663fb71e4, type: 3}
+  gemSmall: {fileID: 21300000, guid: 14529a7b67667d6459dc55afb73ae4a7, type: 3}
+  gemMedium: {fileID: 21300000, guid: e4cce3853690e154ca989b943d6571d6, type: 3}
+  gemLarge: {fileID: 21300000, guid: 6e2bccfb3bede7842afb001d0c3814fb, type: 3}
   dialog: {fileID: 21300000, guid: a8c4a3d9626da9543abcc19f462ec446, type: 3}
   iconMusic: {fileID: 21300000, guid: 4760b2706e6c01142a49fb346b5628e8, type: 3}
   iconMusicOff: {fileID: 21300000, guid: dba5d60f05df6db418c2c501f3b63b89, type: 3}

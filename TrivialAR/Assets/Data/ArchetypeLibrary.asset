@@ -28,12 +28,28 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ef56fbe1fce039a4a92009fed21505a9, type: 2}
   - {fileID: 11400000, guid: 5ee7904cbcc41b44c8c4e5d02f2fe533, type: 2}
   - {fileID: 11400000, guid: e639edb155b683f49810506f4d425827, type: 2}
+  - {fileID: 11400000, guid: 30538ddb5b4fefd4f8714839a88bcec2, type: 2}
+  - {fileID: 11400000, guid: 17476edd0104a4f42b1729352e10a755, type: 2}
+  - {fileID: 11400000, guid: 602e9615ed37a4849bf3cb61f3dec8b2, type: 2}
+  - {fileID: 11400000, guid: 4b6dff7ea4124e04ca4d756d5edf0890, type: 2}
   - {fileID: 11400000, guid: a21df7f68ea86e34682989a7da576a81, type: 2}
   - {fileID: 11400000, guid: 5a6630a39987d8a498c7a6b39de92819, type: 2}
   - {fileID: 11400000, guid: 370d103443207f940b28df281f4d2835, type: 2}
   - {fileID: 11400000, guid: e3b2190dcac793f4aada4e14bf31284f, type: 2}
   - {fileID: 11400000, guid: 277705cc548028145821ce677803f4f0, type: 2}
+  - {fileID: 11400000, guid: e630674101d006c4899bf8dc166d7bd9, type: 2}
+  - {fileID: 11400000, guid: 9abf600dcd82f234ca4feaa28777f654, type: 2}
+  - {fileID: 11400000, guid: 4e51fb0b7543833418b03ff2612cd8f9, type: 2}
+  - {fileID: 11400000, guid: d611937f716e63a45be935870936c5bf, type: 2}
   codex:
     fragmentChanceOnVictory: 0.4
     fragmentChanceAsHero: 0.25
     fragmentsForLore: 4
+  outsideCodex:
+  - {fileID: 11400000, guid: 3350239cbe90be04396869f8f177085f, type: 2}
+  - {fileID: 11400000, guid: 91709505a26473c4db352d8b226ecde7, type: 2}
+  - {fileID: 11400000, guid: 5318ec797a6d9d240a3bf1165e6a567a, type: 2}
+  - {fileID: 11400000, guid: 00b8a2740c84eb943a9faca850261c9b, type: 2}
+  - {fileID: 11400000, guid: 76cdf54cb6b66d541949f0f28151a220, type: 2}
+  - {fileID: 11400000, guid: 9489371e8313dd24d80690189109c73a, type: 2}
+  - {fileID: 11400000, guid: 48a29a6830e3b234f8179e4aa6d9cd71, type: 2}

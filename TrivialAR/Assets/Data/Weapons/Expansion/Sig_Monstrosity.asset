@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23a48df6886e71c41bbd91ed249edca1, type: 3}
+  m_Name: Sig_Monstrosity
+  m_EditorClassIdentifier: Assembly-CSharp::Weaponary.WeaponDefinition
+  displayName: Pitchfork and Barn Door
+  weaponClass: 4
+  description: 
+  category: 4
+  offhandCategory: 10
+  expansionOnly: 1
+  visualPrefab: {fileID: 919132149155446097, guid: d58f22504694c114fb34457d41edbd3d, type: 3}
+  offhandVisualPrefab: {fileID: 919132149155446097, guid: f2d5a959ddfad7d44b68c638a6ab581e, type: 3}
+  baseDamage: 27
+  damageScalar: 1
+  reach: 0.1
+  offhandDamagePart: 0
+  attackClips: []
+  moveset: {fileID: 11400000, guid: d390bcf25599a4147aeaab0ad1c9c382, type: 2}
+  largeOnly: 1
+  bossOnly: 0
+  ownerArchetypeId: Monstrosity
+  armouryType: 
+  hideStats: 0
+  mainEuler: {x: 0, y: 0, z: 0}
+  mainOffset: {x: 0, y: 0, z: 0}
+  offhandEuler: {x: 0, y: 0, z: 0}
+  offhandOffset: {x: 0, y: 0, z: 0}

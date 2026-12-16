@@ -38,7 +38,7 @@ namespace Economy
         const float FrameW = 982f;
         const float InnerX = 56f, InnerW = 870f, InnerTop = 216f;
 
-        enum Panel { None, Shop, Prepare, Resurrect, Ar }
+        enum Panel { None, Shop, Prepare, Resurrect, Ar, Vault, VaultAr, LegendsAr }
 
         ShopSkin _skin;
         static ShopSkin _blankSkin;
@@ -50,8 +50,8 @@ namespace Economy
 
         RectTransform _launchRoot;
         ShopButton _shopButton, _resurrectButton;
-        GameObject _goldBar;
-        TMP_Text _launchGold;
+        GameObject _goldBar, _gemBar;
+        TMP_Text _launchGold, _launchGems;
         LauncherMode _mode;
         bool _resListed, _resUsable;
         int _resCount;
@@ -156,6 +156,27 @@ namespace Economy
             _launchGold = FitTxt(barImg.transform, "Gold", "0", 36f, 20f, _skin.gold, TextAlignmentOptions.Right, FontStyles.Bold);
             Place(_launchGold.rectTransform, 54f, 6f, 222f, 52f);
 
+            // Gem readout just above the Gold (hub only). Gems are earn-only: boss victories.
+            var gemImg = Img(_launchRoot, "GemBar", _skin.goldBar, new Color(0.08f, 0.07f, 0.06f, 0.9f), false);
+            AnchorCentre(gemImg.rectTransform, 0.16f, 0.73f, new Vector2(290f, 64f));
+            _gemBar = gemImg.gameObject;
+            if (_skin.gemSmall != null)
+            {
+                var gemIcon = Img(gemImg.transform, "Gem", _skin.gemSmall, Color.white, false);
+                gemIcon.preserveAspect = true;
+                Place(gemIcon.rectTransform, 8f, 6f, 44f, 52f);
+            }
+            else
+            {
+                var gemIcon = Img(gemImg.transform, "Gem", null, BossDifficulties.Colour(BossDifficulty.Normal), false);   // a small diamond
+                Place(gemIcon.rectTransform, 16f, 16f, 30f, 30f);
+                gemIcon.rectTransform.pivot = new Vector2(0.5f, 0.5f);
+                gemIcon.rectTransform.anchoredPosition = new Vector2(31f, -32f);   // turned about its own centre
+                gemIcon.rectTransform.localRotation = Quaternion.Euler(0f, 0f, 45f);
+            }
+            _launchGems = FitTxt(gemImg.transform, "Gems", "0", 36f, 20f, BossDifficulties.Colour(BossDifficulty.Normal), TextAlignmentOptions.Right, FontStyles.Bold);
+            Place(_launchGems.rectTransform, 54f, 6f, 222f, 52f);
+
             _shopButton = Btn(_launchRoot, "ShopButton", "Shop", _skin.buttonNormal, _skin.buttonPressed, _skin.buttonDisabled, 0, 0, 240f, 110f, 46f, Color.white, new Color(0.55f, 0.12f, 0.10f));
             AnchorCentre(_shopButton.image.rectTransform, 0.16f, 0.63f, new Vector2(240f, 110f));
             _shopButton.onClick = () => { if (ShopRequested != null) ShopRequested(); };
@@ -166,6 +187,8 @@ namespace Economy
                                    0, 0, 760f, 110f, 44f, Color.white, new Color(0.55f, 0.12f, 0.10f));
             AnchorCentre(_resurrectButton.image.rectTransform, 0.5f, 0.30f, new Vector2(760f, 110f));
             _resurrectButton.onClick = () => { if (ResurrectRequested != null) ResurrectRequested(); };
+            BuildVaultButton();     // "Inventory" under the Shop button (ShopUI.Vault.cs)
+            BuildLegendsButton();   // "Hall of Legends" under Inventory (ShopUI.Legends.cs)
             RefreshGoldTexts();
         }
 
@@ -184,7 +207,10 @@ namespace Economy
             if (!visible) return;
             bool hub = _mode == LauncherMode.Hub;
             _shopButton.gameObject.SetActive(hub);
+            if (_vaultButton != null) _vaultButton.gameObject.SetActive(hub);
+            if (_legendsButton != null) _legendsButton.gameObject.SetActive(hub);
             _goldBar.SetActive(hub);
+            if (_gemBar != null) _gemBar.SetActive(hub);
             bool res = _mode == LauncherMode.Roster && _resListed;
             _resurrectButton.gameObject.SetActive(res);
             if (res)
@@ -202,8 +228,9 @@ namespace Economy
         {
             string g = Gold(Wallet.Gold);
             if (_launchGold != null) _launchGold.text = g;
-            if (_shopGold != null) _shopGold.text = g;
+            if (_shopGold != null) _shopGold.text = ShopShowsGems ? GemWallet.Gems.ToString("N0") : g;   // the Ascension tab is paid in Gems
             if (_arGold != null) _arGold.text = g;
+            if (_launchGems != null) _launchGems.text = GemWallet.Gems.ToString("N0");
         }
 
         // ------------------------------------------------------------------ toast (a short message at the top)
@@ -242,6 +269,8 @@ namespace Economy
             if (_prepareRoot != null) _prepareRoot.gameObject.SetActive(false);
             if (_resurrectRoot != null) _resurrectRoot.gameObject.SetActive(false);
             if (_arRoot != null) _arRoot.gameObject.SetActive(false);
+            HideVaultPanels();
+            HideLegendsPanels();
             if (_panelCanvas != null) _panelCanvas.gameObject.SetActive(false);
             RefreshLauncher();
         }
@@ -253,6 +282,8 @@ namespace Economy
             if (_prepareRoot != null) _prepareRoot.gameObject.SetActive(false);
             if (_resurrectRoot != null) _resurrectRoot.gameObject.SetActive(false);
             if (_arRoot != null) _arRoot.gameObject.SetActive(false);
+            HideVaultPanels();
+            HideLegendsPanels();
             _open = p;
             _panelCanvas.gameObject.SetActive(true);
             root.gameObject.SetActive(true);
@@ -386,6 +417,9 @@ namespace Economy
             if (_open == Panel.Prepare) return _prepareRoot;
             if (_open == Panel.Resurrect) return _resurrectRoot;
             if (_open == Panel.Ar) return _arRoot;
+            if (_open == Panel.Vault) return _vaultRoot;
+            if (_open == Panel.VaultAr) return _vaultArRoot;
+            if (_open == Panel.LegendsAr) return _legendsArRoot;
             if (_settingsRoot != null && _settingsRoot.gameObject.activeInHierarchy) return _settingsRoot;
             if (_launchRoot != null && _launchRoot.gameObject.activeInHierarchy) return _launchRoot;
             return null;

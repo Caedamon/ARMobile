@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb6a05155c6dfc9438082102e82b62d9, type: 3}
+  m_Name: 4GTN
+  m_EditorClassIdentifier: Assembly-CSharp::Fighters.ArchetypeDefinition
+  archetypeId: 4GTN
+  displayName: 4GTN
+  classification: 0
+  modelIds:
+  - 4GTN
+  description: 'Designated 4GTN by the spirit engineers who built it, this automaton
+    was made for a single purpose: the perfect duel. Its blade moves with a precision
+    no living swordsman can match, and its core remembers every opponent it has ever
+    studied. Somewhere beneath its polished plating lies an older, forgotten design,
+    which surfaces only when it is pushed to the brink.'
+  modifiers:
+  - kind: 1
+    points: 1
+  - kind: 3
+    points: 1
+  - kind: 0
+    points: -1
+  baseStats:
+    hasBaseStats: 1
+    maxHealth: 110
+    physicalPower: 16
+    magicalPower: 2
+    healingPower: 2
+    armour: 10
+    resistance: 6
+    hpGrowth: 0.9
+    physicalGrowth: 1.3
+    magicalGrowth: 0.5
+    healingGrowth: 0.5
+    armourGrowth: 1.1
+    resistanceGrowth: 0.8
+  abilities: []
+  skills:
+  - skill: {fileID: 11400000, guid: a0ef0a3fd0bc312469855d4c3f65fb66, type: 2}
+    innate: 1
+  - skill: {fileID: 11400000, guid: 6162343002641c041b38d351c79daa57, type: 2}
+    innate: 1
+  - skill: {fileID: 11400000, guid: c2a0f70ef860b214080a8a163412a510, type: 2}
+    innate: 0
+  - skill: {fileID: 11400000, guid: 7fe67214f5c898f408f64f434d0fc026, type: 2}
+    innate: 0
+  - skill: {fileID: 11400000, guid: 65699902c4f1f1545aa345fb5ebc3080, type: 2}
+    innate: 0
+  creatureTags: 8
+  variantModelIds:
+  - 4GTN_Forgotten
+  signatureLoadout: {fileID: 11400000, guid: 0b19114a601d1f84cae0bce268ba7458, type: 2}
+  combatNature: 3
+  isCharacter: 0
+  portraitModelId: 
+  classLabel: 
+  unlockCounterKey: 
+  undiscoveredHint: 
+  profile: []
+  weaknessLabel: Known weaknesses
+  weakness: 
+  footerLeft: 
+  footerRight: 

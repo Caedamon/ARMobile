@@ -26,6 +26,9 @@ namespace Combat
         [Tooltip("Only a Boss that is also large can pick up the boss gear (Large sword, Large shield). Set when the fighter is spawned.")]
         public bool isBoss = false;
 
+        [Tooltip("Magic1: a caster (archetype Combat Nature = Magical) values a weapon that casts here (a wand or staff, when magic works in this arena) this many times more. 1 = no preference.")]
+        [Min(1f)] public float casterMagicBonus = 3f;
+
         [Header("Awareness (world meters)")]
         public float searchRadius = 5f;
         [Tooltip("If the enemy is farther than this, always go for a weapon first. Closer than this, only go if the weapon is nearer than the enemy.")]
@@ -76,12 +79,13 @@ namespace Combat
 
             WeaponItem best = null;
             float bestScore = 0f, bestDist = 0f;
+            bool caster = IsCaster();
 
             foreach (var item in WeaponItem.All)
             {
                 if (item == null || !item.IsAvailable) continue;
                 if (item.Claimant != null && item.Claimant != this) continue;
-                if (item.definition != null && item.definition.largeOnly && !isLarge) continue;   // a loadout only the big ones can swing
+                if (item.definition != null && item.definition.RequiresLarge && !isLarge) continue;   // a loadout only the big ones can swing (any Large model in it)
                 if (item.definition != null && item.definition.bossOnly && !isBoss) continue;     // boss gear: only the boss
 
                 float d = _motor.FlatDistanceTo(item.transform.position);
@@ -96,6 +100,8 @@ namespace Combat
                 {
                     affinity = preferredBonus;
                 }
+
+                if (caster && item.definition != null) affinity *= CastsHere(item.definition) ? casterMagicBonus : 1f;   // Magic1: casters go for wands and staves
 
                 // Stronger weapons are worth a longer walk (damage 28 = neutral).
                 // (a Legendary piece is worth a longer walk than the same weapon at Low quality)
@@ -164,6 +170,21 @@ namespace Combat
 
             float idle = _anim != null ? _anim.PlayIdle() : 0.25f;
             return Mathf.Max(idle, pickupPauseSeconds);
+        }
+
+        // Magic1: the archetype is a caster (Mage, Skeleton_Mage, Witch, Druid ...). Read from the SkillRunner, which knows the archetype.
+        bool IsCaster()
+        {
+            var sr = GetComponent<Fighters.SkillRunner>();
+            var a = sr != null ? sr.Archetype : null;
+            return a != null && a.combatNature == Fighters.CombatNature.Magical;
+        }
+
+        // Magic1: this weapon would cast Magical bolts in the arena of this fight (no preference while magic is off there).
+        static bool CastsHere(WeaponDefinition def)
+        {
+            var p = AttackDeliveryRules.ProfileFor(def);
+            return p != null && p.damageKind == DamageKind.Magical;
         }
 
         void ReleaseTarget()

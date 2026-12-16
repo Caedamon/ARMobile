@@ -10,10 +10,13 @@ namespace Fighters
     public sealed class FighterIdentity : MonoBehaviour
     {
         public FighterData Data { get; private set; }
+        /// <summary>The id of the archetype applied (empty when none). Used by Weaponary.WeaponAffinity (a hero's own weapon).</summary>
+        public string ArchetypeId { get; private set; }
 
         public void Apply(FighterData d, bool debugLogs = false, ArchetypeDefinition archetype = null)
         {
             Data = d;
+            ArchetypeId = archetype != null ? archetype.Id : "";
             gameObject.name = d.displayName + " (" + d.modelId + ")";
 
             // Team layer on the whole hierarchy. The portrait cameras only render their team's layer, and most
@@ -35,13 +38,16 @@ namespace Fighters
             stats.LUCK = d.luck;
             stats.Level = Mathf.Max(1, d.level);
 
-            // MIGHT -> max HP
+            // Max HP: archetype base + MIGHT + historical growth (stats overhaul; GrowthRules)
             var hp = GetComponent<Health>();
             if (hp != null)
             {
-                hp.maxHP = StatRules.MaxHP(d);
+                hp.maxHP = StatRules.MaxHP(d, archetype);
                 hp.ResetHP();
             }
+
+            // Power, armour and resistance (stats overhaul): base + growth, read by the damage code when StatTuning is on
+            FighterStats.Attach(gameObject, d, archetype);
 
             // Archetype (class) modifiers: only for models whose archetype has any. Same path for the hero, allies and opponents.
             var fx = ArchetypeEffects.Attach(gameObject, archetype, d.level);

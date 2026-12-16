@@ -17,11 +17,15 @@ MonoBehaviour:
   description: An oversized axe designed for the immense strength of Imperial combat
     constructs. Its proportions reflect the ingenuity of spirit engineers who need
     not concern themselves with the endurance of mortal arms.
+  category: 2
+  offhandCategory: 0
+  expansionOnly: 0
   visualPrefab: {fileID: 8576126447925481237, guid: f6749365a4dac574da0336a7ed9a46d4, type: 3}
   offhandVisualPrefab: {fileID: 0}
   baseDamage: 45
   damageScalar: 1
   reach: 0.14
+  offhandDamagePart: 0
   attackClips:
   - {fileID: -3183232228448455838, guid: 96e4fd5c8dba8244ba33fb769a8a3457, type: 3}
   - {fileID: 6561345739285688216, guid: 96e4fd5c8dba8244ba33fb769a8a3457, type: 3}
@@ -30,6 +34,7 @@ MonoBehaviour:
   - {fileID: 5005478036900451222, guid: 96e4fd5c8dba8244ba33fb769a8a3457, type: 3}
   moveset: {fileID: 11400000, guid: 87e7166dc47ec5a40a84ba8338c30ec4, type: 2}
   largeOnly: 0
+  bossOnly: 0
   armouryType: 
   hideStats: 0
   mainEuler: {x: 0, y: 0, z: 0}

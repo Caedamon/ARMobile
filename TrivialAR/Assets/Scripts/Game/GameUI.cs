@@ -116,6 +116,7 @@ namespace Game
             if (!HasDuelStatsUi()) AddDuelAndStatsUi();                  // and the Duel button + Stats screen
             if (!HasScheduleUi()) AddScheduleUi();                       // and the fight schedule (cards)
             if (!HasBookTabs()) AddBookTabs();                           // and the tabs under the Book
+            ApplyHubButtonOrder();                                       // Level Up above Settings, Settings at the bottom
 
             WireButtons();
             HideAll();
@@ -455,6 +456,7 @@ namespace Game
             if (_settingsPanel != null) _settingsPanel.SetActive(false);
             if (_statsPanel != null) _statsPanel.SetActive(false);
             if (_schedulePanel != null) _schedulePanel.SetActive(false);
+            HideExpansionPanels();
             _dragSlider = -1;
             _bookDragging = false;
         }
@@ -635,7 +637,7 @@ namespace Game
         }
 
         /// <summary>
-        /// Turns the hub's "Duel (coming soon)" button on, adds a Stats button to the hub and the Stats screen
+        /// Turns the hub's "Duel (coming soon)" button on, adds a Level Up button (named StatsButton) to the hub and the Stats screen
         /// (four stats with a + each, for the points you earn from levelling up). Only creates what is missing.
         /// Used by Tools > Kaiju > Duel > Set Up Duel, and as a run-time fallback.
         /// </summary>
@@ -662,7 +664,7 @@ namespace Game
 
             if (_statsHubButton == null && _hubPanel != null)
             {
-                _statsHubButton = NewButton(_hubPanel.transform, "StatsButton", "Stats", 0.16f, 0.37f, new Vector2(240f, 110f), Grey, out l);
+                _statsHubButton = NewButton(_hubPanel.transform, "StatsButton", "Level Up", 0.16f, HubLevelUpY, new Vector2(240f, 110f), Grey, out l);
                 l.fontSize = 36f;
             }
 
@@ -746,7 +748,32 @@ namespace Game
             RefreshHubStatsButton(d);
         }
 
-        // The hub's Stats button shows how many points are waiting, and so does the info line.
+        // The left-hand column of the hub, top to bottom: Shop 0.63, Inventory 0.565, Hall of Legends 0.50 (those three are ShopUI's),
+        // then Level Up and Settings here. The prefab's own positions are overridden at start so the order is the same everywhere.
+        const float HubLevelUpY = 0.435f;
+        const float HubSettingsY = 0.37f;
+
+        void ApplyHubButtonOrder()
+        {
+            MoveHubButton(_statsHubButton, HubLevelUpY);
+            MoveHubButton(_settingsHubButton, HubSettingsY);
+        }
+
+        // Keeps the button's x anchor, size and look; only its height on the screen changes.
+        static void MoveHubButton(Button b, float ay)
+        {
+            if (b == null) return;
+            var rt = (RectTransform)b.transform;
+            rt.anchorMin = new Vector2(rt.anchorMin.x, ay);
+            rt.anchorMax = new Vector2(rt.anchorMax.x, ay);
+            rt.anchoredPosition = new Vector2(rt.anchoredPosition.x, 0f);
+        }
+
+        /// <summary>True when the hero has points from a level-up waiting to be spent: the hub's Level Up button is then usable.</summary>
+        public static bool CanLevelUp(FighterData d) { return d != null && d.statPoints > 0; }
+
+        // The hub's Level Up button (the old Stats button) is greyed out and cannot be tapped until the hero levels up and has
+        // points to spend; the info line shows how many are waiting.
         void RefreshHubStatsButton(FighterData d)
         {
             if (_hubInfo != null)
@@ -756,10 +783,16 @@ namespace Game
             }
             if (_statsHubButton != null)
             {
+                bool ready = CanLevelUp(d);
+                _statsHubButton.interactable = ready;
                 var lab = _statsHubButton.GetComponentInChildren<TMP_Text>();
-                if (lab != null) lab.text = d.statPoints > 0 ? "Stats (+" + d.statPoints + ")" : "Stats";
+                if (lab != null)
+                {
+                    lab.text = ready ? "Level Up!" : "Level Up";
+                    lab.color = ready ? Color.white : new Color(1f, 1f, 1f, 0.45f);
+                }
                 var img = _statsHubButton.GetComponent<Image>();
-                if (img != null) img.color = d.statPoints > 0 ? Green : Grey;
+                if (img != null) img.color = ready ? Green : new Color(Grey.r, Grey.g, Grey.b, 0.6f);
             }
         }
 
@@ -787,7 +820,7 @@ namespace Game
 
             if (_settingsHubButton == null && _hubPanel != null)
             {
-                _settingsHubButton = NewButton(_hubPanel.transform, "SettingsButton", "Settings", 0.16f, 0.50f, new Vector2(240f, 110f), Grey, out l);
+                _settingsHubButton = NewButton(_hubPanel.transform, "SettingsButton", "Settings", 0.16f, HubSettingsY, new Vector2(240f, 110f), Grey, out l);
                 l.fontSize = 36f;
             }
 

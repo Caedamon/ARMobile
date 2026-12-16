@@ -49,6 +49,8 @@ namespace Game
             _shopUi.ResurrectClosed += OnResurrectClosed;
             _shopUi.HeroChanged += OnShopHeroChanged;
             _shopUi.SettingsCloseRequested += OnShopSettingsClose;
+            VaultInit();            // the Inventory button (GameController.Vault.cs)
+            LegendsInit();          // the Hall of Legends button (GameController.Legends.cs)
         }
 
         void ShopShutdown()
@@ -56,6 +58,8 @@ namespace Game
             ScrollEffects.EndEncounter();
             ScrollEffects.ClearArmed();
             if (_arSession != null) { _arSession.Abort(); _arSession = null; }
+            VaultShutdown();
+            LegendsShutdown();
             if (_shopHiddenStage != null) { _shopHiddenStage.SetActive(true); _shopHiddenStage = null; }
             if (_shopUi == null) return;
             _shopUi.ShopRequested -= OnShopRequested;
@@ -126,7 +130,7 @@ namespace Game
             if (_state == GameState.Hub) ShowHubUi(FighterSession.PlayerFighter);
         }
 
-        // A book was read in the shop (a stat or a talent point went up): the hero is saved at once. The hub screens refresh when the shop closes.
+        // A book was read or the hero ascended in the shop (stats, talent points or quality changed): the hero is saved at once. The hub screens refresh when the shop closes.
         void OnShopHeroChanged()
         {
             var hero = FighterSession.PlayerFighter;
@@ -143,8 +147,7 @@ namespace Game
         bool TryOpenArShop()
         {
             if (_placer == null || !_placer.HasPlacement) return false;
-            var cfg = ShopConfig.Current;
-            _arSession = ArShopSession.Begin(transform, _shopUi, _placer, arShopPrefab, catalog, FindAnimationPack(), cfg.catalog);
+            _arSession = ArShopSession.Begin(transform, _shopUi, _placer, arShopPrefab, catalog, FindAnimationPack(), ShopStock.ForHero(FighterSession.PlayerFighter));   // the same list the 2D shop shows
             if (_arSession == null) return false;
 
             _arSession.Finished += OnArShopFinished;
@@ -330,6 +333,7 @@ namespace Game
             var m = new RosterHeroModel { hero = h, active = active, reserveIndex = reserveIndex };
             var arch = catalog != null ? catalog.ArchetypeOf(h.modelId) : null;
             m.classLine = (arch != null ? arch.displayName + "  -  " : "") + FighterTiers.Label(h.tier) + "  -  Level " + h.level;
+            if (h.AscensionCount > 0) m.classLine += "  (born " + FighterTiers.Label(h.OriginalTier) + ")";   // ascended with Gems
 
             // the memorial of a hero who has died before (one per hero, see GraveLedger)
             if (_save != null && _save.fallen != null && !string.IsNullOrEmpty(h.id))
@@ -378,13 +382,26 @@ namespace Game
                 _shopUi.Toast(MerchantDialogue.Current.merchantName + ": The dead are not raised on goodwill. A Scroll of Resurrection, if you please; I keep a few at the shop.", new Color(1f, 0.82f, 0.25f, 1f), 4.5f);
                 return;
             }
-            if (RosterCount() >= SaveData.RosterMax)
+            bool toExpansion = GraveBelongsToExpansion(grave);   // Roster1: an Expansion hero comes back to the Expansion company
+            if (toExpansion && ExpansionCompanyFull())
+            {
+                _shopUi.Toast("Your Expansion company is full (" + Fighters.ExpansionSettings.Current.expansionRosterMax + " heroes). There is no room for another.", new Color(1f, 0.45f, 0.35f, 1f), 4f);
+                return;
+            }
+            if (!toExpansion && RosterCount() >= SaveData.RosterMax)
             {
                 _shopUi.Toast("Your roster is full (" + SaveData.RosterMax + " heroes). There is no room for another.", new Color(1f, 0.45f, 0.35f, 1f), 4f);
                 return;
             }
             var current = FighterSession.PlayerFighter;
             int scrolls = Resurrection.ScrollsOwned;
+            if (toExpansion)
+            {
+                string qx = "Bring back " + grave.displayName + " (level " + grave.level + ")?\nOne Scroll of Resurrection is used up (you have " + scrolls + ")." +
+                            "\n" + grave.displayName + " returns to your Expansion company.";
+                ConfirmOverBook(qx, "Resurrect", () => CloseBookThen(() => DoResurrect(grave)));
+                return;
+            }
             string q = "Bring back " + grave.displayName + " (level " + grave.level + ")?\nOne Scroll of Resurrection is used up (you have " + scrolls + ")." +
                        (current != null ? "\n" + grave.displayName + " takes the field; " + current.displayName + " waits in your roster." : "");
             ConfirmOverBook(q, "Resurrect", () => CloseBookThen(() => DoResurrect(grave)));
@@ -432,17 +449,48 @@ namespace Game
             });
         }
 
+        // Roster1: a hero whose latest death was in the Expansion Arena belongs to the Expansion company, and comes back there.
+        static bool GraveBelongsToExpansion(FallenFighter grave)
+        {
+            if (grave == null) return false;
+            var latest = grave.Latest;
+            return latest != null ? latest.mode == FightMode.Expansion : grave.mode == FightMode.Expansion;
+        }
+
+        bool ExpansionCompanyFull()
+        {
+            int n = 0;
+            if (_save != null && _save.expansionRoster != null) foreach (var x in _save.expansionRoster) if (x != null) n++;
+            return n >= Mathf.Max(1, Fighters.ExpansionSettings.Current.expansionRosterMax);
+        }
+
         // Uses a scroll on the grave. The revived hero becomes the active one; a hero who was active waits in the roster.
         void DoResurrect(FallenFighter grave)
         {
             var current = FighterSession.PlayerFighter;
-            if (current != null && RosterCount() >= SaveData.RosterMax) { ReturnAfterBook(); return; }   // checked before the question too
+            bool toExpansion = GraveBelongsToExpansion(grave);
+            if (toExpansion && ExpansionCompanyFull()) { ReturnAfterBook(); return; }                                     // checked before the question too
+            if (!toExpansion && current != null && RosterCount() >= SaveData.RosterMax) { ReturnAfterBook(); return; }   // checked before the question too
 
             var hero = Resurrection.Perform(_save, grave, catalog, _rng);
             if (hero == null)
             {
                 ReturnAfterBook();
                 if (_shopUi != null) _shopUi.Toast("The scroll did not work.", new Color(1f, 0.45f, 0.35f, 1f));
+                return;
+            }
+
+            if (toExpansion)
+            {
+                // Roster1: back to the Expansion company; the arena roster and its active hero are not touched
+                if (_save.expansionRoster == null) _save.expansionRoster = new List<FighterData>();
+                _save.expansionRoster.Add(hero);
+                SaveSystem.Save(_save);
+                Sounds.heroResurrection.Play();
+                if (debugLogs) Debug.Log("[Game] Resurrected into the Expansion company: " + hero.Summary());
+                MerchantTalk.NoteHeroResurrected();
+                ReturnAfterBook();
+                if (_shopUi != null) _shopUi.Toast(hero.displayName + " returns to your Expansion company.", new Color(0.78f, 0.62f, 1f, 1f), 4.5f);
                 return;
             }
 

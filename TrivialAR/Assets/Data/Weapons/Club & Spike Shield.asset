@@ -16,12 +16,22 @@ MonoBehaviour:
   weaponClass: 4
   description: A club to bash with and a spiked shield to keep them honest. Nothing
     fancy, but it hurts.
+  category: 3
+  offhandCategory: 10
+  expansionOnly: 0
   visualPrefab: {fileID: 4994951244829932142, guid: 17ef20d9ef42f85468d9ce3907205c5a, type: 3}
   offhandVisualPrefab: {fileID: 7401975154479212318, guid: 8cbf93cc05ab03f46b04865ec676d2b0, type: 3}
   baseDamage: 26
   damageScalar: 1
   reach: 0.1
+  offhandDamagePart: 0
   attackClips: []
   moveset: {fileID: 11400000, guid: d390bcf25599a4147aeaab0ad1c9c382, type: 2}
+  largeOnly: 0
+  bossOnly: 0
+  armouryType: 
+  hideStats: 0
+  mainEuler: {x: 0, y: 0, z: 0}
+  mainOffset: {x: 0, y: 0, z: 0}
   offhandEuler: {x: 0, y: 0, z: 0}
   offhandOffset: {x: 0, y: 0, z: 0}

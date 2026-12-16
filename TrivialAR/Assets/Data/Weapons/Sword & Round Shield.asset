@@ -16,12 +16,22 @@ MonoBehaviour:
   weaponClass: 4
   description: A sword and a wooden round shield that turns a blow aside with a dull
     thud. Sword and shield fighters block more often the more they train.
+  category: 1
+  offhandCategory: 10
+  expansionOnly: 0
   visualPrefab: {fileID: 7882270492948079268, guid: 574fccf51411c334fb502dffcbdd5054, type: 3}
   offhandVisualPrefab: {fileID: 6611872783625051003, guid: 00d7c19b4c4e1734093a7fdc16e53418, type: 3}
   baseDamage: 24
   damageScalar: 1
   reach: 0.1
+  offhandDamagePart: 0
   attackClips: []
   moveset: {fileID: 11400000, guid: d390bcf25599a4147aeaab0ad1c9c382, type: 2}
+  largeOnly: 0
+  bossOnly: 0
+  armouryType: 
+  hideStats: 0
+  mainEuler: {x: 0, y: 0, z: 0}
+  mainOffset: {x: 0, y: 0, z: 0}
   offhandEuler: {x: 0, y: 0, z: 0}
   offhandOffset: {x: 0, y: 0, z: 0}

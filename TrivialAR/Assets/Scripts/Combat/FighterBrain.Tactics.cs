@@ -1,6 +1,7 @@
 using Core;
 using Fighters;
 using UnityEngine;
+using Weaponary;
 
 namespace Combat
 {
@@ -214,6 +215,7 @@ namespace Combat
         bool AttackWillReach(FighterBrain a)
         {
             if (a == null || a._move == null) return true;
+            if (a._attackDelivery != AttackDelivery.Melee) return true;   // a projectile reaches from range (FighterBrain.Ranged.cs)
             float dist = FlatDist(a.transform.position);
             float reach = a.BodyGap() + a.WeaponReach() * Mathf.Max(1f, a._move.reachMul) + a.reachSlackFactor * a._height + a._move.lungeModelMeters * a.Scale() * 0.7f;
             return dist <= reach * 1.1f;

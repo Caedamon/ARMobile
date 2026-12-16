@@ -1,5 +1,6 @@
 // File: Assets/Scripts/Economy/ShopItemDefinition.cs
 using System;
+using Fighters;
 using UnityEngine;
 using Weaponary;
 
@@ -20,7 +21,7 @@ namespace Economy
         // reserved for later
         PermanentStat,
         TalentPoint,
-        FighterQualityUpgrade,
+        FighterQualityUpgrade,   // hero ascension: one quality step, paid in Gems, applied at once (Economy.Ascension). Never in the inventory.
         WeaponScroll,
         CodexFragment,
 
@@ -50,8 +51,12 @@ namespace Economy
     /// <summary>Which of the four attributes a stat tome raises (only used by items whose effect is Permanent Stat).</summary>
     public enum TomeStat { Might = 0, Ego = 1, Education = 2, Insight = 3 }
 
-    /// <summary>Which tab of the shop an item is listed under: Scrolls (single-use magic) or Books (tomes: permanent improvements, read from the Owned tab or the AR sheet).</summary>
-    public enum ShopCategory { Scrolls = 0, Books = 1 }
+    /// <summary>Which tab of the shop an item is listed under: Scrolls (single-use magic), Books (tomes: permanent improvements, read from the Owned tab or the AR sheet)
+    /// or Ascension (hero quality steps, paid in Gems: see Economy.Ascension).</summary>
+    public enum ShopCategory { Scrolls = 0, Books = 1, Ascension = 2 }
+
+    /// <summary>What an item is paid with. Gems are earn-only and buy nothing but quality upgrades (ascension now, skill books later).</summary>
+    public enum ShopCurrency { Gold = 0, Gems = 1 }
 
     /// <summary>The numbers of one quality of an item. All of them can be changed in the item asset.</summary>
     [Serializable]
@@ -59,7 +64,7 @@ namespace Economy
     {
         [Tooltip("Is this quality for sale? Untick the ones an item does not have.")]
         public bool offered = true;
-        [Tooltip("Price in Gold.")]
+        [Tooltip("Price, in the item's Currency (Gold for almost everything; Gems for ascension scrolls).")]
         [Min(0)] public int price = 100;
         [Tooltip("How strong the effect is. A share: 0.25 = 25% less damage taken / 25% more damage / 25% of max health per second.")]
         public float strength = 0.25f;
@@ -119,10 +124,19 @@ namespace Economy
         [Tooltip("Stat tomes (Effect = Permanent Stat): the attribute that is raised by 1 when the tome is read. Ignored by every other item.")]
         public TomeStat stat = TomeStat.Might;
 
+        [Header("Gems (ascension scrolls only)")]
+        [Tooltip("Gold for every ordinary item. Gems: only quality upgrades. A Gem item is never sold for Gold, never drops, never goes in the inventory and is not on the AR shelf.")]
+        public ShopCurrency currency = ShopCurrency.Gold;
+        [Tooltip("Ascension scrolls (Effect = Fighter Quality Upgrade): the quality a hero must have to use this scroll. It raises them one step. Ignored by every other item.")]
+        public FighterTier ascendFrom = FighterTier.Pathetic;
+
         [Header("Qualities (Normal, Magical, Legendary)")]
         public ItemVariant[] variants = DefaultVariants();
 
         public string Id { get { return string.IsNullOrEmpty(itemId) ? name : itemId; } }
+
+        /// <summary>Paid in Gems (an ascension scroll). Such items are kept out of every Gold path: buying, drops, inventory, the AR shelf.</summary>
+        public bool PaidInGems { get { return currency == ShopCurrency.Gems; } }
 
         public static ItemVariant[] DefaultVariants()
         {

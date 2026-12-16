@@ -21,14 +21,19 @@ MonoBehaviour:
 
     <i>Off-hand: carried
     with a one-handed weapon.</i>'
+  category: 10
+  offhandCategory: 0
+  expansionOnly: 0
   visualPrefab: {fileID: 7368884625396473064, guid: a2b6e69d8f140be41b12799240e4412d, type: 3}
   offhandVisualPrefab: {fileID: 0}
   baseDamage: 1
   damageScalar: 1
   reach: 0.1
+  offhandDamagePart: 0
   attackClips: []
   moveset: {fileID: 0}
   largeOnly: 0
+  bossOnly: 0
   armouryType: Shield, off-hand
   hideStats: 1
   mainEuler: {x: 0, y: 0, z: 0}

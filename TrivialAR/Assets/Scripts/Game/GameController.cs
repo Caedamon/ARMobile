@@ -8,7 +8,7 @@ using Weaponary;
 
 namespace Game
 {
-    public enum GameState { Title, Placing, Roster, Hub, Fight, Result, Book, Schedule }
+    public enum GameState { Title, Placing, Roster, Hub, Fight, Result, Book, Schedule, Deploy }   // Deploy: the Expansion Arena deployment screen
 
     /// <summary>
     /// The game loop:  Title -> (place on table) -> Roster (pick 1 of 3) -> Hub -> Fight Schedule (pick 1 of 3, three times, then a finale) -> Fight -> Result -> Hub / Roster.
@@ -212,6 +212,7 @@ namespace Game
             _ui.RosterToggleClicked += OnRosterToggle;
             _ui.RecruitClicked += OnRecruitMore;
             _ui.StatsRedirect = OnStatsRedirect;
+            ExpansionInit();   // the Expansion Arena screens (GameController.Expansion.cs)
 
             // Remove any overlay that was saved into a prefab by accident, then add a fresh one.
             var oldOverlay = GetComponent<DeviceDebugOverlay>();
@@ -226,6 +227,7 @@ namespace Game
         void OnDestroy()
         {
             ShopShutdown();
+            ExpansionShutdown();
             if (_ui == null) return;
             _ui.ContinueClicked -= OnContinue;
             _ui.NewGameClicked -= OnNewGame;
@@ -521,6 +523,7 @@ namespace Game
             _book.HeroAdjusted += OnHeroAdjust;
             _book.HeroConfirmed += OnHeroConfirm;
             _book.HeroReset += OnHeroReset;
+            _book.HeroSkinPressed += OnHeroSkin;   // GameController.Skins.cs
             _book.TalentSelected += OnTalentSelected;
             _book.TalentBuy += OnTalentBuy;
             _book.PageChanged += RefreshBookUi;
@@ -615,6 +618,7 @@ namespace Game
             bool finale = done >= fightsPerRun;
             _ui.SetScheduleLabel(finale ? "Fight Schedule:  FINALE" : "Fight Schedule:  Fight " + (done + 1) + " of " + fightsPerRun, finale);
             RefreshRecruitButton();
+            RefreshExpansionButton();
         }
 
         void LeaveBook()
@@ -626,6 +630,7 @@ namespace Game
                 _book.HeroAdjusted -= OnHeroAdjust;
                 _book.HeroConfirmed -= OnHeroConfirm;
                 _book.HeroReset -= OnHeroReset;
+                _book.HeroSkinPressed -= OnHeroSkin;
                 _book.TalentSelected -= OnTalentSelected;
                 _book.TalentBuy -= OnTalentBuy;
                 _book.PageChanged -= RefreshBookUi;
@@ -695,7 +700,11 @@ namespace Game
             if (f == null) return null;
             var arch = catalog != null ? catalog.ArchetypeOf(f.modelId) : null;
             var tuning = _book != null ? _book.CombatTuningAsset : null;
-            return HeroPageModel.Build(f, arch, tuning, _heroPending);
+            var hm = HeroPageModel.Build(f, arch, tuning, _heroPending);
+            string skinId, skinLabel;
+            hm.canSkin = HeroNextSkin(f, out skinId, out skinLabel);   // the "Look" button (GameController.Skins.cs)
+            hm.skinLabel = skinLabel;
+            return hm;
         }
 
         // ------------------------------------------------------------------ Talent pages (skills are learned and upgraded in the Book)
@@ -865,6 +874,7 @@ namespace Game
             run.cards = run.fightsDone >= fightsPerRun
                 ? RunPlanner.RollFinale(catalog, hero, bossLevelBonus, _rng, finaleAllies, finaleFoes, lastHeroRivals)
                 : RunPlanner.RollRegular(catalog, hero, _rng, groupFightAllies, groupFightFoes);
+            RollBossDifficulties(run.cards);   // Normal / Hard / Epic, saved on the Boss card (GameController.Rewards.cs)
             if (_save != null) { _save.hasFighter = true; _save.fighter = hero; SaveSystem.Save(_save); }
             if (debugLogs) Debug.Log("[Game] Rolled " + run.cards.Count + " schedule cards (fights done: " + run.fightsDone + ")");
         }
@@ -944,6 +954,7 @@ namespace Game
         // ------------------------------------------------------------------ fight
         void EnterFight(FightMode mode, FightCard card = null)
         {
+            ArenaRules.Current = ArenaMode.Standard;   // every Standard Arena fight, whatever came before
             _mode = mode;
 
             // group fights: who fights on which side (read by the arena spawner when the arena appears)
@@ -1056,6 +1067,7 @@ namespace Game
 
         void MonitorFight()
         {
+            if (_expActive) { MonitorExpansion(); return; }   // Expansion Arena battles end by their own rules (GameController.Expansion.cs)
             if (_fightEnding || _arena == null || _introPlaying) return;
 
             if (debugOutcome != DebugOutcome.None && Time.time - _fightStarted > 4f)
@@ -1158,6 +1170,7 @@ namespace Game
         // heroFell: only in team fights. The hero went down but their team won anyway.
         void EnterResult(bool playerWon, bool heroFell = false)
         {
+            Fighters.SkillRunner.EndEncounter();   // timed effects, shields, zones, summons and props end with the fight
             _state = GameState.Result;
             SetHud(false);
             _ui.ShowEndMatch(false);
@@ -1196,7 +1209,11 @@ namespace Game
                 _save.totalWins++;
                 fighter.streak++;
                 if (fighter.streak > fighter.bestStreak) fighter.bestStreak = fighter.streak;
-                if (_mode == FightMode.Boss) fighter.bossesDefeated++;
+                if (_mode == FightMode.Boss)
+                {
+                    fighter.bossesDefeated++;
+                    BossGems();   // Gems by boss difficulty (GameController.Rewards.cs): a Gem card and a line under the Gold
+                }
 
                 int xp = _card != null
                     ? RewardForCard(_card, fighter, true)
@@ -1236,7 +1253,7 @@ namespace Game
 
                 ShowFighterStage(fighter);
                 _resultToHub = true;
-                ShowResultAfterRewards(_mode == FightMode.Boss ? Sounds.bossVictory : Sounds.victory,   // Epic bosses (epicBossVictory) once bosses have a difficulty
+                ShowResultAfterRewards(_mode == FightMode.Boss ? BossVictoryCue() : Sounds.victory,   // Epic bosses play epicBossVictory
                                title, new Color(1f, 0.82f, 0.25f), BuildVictoryText(fighter, up, _profBefore, headline, extra), "Continue");
             }
             else if (Random.value < ProgressionRules.DefeatSurvivalChance)
@@ -1383,7 +1400,7 @@ namespace Game
         {
             var lib = CodexLib;
             if (lib == null || hero == null) return CodexNewsOnly();
-            var gains = CodexRewards.OnVictory(Codex, lib, hero.modelId, _fightFoeModels, _rng);
+            var gains = CodexRewards.OnVictory(Codex, lib, hero.modelId, _fightFoeModels, _rng, CodexRewards.SkillFragmentBonus(lib, hero));   // Scholar of the Arena
             CodexStore.Save(Codex);
 
             var lines = new List<string>(_codexNews);

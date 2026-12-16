@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb6a05155c6dfc9438082102e82b62d9, type: 3}
+  m_Name: Monstrosity
+  m_EditorClassIdentifier: Assembly-CSharp::Fighters.ArchetypeDefinition
+  archetypeId: Monstrosity
+  displayName: Monstrosity
+  classification: 0
+  modelIds:
+  - Monstrosity
+  description: Stitched together from mismatched flesh by a practitioner whose name
+    has mercifully been lost, the Monstrosity is an abomination of enormous size
+    and appetite. Its body mends with unnatural speed, and its temper is matched
+    only by its strength. Though undeniably alive, it bears little resemblance to
+    any creature recorded in the Imperial bestiaries.
+  modifiers:
+  - kind: 0
+    points: 2
+  - kind: 1
+    points: 1
+  - kind: 2
+    points: -1
+  - kind: 3
+    points: -1
+  baseStats:
+    hasBaseStats: 1
+    maxHealth: 250
+    physicalPower: 22
+    magicalPower: 3
+    healingPower: 2
+    armour: 8
+    resistance: 3
+    hpGrowth: 1.6
+    physicalGrowth: 1.4
+    magicalGrowth: 0.5
+    healingGrowth: 0.8
+    armourGrowth: 1.2
+    resistanceGrowth: 0.7
+  abilities: []
+  skills:
+  - skill: {fileID: 11400000, guid: e00252495b24df14aa70f06c55750eb7, type: 2}
+    innate: 1
+  - skill: {fileID: 11400000, guid: 895f2d4fb715daf4da41afafa8b96e0b, type: 2}
+    innate: 1
+  - skill: {fileID: 11400000, guid: 23fb96a4da3961d4688b082b6f41b213, type: 2}
+    innate: 0
+  - skill: {fileID: 11400000, guid: 7b06cd0bb308dbf47859a2807b6f82e6, type: 2}
+    innate: 0
+  - skill: {fileID: 11400000, guid: 6a9ff046874aa604597978cf8239c182, type: 2}
+    innate: 0
+  creatureTags: 65
+  variantModelIds: []
+  signatureLoadout: {fileID: 11400000, guid: e851b6639d0505b4fb387bebd831da09, type: 2}
+  combatNature: 4
+  isCharacter: 0
+  portraitModelId: 
+  classLabel: 
+  unlockCounterKey: 
+  undiscoveredHint: 
+  profile: []
+  weaknessLabel: Known weaknesses
+  weakness: 
+  footerLeft: 
+  footerRight: 

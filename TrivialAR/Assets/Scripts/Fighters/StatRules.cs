@@ -1,3 +1,5 @@
+using UnityEngine;
+
 namespace Fighters
 {
     /// <summary>
@@ -10,23 +12,26 @@ namespace Fighters
     /// </summary>
     public static class StatRules
     {
-        // MIGHT -> max HP
+        // MIGHT -> max HP. The old rules, still used while StatTuning "New Stats In Combat" is off and by the old Balance Simulator.
+        // With it on, max HP = archetype base HP + 16 per MIGHT + historical growth (GrowthRules, GrowthProfile).
         public const float HpBase = 120f;
         public const float HpPerMight = 16f;
-        public const float HpPerLevel = 8f;
+        public const float LegacyHpPerLevel = 8f;   // replaced by historical growth (stats overhaul)
 
         // INSIGHT -> how far (world meters) a fighter notices weapons
         public const float SearchBase = 0.5f;
         public const float SearchPerInsight = 0.1f;
 
-        public static float MaxHP(FighterData d)
+        /// <summary>Max HP before the percentage modifiers (archetype Health on old archetypes, skills).</summary>
+        public static float MaxHP(FighterData d, ArchetypeDefinition archetype = null)
         {
-            return HpBase + HpPerMight * d.might + HpPerLevel * (d.level - 1);
+            return GrowthRules.UnmodifiedMaxHP(d, archetype, d.might);
         }
 
         public static float SearchRadius(FighterData d)
         {
-            return SearchBase + SearchPerInsight * d.insight;
+            float r = SearchBase + SearchPerInsight * StatTuning.Eff(d.insight);
+            return StatTuning.On ? Mathf.Min(r, StatTuning.Current.searchRadiusCeiling) : r;
         }
     }
 }

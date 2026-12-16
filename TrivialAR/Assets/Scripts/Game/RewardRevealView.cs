@@ -852,9 +852,10 @@ namespace Game
                     float x = 200f + (i - (n - 1) * 0.5f) * gap;
                     float y = -200f - ((i % 2 == 0) ? 0f : 30f);
                     t.anchoredPosition = new Vector2(x, y);
-                    if (_s.gemSprite != null)
+                    var gemPic = w.data.icon != null ? w.data.icon : _s.gemSprite;   // the boss difficulty's gem, else the reveal's own
+                    if (gemPic != null)
                     {
-                        var img = ShopWidgets.Img(t, "Sprite", _s.gemSprite, Color.white, false);
+                        var img = ShopWidgets.Img(t, "Sprite", gemPic, Color.white, false);
                         img.preserveAspect = true;
                         ShopWidgets.Stretch(img.rectTransform);
                     }

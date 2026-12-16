@@ -1,0 +1,6 @@
+encounter,fight,winner,duration,timeout,heroHpLeft,enemyHpLeft,heroLanded,enemyLanded,heroDamage,enemyDamage,heroCrits,enemyCrits
+custom,0,enemy,12.65,0,0,3,4,5,225,274,0,0
+custom,1,hero,10.94,0,30,0,4,3,250,198,0,0
+custom,2,enemy,13.79,0,0,8,4,4,220,265,0,0
+custom,3,hero,10.46,0,115,0,4,2,249,113,0,0
+custom,4,enemy,11.44,0,0,8,4,4,220,232,0,0

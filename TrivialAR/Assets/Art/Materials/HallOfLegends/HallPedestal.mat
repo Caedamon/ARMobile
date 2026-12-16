@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: HallPedestal
+  m_Shader: {fileID: 4800000, guid: 7a844f5097b7fb74487ea94cf75f9ce1, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - _PLAIN_MARBLE
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MarbleMap:
+        m_Texture: {fileID: 2800000, guid: e476ed5bb0c2a774da392f9036c4c445, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MarbleMask:
+        m_Texture: {fileID: 2800000, guid: 788cb3867f0fd9a45bb0a7d96529a419, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MarbleNormal:
+        m_Texture: {fileID: 2800000, guid: 3d4bba0579405d442a79a83bba6343eb, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _BlendSharpness: 6
+    - _CarvedVeins: 0
+    - _CloudScale: 0.25
+    - _CloudStrength: 0.5
+    - _FineVeins: 0.7
+    - _GlossVariation: 0.3
+    - _Grain: 0.35
+    - _NormalStrength: 1
+    - _PlainMarble: 1
+    - _Smoothness: 1
+    - _VeinContrast: 8
+    - _VeinScale: 0.6
+    - _VeinStrength: 0.6
+    - _VeinWander: 4.5
+    - _VeinWidth: 0.08
+    m_Colors:
+    - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
+    - _VeinColor: {r: 0.42, g: 0.42, b: 0.46, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

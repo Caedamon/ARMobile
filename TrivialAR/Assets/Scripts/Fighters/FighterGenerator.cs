@@ -36,8 +36,39 @@ namespace Fighters
             "Oathbreaker", "the Fortunate", "Hammerfist", "the Pale", "Nightwalker", "the Brave"
         };
 
+        /// <summary>The older two-way call: Player = a recruit, Enemy = a random opponent.</summary>
         public static FighterData Generate(FighterCatalog catalog, FighterSide side, Random rng = null, int levelHint = 1)
         {
+            return Generate(catalog, side == FighterSide.Player ? FighterPool.Recruit : FighterPool.Enemy, rng, levelHint);
+        }
+
+        /// <summary>A random fighter for one pool (recruit, ally, opponent, boss); the pool decides which models may be picked (CharacterAvailability).</summary>
+        public static FighterData Generate(FighterCatalog catalog, FighterPool pool, Random rng = null, int levelHint = 1)
+        {
+            return Roll(catalog, pool, null, rng, levelHint);
+        }
+
+        /// <summary>
+        /// A new recruit of one given model (a Hall of Legends purchase or re-hire): rolled exactly like any recruit (tier, stats, name),
+        /// only the model is not left to chance. The caller decides whether that model may be had.
+        /// </summary>
+        public static FighterData GenerateRecruitOf(FighterCatalog catalog, string modelId, Random rng = null, int levelHint = 1)
+        {
+            return Roll(catalog, FighterPool.Recruit, modelId, rng, levelHint);
+        }
+
+        /// <summary>
+        /// An opponent of one given model (an Expansion pulse: every enemy of one pulse is the same unit). Rolled like any opponent (tier,
+        /// stats, name); only the model is fixed. The caller picks a model the enemy pool allows (normally from an earlier Generate).
+        /// </summary>
+        public static FighterData GenerateEnemyOf(FighterCatalog catalog, string modelId, Random rng = null, int levelHint = 1)
+        {
+            return Roll(catalog, FighterPool.Enemy, modelId, rng, levelHint);
+        }
+
+        static FighterData Roll(FighterCatalog catalog, FighterPool pool, string modelId, Random rng, int levelHint)
+        {
+            var side = pool == FighterPool.Recruit || pool == FighterPool.Ally ? FighterSide.Player : FighterSide.Enemy;
             rng = rng ?? new Random();
 
             var d = new FighterData();
@@ -46,7 +77,7 @@ namespace Fighters
             d.luck = (rng.Next(0, 11) + rng.Next(0, 11)) / 2;   // 0-10, bell-shaped
             RollPreferred(d, rng);
             ProgressionRules.GrantProfLevel(d, ProgressionRules.StyleKey(d.preferredClass), ProgressionRules.StartProfLevel(d.tier));
-            d.modelId = PickModel(catalog, side, rng);   // the model comes first: its gender decides which names fit
+            d.modelId = string.IsNullOrEmpty(modelId) ? PickModel(catalog, pool, rng) : modelId;   // the model comes first: its gender decides which names fit
             var gender = catalog != null ? catalog.GenderOf(d.modelId, side) : FighterGender.NotSet;
             if (gender == FighterGender.NotSet) WarnNotSet(d.modelId);
             d.displayName = RollName(gender, rng, side == FighterSide.Player);   // heroes and allies always get a real first name
@@ -218,10 +249,10 @@ namespace Fighters
             else d.preferredClass = WeaponClass.OneHandAndShield;
         }
 
-        static string PickModel(FighterCatalog catalog, FighterSide side, Random rng)
+        static string PickModel(FighterCatalog catalog, FighterPool pool, Random rng)
         {
             if (catalog == null) return null;
-            var models = catalog.ForSide(side);
+            var models = catalog.ForPool(pool);
             if (models.Count == 0) return null;
             return models[rng.Next(models.Count)].id;
         }

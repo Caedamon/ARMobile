@@ -289,3 +289,123 @@ MonoBehaviour:
   - skillId: Deathly Presence
     icon: {fileID: 21300000, guid: c75e5d1d3a79b24439cb58f646cad565, type: 3}
     source: DeBuff 41
+  - skillId: Farmer_HeartyMeal
+    icon: {fileID: 21300000, guid: 65ec09337123b284f873e752bca8e55f, type: 3}
+    source: Druid 37
+  - skillId: Farmer_HardDaysWork
+    icon: {fileID: 21300000, guid: 4734847597dbe594ea9026b2fa9e69a8, type: 3}
+    source: Spearman 29
+  - skillId: Farmer_HarvestSeason
+    icon: {fileID: 21300000, guid: 5674f8c51058a034fa744901a1c1ec89, type: 3}
+    source: Druid 14
+  - skillId: Farmer_EmergencyRations
+    icon: {fileID: 21300000, guid: 4c8b64c85bd019047a33198d42fa9753, type: 3}
+    source: Druid 2
+  - skillId: Farmer_GetOffMyLand
+    icon: {fileID: 21300000, guid: 3e194eca809683c4c895d5e93002a294, type: 3}
+    source: Spearman 2
+  - skillId: 4GTN_ForgottenTechnique
+    icon: {fileID: 21300000, guid: f0eca49b143dc66499a50992f242c844, type: 3}
+    source: Monk 3
+  - skillId: 4GTN_PerfectPrecision
+    icon: {fileID: 21300000, guid: 7902d35195e80e34a9089a3693c809b3, type: 3}
+    source: Monk 12
+  - skillId: 4GTN_CalculatedCounter
+    icon: {fileID: 21300000, guid: 020ea51dd8fec6448a78771e11e24c82, type: 3}
+    source: Monk 19
+  - skillId: 4GTN_SilentMotion
+    icon: {fileID: 21300000, guid: bd493b58fc01493459e005ecc9f3abaf, type: 3}
+    source: Monk 36
+  - skillId: 4GTN_TheForgottenOne
+    icon: {fileID: 21300000, guid: f1b00af390fa0ac4eaa9066e77041685, type: 3}
+    source: Monk 45
+  - skillId: OrcBrute_BrutalOverpower
+    icon: {fileID: 21300000, guid: 25c071f547b02614aa0bacee2d20d906, type: 3}
+    source: Berserker 8
+  - skillId: OrcBrute_ThickHide
+    icon: {fileID: 21300000, guid: 521d226c3c912a7418e31c881d19f989, type: 3}
+    source: Berserker 13
+  - skillId: OrcBrute_BannerOfConquest
+    icon: {fileID: 21300000, guid: b619937ef7ea04b44bc66047aaf14f2a, type: 3}
+    source: Berserker 20
+  - skillId: OrcBrute_BloodAndFury
+    icon: {fileID: 21300000, guid: 335ad33135b92d840adf377a8c8aeee0, type: 3}
+    source: Berserker 29
+  - skillId: OrcBrute_CrushingCharge
+    icon: {fileID: 21300000, guid: 73e718a9e5c8f5448b50e0e6209437b7, type: 3}
+    source: Berserker 42
+  - skillId: Cleric_DivineIntervention
+    icon: {fileID: 21300000, guid: 83c6a6d442bd843498ab2d8690b1b96a, type: 3}
+    source: Prist 1
+  - skillId: Cleric_SmiteTheUnholy
+    icon: {fileID: 21300000, guid: 377929f67fd4e264292ebef20711acd8, type: 3}
+    source: Prist 10
+  - skillId: Cleric_Consecration
+    icon: {fileID: 21300000, guid: f58975e40840cf94d84e948a0707ed07, type: 3}
+    source: Prist 20
+  - skillId: Cleric_BlessingOfProtection
+    icon: {fileID: 21300000, guid: 9280253d3e80dd043b4045a9b4808602, type: 3}
+    source: Prist 30
+  - skillId: Cleric_SacredRestoration
+    icon: {fileID: 21300000, guid: 7e6c1364815805c40b960f4f41822d8e, type: 3}
+    source: Prist 40
+  - skillId: Engineer_DeployTurret
+    icon: {fileID: 21300000, guid: bc8971a8d38d74f4a9e0a49734dce08f, type: 3}
+    source: Lightning mage 5
+  - skillId: Engineer_ImprovisedEngineering
+    icon: {fileID: 21300000, guid: a60fd4d0ef9e3f14da532adabc237e10, type: 3}
+    source: Lightning mage 15
+  - skillId: Engineer_EmergencyRepairs
+    icon: {fileID: 21300000, guid: 7cef452b33aaf3d4686af011aa8de616, type: 3}
+    source: Lightning mage 25
+  - skillId: Engineer_Overclock
+    icon: {fileID: 21300000, guid: 335422190a342974fa659e41ad7fecdb, type: 3}
+    source: Lightning mage 35
+  - skillId: Engineer_ConcussiveBlast
+    icon: {fileID: 21300000, guid: 12ee045e58f83b341a88a55c78f2a2b0, type: 3}
+    source: Lightning mage 45
+  - skillId: Lorekeeper_KnowledgeIsPower
+    icon: {fileID: 21300000, guid: e266a006bec4e9746bc0bf333fccfc30, type: 3}
+    source: Bard 4
+  - skillId: Lorekeeper_ExposeWeakness
+    icon: {fileID: 21300000, guid: 7afe9f390a4c4614998332e46b7aba62, type: 3}
+    source: Bard 14
+  - skillId: Lorekeeper_Foreknowledge
+    icon: {fileID: 21300000, guid: 5ec59fd32b6055a4a9c1fd4fc8631208, type: 3}
+    source: Bard 24
+  - skillId: Lorekeeper_AncientWords
+    icon: {fileID: 21300000, guid: fbe25036a02e7d8438b515ca0bc67d44, type: 3}
+    source: Bard 34
+  - skillId: Lorekeeper_ScholarOfTheArena
+    icon: {fileID: 21300000, guid: 6d944117f166d2c4ea666a740e0fd091, type: 3}
+    source: Bard 44
+  - skillId: Monstrosity_UnnaturalConstitution
+    icon: {fileID: 21300000, guid: b503ddc3fc7e64548ad3bf79390ba1ff, type: 3}
+    source: Earth magician 6
+  - skillId: Monstrosity_AbominableRegeneration
+    icon: {fileID: 21300000, guid: d4f0a8a3989c0064c901102d4120b25a, type: 3}
+    source: Earth magician 16
+  - skillId: Monstrosity_BehindTheBarnDoor
+    icon: {fileID: 21300000, guid: 31fd9c678db7b6e4fa6435c8ed6e3db5, type: 3}
+    source: Earth magician 26
+  - skillId: Monstrosity_Earthshaker
+    icon: {fileID: 21300000, guid: 0fcf749b9fcd9194eac00ebf128f60e9, type: 3}
+    source: Earth magician 36
+  - skillId: Monstrosity_TooAngryToDie
+    icon: {fileID: 21300000, guid: 79b47cc4487f4634c80966837f453ad6, type: 3}
+    source: Earth magician 46
+  - skillId: SpaceRanger_JetpackEvasion
+    icon: {fileID: 21300000, guid: c60666cb76af0194fb83fd2b93cef746, type: 3}
+    source: Archer 7
+  - skillId: SpaceRanger_EnergyShield
+    icon: {fileID: 21300000, guid: 1aa53cb4501f830459a7f5e16e7983ee, type: 3}
+    source: Archer 17
+  - skillId: SpaceRanger_TargetingComputer
+    icon: {fileID: 21300000, guid: 2a56aec2f16c235419a7053fce6c9f1f, type: 3}
+    source: Archer 27
+  - skillId: SpaceRanger_OverchargedWeaponry
+    icon: {fileID: 21300000, guid: ec5c23fa321cd3c41b09c24a1c5244ef, type: 3}
+    source: Archer 37
+  - skillId: SpaceRanger_CloseQuartersProtocol
+    icon: {fileID: 21300000, guid: 6ff14f7922145514788f65af8807d580, type: 3}
+    source: Archer 47

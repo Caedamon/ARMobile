@@ -55,12 +55,7 @@ namespace Economy
         /// <summary>Called when the shop window opens: a fresh visit with Murray.</summary>
         void StartMurrayVisit()
         {
-            var items = new System.Collections.Generic.List<ShopItemDefinition>();
-            var cfg = ShopConfig.Current;
-            if (cfg.catalog != null)
-                foreach (var it in cfg.catalog) if (it != null && it.OfferedCount > 0) items.Add(it);      // scrolls and books: he has opinions about all of it
-
-            _talk = new Game.MerchantTalk(items);
+            _talk = new Game.MerchantTalk(ShopStock.GoldItems());          // scrolls and books: he has opinions about all of it (the AR stall gives him the same list)
             if (_murrayName != null) _murrayName.text = _talk.MerchantName;
             if (_murrayTitle != null) _murrayTitle.text = _talk.Title;
             if (_murrayPortrait != null)
@@ -77,10 +72,15 @@ namespace Economy
             MurraySay(_talk.Open());
         }
 
-        /// <summary>Murray says something (typed out letter by letter). A null or empty line is ignored.</summary>
+        /// <summary>Someone hears Murray: the 2D shop window is open, or the AR stall is (there the line goes to the shopkeeper's bubble).</summary>
+        bool MurrayListening { get { return _talk != null || _open == Panel.Ar; } }
+
+        /// <summary>Murray says something (typed out letter by letter). A null or empty line is ignored. In the AR shop the stall's shopkeeper says it instead.</summary>
         void MurraySay(string line)
         {
-            if (string.IsNullOrEmpty(line) || _murrayLine == null) return;
+            if (string.IsNullOrEmpty(line)) return;
+            if (_open == Panel.Ar) { if (ArMurraySays != null) ArMurraySays(line); return; }
+            if (_murrayLine == null) return;
             _murrayLine.text = line;
             _murrayLine.maxVisibleCharacters = 0;
             _lineShownAt = Time.unscaledTime;

@@ -87,7 +87,7 @@ namespace Economy
             float total = 0f;
             foreach (var item in cfg.catalog)
             {
-                if (item == null) continue;
+                if (item == null || item.PaidInGems) continue;     // Gem items (ascension) never drop
 
                 float itemWeight = item.effect == ItemEffectKind.ResurrectHero ? cfg.resurrectionDropWeight
                                  : item.dropWeight >= 0f ? item.dropWeight : cfg.itemDropWeight;
@@ -129,7 +129,7 @@ namespace Economy
             if (cfg.catalog != null)
                 foreach (var item in cfg.catalog)
                 {
-                    if (item == null) continue;
+                    if (item == null || item.PaidInGems) continue;
                     float iw = item.effect == ItemEffectKind.ResurrectHero ? cfg.resurrectionDropWeight : item.dropWeight >= 0f ? item.dropWeight : cfg.itemDropWeight;
                     float qs = 0f;
                     for (int i = 0; i < 3; i++) if (item.Offers((ItemQuality)i)) qs += cfg.QualityDropWeight((ItemQuality)i);

@@ -12,7 +12,7 @@ namespace Fighters
     /// Every skill keeps its own cooldown, use count and stacks, so a skill never goes off more often than its asset allows.
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed class SkillRunner : MonoBehaviour
+    public sealed partial class SkillRunner : MonoBehaviour
     {
         sealed class Slot
         {
@@ -42,9 +42,11 @@ namespace Fighters
             public float until;
             public float mul = 1f;        // the rank of the skill it came from
             public SkillRunner source;    // who put it on (a friend's War Cry is a buff, an enemy's chill is a debuff)
+            public int stacks = 1;        // skills with Max Stacks above 1 stack on the fighter they are put on (Expose Weakness)
         }
 
-        struct Mods { public float dealt, taken, takenBlunt, takenSharp, atkSpeed, move, dodge, poise, stagger, regen, heal, pickup, profDmg, critTaken; }
+        // 'armour' = the damage-taken share that is ordinary physical protection (armour penetration ignores part of it); 'taken' = general reduction.
+        struct Mods { public float dealt, taken, armour, takenBlunt, takenSharp, atkSpeed, move, dodge, poise, stagger, regen, heal, pickup, profDmg, critTaken, summonDmg, summonAtk; }
 
         public static readonly List<SkillRunner> All = new List<SkillRunner>();
 
@@ -86,6 +88,9 @@ namespace Fighters
             return r;
         }
 
+        /// <summary>Combat Laboratory (Mode B) only: return false to leave a skill out of a lab fighter. Null in the game; reset when Play mode starts.</summary>
+        public static System.Func<FighterData, string, bool> LabSkillFilter;
+
         void Setup(ArchetypeDefinition archetype, FighterData data)
         {
             _hp = GetComponent<Health>();
@@ -99,6 +104,8 @@ namespace Fighters
             _curTarget = null; _hitsOnTarget = 0;
             _hitsLanded = 0;
             _started = false;
+            Archetype = archetype;
+            ResetExpansionState();
 
             if (archetype != null && archetype.skills != null)
             {
@@ -107,6 +114,7 @@ namespace Fighters
                     if (entry.skill == null) continue;
                     int rank = TalentRules.RankOf(data, entry);   // 0 = the fighter does not have this skill
                     if (rank <= 0 && !SkillRules.GiveEverySkillForTesting) continue;
+                    if (LabSkillFilter != null && !LabSkillFilter(data, entry.skill.Id)) continue;   // Combat Laboratory only: a skill switched off for a test
                     bool dup = false;
                     foreach (var s in _slots) if (s.def.Id == entry.skill.Id) { dup = true; break; }
                     if (dup) continue;
@@ -139,17 +147,17 @@ namespace Fighters
 
         bool CondHolds(SkillDefinition d, FighterBrain target, bool selfOnly)
         {
-            if (d.alsoTargetLiving && (selfOnly || target == null || !SkillTags.IsLiving(target.ModelId))) return false;
+            if (d.alsoTargetLiving && (selfOnly || target == null || !CreatureTags.IsLiving(target))) return false;
             switch (d.condition)
             {
                 case SkillCondition.None: return true;
                 case SkillCondition.SelfHealthBelow: return HealthFraction < d.conditionValue;
                 case SkillCondition.AllyNearby: return AllyNear(d.conditionValue);
                 case SkillCondition.TargetHealthBelow: return !selfOnly && target != null && target.HealthFraction < d.conditionValue;
-                case SkillCondition.TargetUndead: return !selfOnly && target != null && SkillTags.IsUndead(target.ModelId);
+                case SkillCondition.TargetUndead: return !selfOnly && target != null && CreatureTags.IsUndead(target);
                 case SkillCondition.TargetTargetsOther: return !selfOnly && target != null && target.TargetAI != null && target.TargetAI != _ai;
                 case SkillCondition.FirstHitOfBattle: return !selfOnly && _hitsLanded == 0;
-                case SkillCondition.TargetLiving: return !selfOnly && target != null && SkillTags.IsLiving(target.ModelId);
+                case SkillCondition.TargetLiving: return !selfOnly && target != null && CreatureTags.IsLiving(target);
                 case SkillCondition.SelfUnarmed: return _brain != null && _brain.IsUnarmed;
                 case SkillCondition.TargetModelMark:
                     return !selfOnly && target != null && !string.IsNullOrEmpty(d.conditionText) && !string.IsNullOrEmpty(target.ModelId)
@@ -158,6 +166,12 @@ namespace Fighters
                 case SkillCondition.TargetIsolated: return !selfOnly && target != null && IsIsolated(target, d.conditionValue > 0f ? d.conditionValue : 8f);
                 case SkillCondition.FirstAttackOnTarget: return !selfOnly && target != null && (target != _curTarget || _hitsOnTarget == 0);
                 case SkillCondition.SelfBetterProficiency: return !selfOnly && target != null && _brain != null && _brain.ProfLevelNow > target.ProfLevelNow;
+                case SkillCondition.SelfWeaponCategory: return _brain != null && _brain.WeaponCategoryNow == d.weaponCategory;
+                case SkillCondition.SelfRangedWeapon: return _brain != null && _brain.HoldsRangedWeapon;
+                case SkillCondition.SelfMeleeWeapon: return _brain != null && !_brain.HoldsRangedWeapon;
+                case SkillCondition.TargetCreature: return !selfOnly && target != null && CreatureTags.Has(target, d.creatureTags);
+                case SkillCondition.TargetLarger: return !selfOnly && target != null && IsLarger(target, d.conditionValue);
+                case SkillCondition.AttackerInFront: return !selfOnly && target != null && AttackerInFront(target, d.conditionValue);
             }
             return true;
         }
@@ -168,7 +182,7 @@ namespace Fighters
             float radius = Mathf.Max(0.1f, heights) * BodyHeight();
             foreach (var r in All)
             {
-                if (r == null || r == this || r._ai == null || r._ai.team != _ai.team || r._hp == null || r._hp.IsDead) continue;
+                if (r == null || r == this || !IsFriend(r) || r._hp == null || r._hp.IsDead) continue;
                 Vector3 d = r.transform.position - transform.position; d.y = 0f;
                 if (d.magnitude <= radius) return true;
             }
@@ -185,7 +199,7 @@ namespace Fighters
             float radius = heights * BodyHeight();
             foreach (var r in All)
             {
-                if (r == null || r._hp == null || r._hp.IsDead || r._ai == null || r._ai == tai || r._ai.team != tai.team) continue;
+                if (r == null || r._hp == null || r._hp.IsDead || r._ai == null || r._ai == tai || MeleeAI.IsHostile(tai, r._ai)) continue;
                 Vector3 d = r.transform.position - target.transform.position; d.y = 0f;
                 if (d.magnitude <= radius) return false;
             }
@@ -199,7 +213,7 @@ namespace Fighters
             int n = 0;
             foreach (var r in All)
             {
-                if (r == null || r == this || r._ai == null || r._ai.team != _ai.team || r._hp == null || r._hp.IsDead || r._brain == null) continue;
+                if (r == null || r == this || !IsFriend(r) || r._hp == null || r._hp.IsDead || r._brain == null) continue;
                 if (r._brain.ModelId == mine) n++;
             }
             return n;
@@ -209,6 +223,7 @@ namespace Fighters
         Mods Gather(bool selfOnly)
         {
             var m = new Mods();
+            _regenGroups.Clear();
             float now = Time.time;
             FighterBrain tgt = selfOnly || _brain == null ? null : _brain.TargetBrain;   // the fighter I am fighting right now (for 'while fighting a living opponent below 25%')
             foreach (var s in _slots)
@@ -229,21 +244,32 @@ namespace Fighters
             {
                 var e = _externals[i];
                 if (e.until <= now) { _externals.RemoveAt(i); continue; }
-                Add(ref m, e.def, e.mul);
+                Add(ref m, e.def, e.mul * Mathf.Max(1, e.stacks));
             }
+            foreach (var g in _regenGroups) m.regen += g.Value;   // grouped regeneration: only the strongest of each group counts
             return m;
         }
 
-        static void Add(ref Mods m, SkillDefinition d, float mult)
+        readonly Dictionary<string, float> _regenGroups = new Dictionary<string, float>();
+
+        void Add(ref Mods m, SkillDefinition d, float mult)
         {
             m.dealt += d.damageDealt * mult;
-            m.taken += d.damageTaken * mult;
+            if (d.damageTakenIsArmour) m.armour += d.damageTaken * mult; else m.taken += d.damageTaken * mult;
+            m.summonDmg += d.summonDamage * mult;
+            m.summonAtk += d.summonAttackSpeed * mult;
             m.atkSpeed += d.attackSpeed * mult;
             m.move += d.moveSpeed * mult;
             m.dodge += d.dodge * mult;
             m.poise += d.poise * mult;
             m.stagger += d.staggerReduction * mult;
-            m.regen += d.regenPerSecond * mult;
+            if (d.regenPerSecond != 0f && !string.IsNullOrEmpty(d.regenGroup))
+            {
+                float cur;
+                float v = d.regenPerSecond * mult;
+                if (!_regenGroups.TryGetValue(d.regenGroup, out cur) || v > cur) _regenGroups[d.regenGroup] = v;
+            }
+            else m.regen += d.regenPerSecond * mult;
             m.heal += d.healingTaken * mult;
             m.pickup += d.pickupSpeed * mult;
             m.takenBlunt += d.damageTakenBlunt * mult;
@@ -269,8 +295,13 @@ namespace Fighters
         {
             if (!HasAny) return 1f;
             var m = Gather(true);
-            float t = m.taken;
+            float pen = 0f;
+            if (attacker != null) { var ar = attacker.GetComponent<SkillRunner>(); if (ar != null) pen = ar.PendingArmourPen; }
+            // Armour penetration only takes away physical protection (a reduction, so only negative armour numbers); never general reduction, shields or immunity.
+            float armour = m.armour < 0f ? m.armour * (1f - Mathf.Clamp01(pen)) : m.armour;
+            float t = m.taken + armour;
             if (attacker != null) t += attacker.AttackIsBlunt ? m.takenBlunt : m.takenSharp;
+            if (attacker != null) t += AttackerConditionedTaken(attacker, pen);
             return Mathf.Max(0.2f, 1f + t);
         }
         public float ProfDamageFactor() { return HasAny ? Mathf.Max(0.5f, 1f + Gather(true).profDmg) : 1f; }
@@ -321,6 +352,7 @@ namespace Fighters
         public float BeforeAttack(FighterBrain target)
         {
             if (target != _curTarget) { _curTarget = target; _hitsOnTarget = 0; }
+            ClearPenetration(); _pendingStagger = 0f;
             if (!HasAny) return 1f;
             float now = Time.time;
             float add = 0f;
@@ -329,10 +361,17 @@ namespace Fighters
                 var d = s.def;
                 if (d.trigger == SkillTrigger.Passive)
                 {
-                    if (d.damageDealt == 0f || !CondHolds(d, target, false)) continue;
+                    if (d.codexKnowledge)
+                    {
+                        float kb = CodexStageValue(d.codexStageDamage, target) * s.rankMul;   // Knowledge Is Power: per opponent, from the Codex
+                        if (kb != 0f) { add += kb; if (d.showPopup) Popup(s); }
+                        continue;
+                    }
+                    if ((d.damageDealt == 0f && d.armourPenetration <= 0f) || !CondHolds(d, target, false)) continue;
                     float mult = Scale(d);
                     if (mult <= 0f) continue;
                     add += d.damageDealt * mult * s.rankMul;
+                    NotePenetration(d);
                     if (d.showPopup && d.condition != SkillCondition.None) Popup(s);
                 }
                 else if (d.trigger == SkillTrigger.OnAttack)
@@ -345,16 +384,20 @@ namespace Fighters
                     s.nextReady = now + d.cooldown;
                     float bonus = d.damageSpread > 0f ? Random.Range(-d.damageSpread, d.damageDealt) : d.damageDealt;
                     add += bonus * s.rankMul;
+                    NotePenetration(d);
+                    _pendingStagger = Mathf.Max(_pendingStagger, d.staggerSeconds);
                     Note(d, "went off (this hit " + (bonus >= 0f ? "+" : "") + Mathf.RoundToInt(bonus * s.rankMul * 100f) + "%)");
+                    PlaySkillSounds(s, target);
                     Popup(s);
                 }
                 else if (s.activeUntil > now && d.appliesTo == SkillTarget.Self)
                 {
                     add += d.damageDealt * Mathf.Max(1, s.stacks) * s.rankMul;
+                    NotePenetration(d);
                     if (d.endsAfterNextHit) s.consumeOnHit = true;
                 }
             }
-            foreach (var e in _externals) if (e.until > now) add += e.def.damageDealt * e.mul;
+            foreach (var e in _externals) if (e.until > now) add += e.def.damageDealt * e.mul * Mathf.Max(1, e.stacks);
             return Mathf.Max(0.2f, 1f + add);
         }
 
@@ -365,6 +408,9 @@ namespace Fighters
             _curTarget = target; _hitsOnTarget++;
             _lastHitDamage = damage;
             LifeSteal(target, damage);
+            if (_pendingStagger > 0f && target != null && !killed) target.ApplySkillStagger(_pendingStagger);
+            _pendingStagger = 0f; ClearPenetration();
+            if (damage > 0f && !_firstHitDone) { _firstHitDone = true; FireTrigger(SkillTrigger.FirstSuccessfulHit, target); }
             foreach (var s in _slots)
             {
                 var d = s.def;
@@ -400,6 +446,14 @@ namespace Fighters
         }
 
         float HealFactor(Mods m) { return Mathf.Max(0f, 1f + m.heal); }
+
+        /// <summary>Stats overhaul, opt-in per skill: this fighter's Healing power x the skill's healingPowerShare (0 when off).</summary>
+        internal float HealingPowerBonus(SkillDefinition d)
+        {
+            if (d == null || d.healingPowerShare <= 0f || !StatTuning.On) return 0f;
+            var fs = FighterStats.Of(gameObject);
+            return fs != null ? fs.Now.healingPower * d.healingPowerShare : 0f;
+        }
 
         /// <summary>Healing from a skill: reduced (or stopped) by 'healingTaken' debuffs.</summary>
         void HealSelf(float amount)
@@ -461,6 +515,7 @@ namespace Fighters
         {
             if (_hp == null) return amount;
             float now = Time.time;
+            if (_immuneUntil > now) return 0f;   // explicit immunity: nothing gets through, not even to the shield
             if (_shield > 0f)
             {
                 if (_shieldUntil > 0f && now >= _shieldUntil) _shield = 0f;
@@ -468,6 +523,7 @@ namespace Fighters
                 {
                     float soak = Mathf.Min(_shield, amount);
                     _shield -= soak; amount -= soak;
+                    if (CombatTelemetry.Enabled && soak > 0f) CombatTelemetry.Event(gameObject, "ShieldAbsorb", soak);
                     if (amount <= 0f) return 0f;
                 }
             }
@@ -494,7 +550,7 @@ namespace Fighters
 
         void Update()
         {
-            if (_hp == null || _hp.IsDead) { _dots.Clear(); return; }
+            if (_hp == null || _hp.IsDead) { _dots.Clear(); StopSkillLoops(); return; }
             float now = Time.time;
             if (_graceUntil > 0f && now >= _graceUntil)
             {
@@ -503,6 +559,7 @@ namespace Fighters
                 return;
             }
             TickDots();
+            TickSkillAudio();   // loops follow their effects (and stop when there is no fight)
             if (!_started || _slots.Count == 0 && _externals.Count == 0) return;
             float frac = HealthFraction;
             foreach (var s in _slots)
@@ -515,8 +572,15 @@ namespace Fighters
                     TryFire(s, null);
                 }
             }
+            TickExpansion(frac);
+            if (_hp.IsDead) return;
             var m = Gather(true);
-            if (m.regen > 0f) _hp.Heal(_hp.MaxHP * m.regen * Time.deltaTime * HealFactor(m));
+            if (m.regen > 0f)
+            {
+                float hpWas = _hp.CurrentHP;
+                _hp.Heal(_hp.MaxHP * m.regen * Time.deltaTime * HealFactor(m));
+                if (CombatTelemetry.Enabled && _hp.CurrentHP > hpWas) CombatTelemetry.Event(gameObject, "Regen", _hp.CurrentHP - hpWas);
+            }
             foreach (var s in _slots)
             {
                 var d = s.def;
@@ -575,6 +639,7 @@ namespace Fighters
 
         void TryFire(Slot s, FighterBrain target)
         {
+            if (_hp != null && _hp.IsDead) return;   // dead fighters set nothing off
             var d = s.def;
             float now = Time.time;
             if (!IsAura(d) && !CondHolds(d, target, false)) return;
@@ -594,8 +659,7 @@ namespace Fighters
         static bool RecipientOk(SkillDefinition d, SkillRunner r)
         {
             if (!IsAura(d)) return true;
-            string id = r._brain != null ? r._brain.ModelId : null;
-            return d.condition == SkillCondition.TargetUndead ? SkillTags.IsUndead(id) : SkillTags.IsLiving(id);
+            return d.condition == SkillCondition.TargetUndead ? CreatureTags.IsUndead(r._brain) : CreatureTags.IsLiving(r._brain);
         }
 
         void Activate(Slot s, FighterBrain target)
@@ -606,11 +670,12 @@ namespace Fighters
             s.nextReady = now + d.cooldown;
             Note(d, "went off");
 
-            if (d.healPercentMax > 0f && _hp != null) HealSelf(_hp.MaxHP * d.healPercentMax * s.rankMul);
-            if (d.shieldPercentMax > 0f && _hp != null)
+            // Heals and shields go to whoever the skill is for: itself (Self / Target skills, as before), or each friend it reaches (Allies, LowestHealthAlly).
+            bool forFriends = d.appliesTo == SkillTarget.Allies || d.appliesTo == SkillTarget.LowestHealthAlly || d.trigger == SkillTrigger.AllyHealthBelow;
+            if (!forFriends && d.appliesTo != SkillTarget.Enemies && d.appliesTo != SkillTarget.NearestEnemy)
             {
-                _shield += _hp.MaxHP * d.shieldPercentMax * s.rankMul;
-                _shieldUntil = d.duration > 0f ? now + d.duration : 0f;
+                if (d.healPercentMax > 0f && _hp != null) HealSelf((_hp.MaxHP * d.healPercentMax + HealingPowerBonus(d)) * s.rankMul);
+                if (d.shieldPercentMax > 0f && _hp != null) AddShield(_hp.MaxHP * d.shieldPercentMax * s.rankMul, d.duration);
             }
 
             switch (d.appliesTo)
@@ -636,30 +701,49 @@ namespace Fighters
                     break;
                 case SkillTarget.Allies:
                 case SkillTarget.Enemies:
-                    if (d.duration > 0f)
                     {
                         bool foes = d.appliesTo == SkillTarget.Enemies;
                         float radius = Mathf.Max(0.1f, d.radiusHeights) * BodyHeight();
-                        foreach (var r in All)
+                        foreach (var r in new List<SkillRunner>(All))
                         {
                             if (r == null || r._hp == null || r._hp.IsDead) continue;
                             bool mine = r == this;
                             if (foes)
                             {
-                                if (mine || _ai == null || r._ai == null || !MeleeAI.IsHostile(_ai, r._ai)) continue;
+                                if (mine || !IsHostileTo(r)) continue;   // the hostility rules of the mode (free-for-all included)
                             }
-                            else if (!mine && (_ai == null || r._ai == null || r._ai.team != _ai.team)) continue;
+                            else if (mine ? d.excludeSelf : !IsFriend(r)) continue;   // friends = not hostile; itself only when not excluded
                             if (!mine)
                             {
                                 Vector3 dv = r.transform.position - transform.position; dv.y = 0f;
                                 if (dv.magnitude > radius) continue;
                             }
                             if (!RecipientOk(d, r)) continue;
-                            r.AddExternal(d, d.duration, s.rankMul, this);
+                            if (d.duration > 0f) r.AddExternal(d, d.duration, s.rankMul, this);
+                            if (!foes) GiveFriend(r, d, s.rankMul);
                         }
                     }
                     break;
+                case SkillTarget.LowestHealthAlly:
+                    {
+                        var r = target != null && d.trigger == SkillTrigger.AllyHealthBelow ? target.GetComponent<SkillRunner>() : LowestHealthFriend(d);
+                        if (r != null)
+                        {
+                            if (d.duration > 0f) r.AddExternal(d, d.duration, s.rankMul, this);
+                            GiveFriend(r, d, s.rankMul);
+                        }
+                    }
+                    break;
+                case SkillTarget.NearestEnemy:
+                    {
+                        var r = NearestHostile();
+                        if (r != null && d.duration > 0f) r.AddExternal(d, d.duration, s.rankMul, this);
+                        if (r != null) target = r._brain;
+                    }
+                    break;
             }
+            ActivateExtras(s, target);
+            PlaySkillSounds(s, target);
             Popup(s);
         }
 
@@ -684,8 +768,14 @@ namespace Fighters
         void AddExternal(SkillDefinition d, float seconds, float mul, SkillRunner source)
         {
             float until = Time.time + seconds;
-            foreach (var e in _externals) if (e.def == d) { e.until = until; e.mul = Mathf.Max(e.mul, mul); e.source = source; return; }
-            _externals.Add(new External { def = d, until = until, mul = mul, source = source });
+            foreach (var e in _externals)
+                if (e.def == d)
+                {
+                    e.until = until; e.mul = Mathf.Max(e.mul, mul); e.source = source;
+                    if (d.maxStacks > 1) e.stacks = Mathf.Min(d.maxStacks, e.stacks + 1);   // stacking debuffs (Expose Weakness); others just refresh
+                    return;
+                }
+            _externals.Add(new External { def = d, until = until, mul = mul, source = source, stacks = 1 });
         }
 
         // ------------------------------------------------------------------ what is on this fighter right now (for the icons next to the portrait)
@@ -755,13 +845,14 @@ namespace Fighters
                 if (e.until <= now) continue;
                 bool foe = e.source != null && e.source != this && _ai != null && e.source._ai != null && MeleeAI.IsHostile(_ai, e.source._ai);
                 bool timer = e.def.trigger != SkillTrigger.Periodic;   // auras are renewed every second: no countdown
-                var info = Info(e.def, e.until - now, 0, timer);
+                var info = Info(e.def, e.until - now, e.stacks > 1 ? e.stacks : 0, timer);
                 if (foe) debuffs.Add(info); else buffs.Add(info);
             }
         }
 
         void Note(SkillDefinition d, string what)
         {
+            if (CombatTelemetry.Enabled) CombatTelemetry.Event(gameObject, "Skill:" + d.displayName);   // Combat Laboratory only: counts activations
             if (SkillRules.LogActivations) Debug.Log("[Skill] " + (_identity != null && _identity.Data != null ? _identity.Data.displayName : name) + ": " + d.displayName + " " + what, this);
         }
 
@@ -769,7 +860,7 @@ namespace Fighters
         void Popup(Slot s)
         {
             var d = s.def;
-            if (!d.showPopup) return;
+            if (!d.showPopup || _silent) return;
             float now = Time.time;
             if (now - s.lastPopup < d.popupCooldown) return;
             if (now - _lastAnyPopup < SkillRules.PopupGapPerFighter) return;

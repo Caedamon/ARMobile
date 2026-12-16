@@ -17,16 +17,21 @@ MonoBehaviour:
   description: A versatile polearm patterned after weapons of the Imperial guard.
     Combining the reach of a spear with the weight of an axe, it serves as a reminder
     that disciplined formations can rival individual martial prowess.
+  category: 4
+  offhandCategory: 0
+  expansionOnly: 0
   visualPrefab: {fileID: 802361407807308, guid: 39d1438c2b25dc94b86512c6fcc6bec5, type: 3}
   offhandVisualPrefab: {fileID: 0}
   baseDamage: 32
   damageScalar: 1
   reach: 0.16
+  offhandDamagePart: 0
   attackClips:
   - {fileID: -3183232228448455838, guid: 96e4fd5c8dba8244ba33fb769a8a3457, type: 3}
   - {fileID: 5005478036900451222, guid: 96e4fd5c8dba8244ba33fb769a8a3457, type: 3}
   moveset: {fileID: 11400000, guid: 87e7166dc47ec5a40a84ba8338c30ec4, type: 2}
   largeOnly: 0
+  bossOnly: 0
   armouryType: 
   hideStats: 0
   mainEuler: {x: 0, y: 0, z: 0}

@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2865062097896904566
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2602528680068940803}
+  - component: {fileID: 522550294879887360}
+  m_Layer: 0
+  m_Name: ArInventory
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2602528680068940803
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2865062097896904566}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.1, y: 0.1, z: 0.1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &522550294879887360
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2865062097896904566}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23f1692a5a720314aa91be7138cf8e11, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.ArVaultStage
+  tableModel: {fileID: 919132149155446097, guid: 571ddb58eaa6542468dfe0deaf0ef4d0, type: 3}
+  chestModel: {fileID: 919132149155446097, guid: 75456283323635846bcc6756283fbcf6, type: 3}
+  coinModels:
+  - {fileID: 919132149155446097, guid: ac06b0187a9a9234ca7b8b5881ecdfea, type: 3}
+  - {fileID: 919132149155446097, guid: 8b1aad1bce4bfed4197ba66f55ae9214, type: 3}
+  - {fileID: 919132149155446097, guid: 39f8fc4599685f74ba4b1996f171450d, type: 3}
+  gemModels:
+  - {fileID: 919132149155446097, guid: 628ce48d4b46c8f4e9a4750c7cb31767, type: 3}
+  - {fileID: 919132149155446097, guid: eff377e96694a5546a1d819c79b10be1, type: 3}
+  - {fileID: 919132149155446097, guid: afaaca59b1e45e842be08250f125e707, type: 3}
+  scrollModel: {fileID: 919132149155446097, guid: 62e9b48c4e0bcb94a91765effa1869e2, type: 3}
+  bookModels:
+  - {fileID: 919132149155446097, guid: 9e046c4e2a19070469f05475920351c8, type: 3}
+  - {fileID: 919132149155446097, guid: 4a0a2da32ff9738409cae44654ce5ebd, type: 3}
+  - {fileID: 919132149155446097, guid: 93002822b88c0c74597c763788334db0, type: 3}
+  candleModel: {fileID: 919132149155446097, guid: 1fdb220940ff5224596551c4bfe12315, type: 3}
+  stageScale: 0.1
+  tableLength: 5
+  scrollLength: 0.45
+  scrollPitch: 0.27
+  bookHeight: 0.5
+  bookGap: 0.06
+  bookYaw: 0
+  selectedLift: 0.25
+  coinHeight: 0.28
+  gemSize: 0.16
+  maxGems: 12
+  countColour: {r: 1, g: 0.82, b: 0.25, a: 1}
+  gemColour: {r: 0.4, g: 0.7, b: 1, a: 1}

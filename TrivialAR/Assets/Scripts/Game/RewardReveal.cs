@@ -36,6 +36,15 @@ namespace Game
                                     accent = new Color(0.78f, 0.42f, 1f, 1f) };
         }
 
+        /// <summary>A Gem card with its own gem picture (the boss difficulty's gem) and colour. icon null = the reveal's gemSprite or a drawn diamond.</summary>
+        public static RewardCard Gems(int amount, string detail, Sprite icon, Color accent)
+        {
+            var c = Gems(amount, detail);
+            c.icon = icon;
+            c.accent = accent;
+            return c;
+        }
+
         public static RewardCard Item(ShopItemDefinition item, ItemQuality q, int count)
         {
             return new RewardCard

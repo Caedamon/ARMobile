@@ -1,0 +1,558 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 12a175b4762099747a81f8b45a815c19, type: 3}
+  m_Name: HallOfLegends
+  m_EditorClassIdentifier: Assembly-CSharp::Fighters.HallOfLegendsData
+  packages:
+  - archetypeId: OrcBrute
+    archetype: {fileID: 11400000, guid: 91709505a26473c4db352d8b226ecde7, type: 2}
+    displayName: 
+    enabled: 1
+    models:
+    - label: Orc Brute
+      modelId: OrcBrute
+      prefab: {fileID: 2024984575054563020, guid: a6566d40e900f6e4a8fc5e7e81fa59cc, type: 3}
+      large: 1
+      statueClip: {fileID: 1460693139144201248, guid: 5c5a885ad13422b4cae7b8dbb651b383, type: 3}
+      statueTime: 0.5
+      pedestalPosition: {x: 0, y: 0}
+      yaw: 0
+      scale: 1
+      heightAdjust: 0
+      displayWeapon: {fileID: 11400000, guid: b9abb67b1f625ac46ac6d11a83a4247c, type: 2}
+      weaponEuler: {x: 0, y: 180, z: 0}
+      weaponOffset: {x: 0, y: 0, z: 0}
+      offhandEuler: {x: 0, y: 0, z: 0}
+      offhandOffset: {x: 0, y: 0, z: 0}
+      snapLowestPoint: 0
+      props: []
+      awakenClip: {fileID: 3718727294246812939, guid: 66219e17ffcbf4744aec57351d07daca, type: 3}
+      walkClip: {fileID: 7060811993321468294, guid: f92472c50dd4e2d418540f9a3c47e306, type: 3}
+      acknowledgeClip: {fileID: 4787742288682755051, guid: d207b6c4e175a5248a4a9f1e6a929775, type: 3}
+      kneelTime: 0.45
+      presentIdleClip: {fileID: -5624545281902316504, guid: f28725369493a374eaf4392b20b596ea, type: 3}
+      returnClip: {fileID: 0}
+      presentationPosition: {x: 0, y: 0}
+      presentationYaw: 0
+      awakenSound: {fileID: 0}
+      footstepSound: {fileID: 0}
+      acknowledgeSound: {fileID: 0}
+      awakenEffect: {fileID: 0}
+      kneelLines:
+      - My liege, Brute ready. Which things need smashing?
+      - Brute kneel carefully. Floor look expensive.
+      - Brute fight for you, my liege. Brute not good at much else.
+      - Enemies wear armour? Good. Makes better crunch.
+      - My liege, Brute bring big muscles. You bring clever thoughts.
+      - Brute promise to protect little friends. Even annoying ones.
+      - My liege, Brute can count enemies. One, two, lots.
+      - Brute like shiny crown. Brute protect shiny crown.
+      - My liege, Brute not scared. Brute too big for scared.
+      - Brute do honourable fighting. Still lots of smashing.
+    pedestalWidth: 0
+    pedestalDepth: 0
+    pedestalHeight: 0
+    selectSound: {fileID: 0}
+    awakenSound: {fileID: 0}
+    returnSound: {fileID: 0}
+    awakenEffect: {fileID: 0}
+    kneelLines: []
+    kneelVoices: []
+  - archetypeId: 4GTN
+    archetype: {fileID: 11400000, guid: 3350239cbe90be04396869f8f177085f, type: 2}
+    displayName: 
+    enabled: 1
+    models:
+    - label: Pristine
+      modelId: 4GTN
+      prefab: {fileID: 5887727340681387950, guid: 71417118e0024eb47a1278dfc192f3eb, type: 3}
+      large: 1
+      statueClip: {fileID: -1623133897597549358, guid: aacba81dfc908a2458615989ca24fea3, type: 3}
+      statueTime: 0
+      pedestalPosition: {x: -0.95, y: 0}
+      yaw: -10
+      scale: 1
+      heightAdjust: 0
+      displayWeapon: {fileID: 11400000, guid: 0b19114a601d1f84cae0bce268ba7458, type: 2}
+      weaponEuler: {x: 0, y: 180, z: 83.594}
+      weaponOffset: {x: -0.212, y: 0.309, z: 0}
+      offhandEuler: {x: 0, y: 0, z: 0}
+      offhandOffset: {x: 0, y: 0, z: 0}
+      snapLowestPoint: 0
+      props: []
+      awakenClip: {fileID: 3718727294246812939, guid: 66219e17ffcbf4744aec57351d07daca, type: 3}
+      walkClip: {fileID: 7060811993321468294, guid: f92472c50dd4e2d418540f9a3c47e306, type: 3}
+      acknowledgeClip: {fileID: 4787742288682755051, guid: d207b6c4e175a5248a4a9f1e6a929775, type: 3}
+      kneelTime: 0.45
+      presentIdleClip: {fileID: -5624545281902316504, guid: f28725369493a374eaf4392b20b596ea, type: 3}
+      returnClip: {fileID: 0}
+      presentationPosition: {x: 0, y: 0}
+      presentationYaw: 0
+      awakenSound: {fileID: 0}
+      footstepSound: {fileID: 0}
+      acknowledgeSound: {fileID: 0}
+      awakenEffect: {fileID: 0}
+      kneelLines:
+      - COMBAT PARAMETERS VERIFIED. YOUR WILL IS MY DIRECTIVE, MY LIEGE.
+      - LOYALTY PROTOCOL ESTABLISHED. FAILURE IS NOT AN OPTION.
+      - MY LIEGE, ALL SYSTEMS READY. AUTHORISE ENGAGEMENT.
+      - 'THREAT ASSESSMENT COMPLETE. CONFIDENCE LEVEL: ABSOLUTE.'
+      - UNIT 4GTN ACKNOWLEDGES YOUR AUTHORITY, MY LIEGE.
+      - TACTICAL SUPERIORITY IS NOT A BOAST. IT IS A CALCULATION.
+      - MY LIEGE, YOUR SAFETY IS NOW MY PRIMARY OBJECTIVE.
+      - BLADE CALIBRATED. OPPOSITION MAY BEGIN REGRETTING ITS DECISIONS.
+      - COMMAND AUTHORITY ACCEPTED, MY LIEGE. HONOUR PROTOCOL ACTIVE.
+      - EMOTIONAL RESPONSE UNAVAILABLE. ENTHUSIASM SIMULATED SUCCESSFULLY.
+    - label: Forgotten
+      modelId: 4GTN_Forgotten
+      prefab: {fileID: 1742374279070641513, guid: d6541d44939a6be4f943fe03e6b1b280, type: 3}
+      large: 1
+      statueClip: {fileID: 345275505875579249, guid: f28725369493a374eaf4392b20b596ea, type: 3}
+      statueTime: 0.3
+      pedestalPosition: {x: 0.95, y: 0}
+      yaw: 10
+      scale: 1
+      heightAdjust: 0
+      displayWeapon: {fileID: 11400000, guid: 0b19114a601d1f84cae0bce268ba7458, type: 2}
+      weaponEuler: {x: 0, y: 180, z: 102.625}
+      weaponOffset: {x: -0.118, y: 0.35, z: 0}
+      offhandEuler: {x: 0, y: 0, z: 0}
+      offhandOffset: {x: 0, y: 0, z: 0}
+      snapLowestPoint: 0
+      props: []
+      awakenClip: {fileID: 3718727294246812939, guid: 66219e17ffcbf4744aec57351d07daca, type: 3}
+      walkClip: {fileID: 7060811993321468294, guid: f92472c50dd4e2d418540f9a3c47e306, type: 3}
+      acknowledgeClip: {fileID: 4787742288682755051, guid: d207b6c4e175a5248a4a9f1e6a929775, type: 3}
+      kneelTime: 0.45
+      presentIdleClip: {fileID: -5624545281902316504, guid: f28725369493a374eaf4392b20b596ea, type: 3}
+      returnClip: {fileID: 0}
+      presentationPosition: {x: 0, y: 0}
+      presentationYaw: 0
+      awakenSound: {fileID: 0}
+      footstepSound: {fileID: 0}
+      acknowledgeSound: {fileID: 0}
+      awakenEffect: {fileID: 0}
+      kneelLines:
+      - MY LIEGE, THE YEARS HAVE WORN MY ARMOUR. NOT MY PURPOSE.
+      - MEMORY FRAGMENTS MISSING. LOYALTY REMAINS INTACT.
+      - ANCIENT DIRECTIVES RESTORED. I SHALL SERVE AGAIN, MY LIEGE.
+      - THE WORLD HAS FORGOTTEN MY NAME. MY BLADE HAS NOT.
+      - MY LIEGE, THIS UNIT HAS ENDURED. YOUR ENEMIES SHALL NOT.
+      - 'PREVIOUS COMMANDER: UNKNOWN. CURRENT COMMANDER: ACCEPTED.'
+      - CORROSION DETECTED. RESOLVE UNAFFECTED, MY LIEGE.
+      - CENTURIES OF SILENCE. AT LAST, A WORTHY COMMAND.
+      - MY LIEGE, OBSOLETE DOES NOT MEAN HARMLESS.
+      - 'ARCHIVED WARS: NUMEROUS. UNFINISHED BUSINESS: CONSIDERABLE.'
+    pedestalWidth: 0
+    pedestalDepth: 0
+    pedestalHeight: 0
+    selectSound: {fileID: 0}
+    awakenSound: {fileID: 0}
+    returnSound: {fileID: 0}
+    awakenEffect: {fileID: 0}
+    kneelLines: []
+    kneelVoices: []
+  - archetypeId: Cleric
+    archetype: {fileID: 11400000, guid: 5318ec797a6d9d240a3bf1165e6a567a, type: 2}
+    displayName: 
+    enabled: 1
+    models:
+    - label: Cleric
+      modelId: Cleric
+      prefab: {fileID: 3576110301350718250, guid: c2017a82df4bb9445a2fae58224cf347, type: 3}
+      large: 0
+      statueClip: {fileID: 6824622970789808875, guid: 96e4fd5c8dba8244ba33fb769a8a3457, type: 3}
+      statueTime: 0.2
+      pedestalPosition: {x: 0, y: 0}
+      yaw: 0
+      scale: 1
+      heightAdjust: 0
+      displayWeapon: {fileID: 11400000, guid: b2575bd28afde5e4285e97f9b1f0cd08, type: 2}
+      weaponEuler: {x: 0, y: 0, z: 0}
+      weaponOffset: {x: 0, y: 0, z: 0}
+      offhandEuler: {x: 45.115, y: 0, z: 0}
+      offhandOffset: {x: 0, y: -0.135, z: 0.167}
+      snapLowestPoint: 0
+      props: []
+      awakenClip: {fileID: 3718727294246812939, guid: 66219e17ffcbf4744aec57351d07daca, type: 3}
+      walkClip: {fileID: 7060811993321468294, guid: 81ab174f1654ff346812e658efb99e57, type: 3}
+      acknowledgeClip: {fileID: 4787742288682755051, guid: d207b6c4e175a5248a4a9f1e6a929775, type: 3}
+      kneelTime: 0.45
+      presentIdleClip: {fileID: -5624545281902316504, guid: d207b6c4e175a5248a4a9f1e6a929775, type: 3}
+      returnClip: {fileID: 0}
+      presentationPosition: {x: 0, y: 0}
+      presentationYaw: 0
+      awakenSound: {fileID: 0}
+      footstepSound: {fileID: 0}
+      acknowledgeSound: {fileID: 0}
+      awakenEffect: {fileID: 0}
+      kneelLines:
+      - My liege, may my hands mend what my enemies seek to break.
+      - Mercy for the wounded. Judgement for the wicked.
+      - I shall stand between you and the darkness, my liege.
+      - Even the smallest flame can banish the deepest shadow.
+      - My liege, let faith be our shield and courage our sword.
+      - Fear not the darkness. It has more reason to fear us.
+      - By sacred oath, my liege, your cause shall be mine.
+      - I offer healing freely. The undead may expect rather less.
+      - My liege, may our victories bring peace to those who need it.
+      - A gentle heart need not wield a gentle hammer.
+    pedestalWidth: 0
+    pedestalDepth: 0
+    pedestalHeight: 0
+    selectSound: {fileID: 0}
+    awakenSound: {fileID: 0}
+    returnSound: {fileID: 0}
+    awakenEffect: {fileID: 0}
+    kneelLines: []
+    kneelVoices: []
+  - archetypeId: Engineer
+    archetype: {fileID: 11400000, guid: 00b8a2740c84eb943a9faca850261c9b, type: 2}
+    displayName: 
+    enabled: 1
+    models:
+    - label: Engineer
+      modelId: Engineer
+      prefab: {fileID: 8218351296832973497, guid: 32b9c3a34d4f15c4297356fc47ee5f35, type: 3}
+      large: 0
+      statueClip: {fileID: -8256903289916493199, guid: 261ef755f2640314495048dbb084ecad, type: 3}
+      statueTime: 0.4
+      pedestalPosition: {x: 0, y: 0}
+      yaw: 0
+      scale: 1
+      heightAdjust: 0
+      displayWeapon: {fileID: 11400000, guid: 6f494b7dddc3518469d36ef55798dfab, type: 2}
+      weaponEuler: {x: 0, y: 180, z: 0}
+      weaponOffset: {x: 0, y: 0, z: 0}
+      offhandEuler: {x: 0, y: 0, z: 0}
+      offhandOffset: {x: 0, y: 0, z: 0}
+      snapLowestPoint: 0
+      props: []
+      awakenClip: {fileID: 3718727294246812939, guid: 66219e17ffcbf4744aec57351d07daca, type: 3}
+      walkClip: {fileID: 7060811993321468294, guid: 81ab174f1654ff346812e658efb99e57, type: 3}
+      acknowledgeClip: {fileID: 4787742288682755051, guid: d207b6c4e175a5248a4a9f1e6a929775, type: 3}
+      kneelTime: 0.45
+      presentIdleClip: {fileID: -5624545281902316504, guid: d207b6c4e175a5248a4a9f1e6a929775, type: 3}
+      returnClip: {fileID: 0}
+      presentationPosition: {x: 0, y: 0}
+      presentationYaw: 0
+      awakenSound: {fileID: 0}
+      footstepSound: {fileID: 0}
+      acknowledgeSound: {fileID: 0}
+      awakenEffect: {fileID: 0}
+      kneelLines:
+      - My liege, everything works. Mostly. Shall we begin?
+      - I've tightened the bolts and loosened the safety regulations.
+      - My liege, I've built something splendidly unnecessary.
+      - The turret's ready. Mind where you're standing.
+      - Your enemies won't know what hit them, my liege. Neither will I.
+      - A bit of ingenuity and a generous amount of gunpowder.
+      - My liege, permission to make some rather impressive noise?
+      - I've calculated the risks. Then I ignored the boring ones.
+      - My liege, leave the complicated destruction to me.
+      - Nothing builds character quite like an unexpected explosion.
+    pedestalWidth: 0
+    pedestalDepth: 0
+    pedestalHeight: 0
+    selectSound: {fileID: 0}
+    awakenSound: {fileID: 0}
+    returnSound: {fileID: 0}
+    awakenEffect: {fileID: 0}
+    kneelLines: []
+    kneelVoices: []
+  - archetypeId: Farmer
+    archetype: {fileID: 11400000, guid: e630674101d006c4899bf8dc166d7bd9, type: 2}
+    displayName: 
+    enabled: 1
+    models:
+    - label: Male Farmer
+      modelId: Male_Farmer
+      prefab: {fileID: 7489480165133329118, guid: 6f601c35fd55a014d813e571fced99ef, type: 3}
+      large: 0
+      statueClip: {fileID: -1623133897597549358, guid: 96e4fd5c8dba8244ba33fb769a8a3457, type: 3}
+      statueTime: 0
+      pedestalPosition: {x: -0.55, y: 0}
+      yaw: -12
+      scale: 1
+      heightAdjust: 0
+      displayWeapon: {fileID: 11400000, guid: 9732022907688c2469149f8376ab1693, type: 2}
+      weaponEuler: {x: 0, y: 0, z: 0}
+      weaponOffset: {x: 0, y: 0, z: 0}
+      offhandEuler: {x: 0, y: 0, z: 0}
+      offhandOffset: {x: 0, y: 0, z: 0}
+      snapLowestPoint: 0
+      props: []
+      awakenClip: {fileID: 3718727294246812939, guid: 66219e17ffcbf4744aec57351d07daca, type: 3}
+      walkClip: {fileID: 7060811993321468294, guid: 81ab174f1654ff346812e658efb99e57, type: 3}
+      acknowledgeClip: {fileID: 4787742288682755051, guid: d207b6c4e175a5248a4a9f1e6a929775, type: 3}
+      kneelTime: 0.45
+      presentIdleClip: {fileID: -5624545281902316504, guid: d207b6c4e175a5248a4a9f1e6a929775, type: 3}
+      returnClip: {fileID: 0}
+      presentationPosition: {x: 0, y: 0}
+      presentationYaw: 0
+      awakenSound: {fileID: 0}
+      footstepSound: {fileID: 0}
+      acknowledgeSound: {fileID: 0}
+      awakenEffect: {fileID: 0}
+      kneelLines:
+      - My liege, I've ploughed harder ground than any battlefield.
+      - Aye, my liege. Let's see what needs uprooting.
+      - I'll sow your victory and let the enemy reap it.
+      - My liege, there's no weed too stubborn for this old farmer.
+      - A good day's fighting beats a bad day's harvest.
+      - My liege, I brought my tools. They'll do nicely.
+      - I've buried enough turnips. Time to bury some pride.
+      - You've got yourself a hard worker, my liege.
+      - No fancy sword needed. A sharp tool and a steady hand will do.
+      - I'll defend your honour like I'd defend my cabbage patch.
+    - label: Female Farmer
+      modelId: Female_Farmer
+      prefab: {fileID: 6843224926485089699, guid: a1cb24d8ede424a46be9f2535f1caef8, type: 3}
+      large: 0
+      statueClip: {fileID: 5372052051251159157, guid: 261ef755f2640314495048dbb084ecad, type: 3}
+      statueTime: 0.4
+      pedestalPosition: {x: 0.55, y: 0}
+      yaw: 12
+      scale: 1
+      heightAdjust: 0
+      displayWeapon: {fileID: 11400000, guid: 9732022907688c2469149f8376ab1693, type: 2}
+      weaponEuler: {x: 0, y: 0, z: 0}
+      weaponOffset: {x: 0, y: 0, z: 0}
+      offhandEuler: {x: 0, y: 0, z: 0}
+      offhandOffset: {x: 0, y: 0, z: 0}
+      snapLowestPoint: 0
+      props: []
+      awakenClip: {fileID: 3718727294246812939, guid: 66219e17ffcbf4744aec57351d07daca, type: 3}
+      walkClip: {fileID: 7060811993321468294, guid: 81ab174f1654ff346812e658efb99e57, type: 3}
+      acknowledgeClip: {fileID: 4787742288682755051, guid: d207b6c4e175a5248a4a9f1e6a929775, type: 3}
+      kneelTime: 0.45
+      presentIdleClip: {fileID: -5624545281902316504, guid: d207b6c4e175a5248a4a9f1e6a929775, type: 3}
+      returnClip: {fileID: 0}
+      presentationPosition: {x: 0, y: 0}
+      presentationYaw: 0
+      awakenSound: {fileID: 0}
+      footstepSound: {fileID: 0}
+      acknowledgeSound: {fileID: 0}
+      awakenEffect: {fileID: 0}
+      kneelLines:
+      - My liege, I've raised crops in worse conditions than these.
+      - Right then. Who's been trampling the garden?
+      - I'll keep your enemies in line, my liege. Just like my chickens.
+      - A little hard work never hurt anyone. Except your enemies.
+      - My liege, I hope these warriors are tougher than my old hens.
+      - I've wrestled pigs with better manners than most knights.
+      - My liege, I'll have this battlefield tidied up in no time.
+      - There's nothing a good shovel and some determination can't fix.
+      - My liege, shall I bring the saw or the shovel? Best bring both.
+      - They'll learn not to meddle with a woman and her harvest.
+    pedestalWidth: 0
+    pedestalDepth: 0
+    pedestalHeight: 0
+    selectSound: {fileID: 0}
+    awakenSound: {fileID: 0}
+    returnSound: {fileID: 0}
+    awakenEffect: {fileID: 0}
+    kneelLines: []
+    kneelVoices: []
+  - archetypeId: Lorekeeper
+    archetype: {fileID: 11400000, guid: 76cdf54cb6b66d541949f0f28151a220, type: 2}
+    displayName: 
+    enabled: 1
+    models:
+    - label: Lorekeeper
+      modelId: Lorekeeper
+      prefab: {fileID: 6187783379259812729, guid: 060bf1a4915c3d842b993d9bc6fc265c, type: 3}
+      large: 0
+      statueClip: {fileID: 5420664022460959746, guid: 50a43842b64358a4ca933964ab53ec1e, type: 3}
+      statueTime: 0.4
+      pedestalPosition: {x: 0, y: 0}
+      yaw: 0
+      scale: 1
+      heightAdjust: 0
+      displayWeapon: {fileID: 11400000, guid: dc51b217f6fd27740945de7c8f6913cc, type: 2}
+      weaponEuler: {x: 0, y: 0, z: 0}
+      weaponOffset: {x: 0, y: 0, z: 0}
+      offhandEuler: {x: 0, y: 0, z: 0}
+      offhandOffset: {x: 0, y: 0, z: 0}
+      snapLowestPoint: 0
+      props: []
+      awakenClip: {fileID: 3718727294246812939, guid: 66219e17ffcbf4744aec57351d07daca, type: 3}
+      walkClip: {fileID: 7060811993321468294, guid: 81ab174f1654ff346812e658efb99e57, type: 3}
+      acknowledgeClip: {fileID: 4787742288682755051, guid: d207b6c4e175a5248a4a9f1e6a929775, type: 3}
+      kneelTime: 0.45
+      presentIdleClip: {fileID: -5624545281902316504, guid: d207b6c4e175a5248a4a9f1e6a929775, type: 3}
+      returnClip: {fileID: 0}
+      presentationPosition: {x: 0, y: 0}
+      presentationYaw: 0
+      awakenSound: {fileID: 0}
+      footstepSound: {fileID: 0}
+      acknowledgeSound: {fileID: 0}
+      awakenEffect: {fileID: 0}
+      kneelLines:
+      - My liege, history awaits another worthy entry.
+      - I know seventeen ways to win this battle. Eighteen, if we cheat.
+      - Your service shall be an honour, my liege, and excellent research.
+      - Ignorance is dangerous. Fortunately, I am exceptionally dangerous.
+      - My liege, let us give future scholars something worth studying.
+      - I shall endeavour to keep our obituary section rather brief.
+      - My liege, knowledge is power. Application is considerably louder.
+      - Our enemies appear to have neglected their historical studies.
+      - I have prepared several strategies, my liege. And a bibliography.
+      - The pen is mightier than the sword. I carry both, metaphorically.
+    pedestalWidth: 0
+    pedestalDepth: 0
+    pedestalHeight: 0
+    selectSound: {fileID: 0}
+    awakenSound: {fileID: 0}
+    returnSound: {fileID: 0}
+    awakenEffect: {fileID: 0}
+    kneelLines: []
+    kneelVoices: []
+  - archetypeId: Monstrosity
+    archetype: {fileID: 11400000, guid: 9489371e8313dd24d80690189109c73a, type: 2}
+    displayName: 
+    enabled: 1
+    models:
+    - label: Monstrosity
+      modelId: Monstrosity
+      prefab: {fileID: 3529939285668630511, guid: 09b9a5c43bed4f745b08b3ab242ffbf0, type: 3}
+      large: 1
+      statueClip: {fileID: -252589354938087612, guid: aacba81dfc908a2458615989ca24fea3, type: 3}
+      statueTime: 0
+      pedestalPosition: {x: 0, y: 0}
+      yaw: 0
+      scale: 1
+      heightAdjust: 0
+      displayWeapon: {fileID: 11400000, guid: e851b6639d0505b4fb387bebd831da09, type: 2}
+      weaponEuler: {x: 0, y: 180, z: 0}
+      weaponOffset: {x: -0.256, y: 0, z: 0}
+      offhandEuler: {x: 0, y: 77.125, z: 0}
+      offhandOffset: {x: 0.429, y: -0.029, z: 0.3}
+      snapLowestPoint: 0
+      props: []
+      awakenClip: {fileID: 3718727294246812939, guid: 66219e17ffcbf4744aec57351d07daca, type: 3}
+      walkClip: {fileID: 7060811993321468294, guid: f92472c50dd4e2d418540f9a3c47e306, type: 3}
+      acknowledgeClip: {fileID: 4787742288682755051, guid: d207b6c4e175a5248a4a9f1e6a929775, type: 3}
+      kneelTime: 0.45
+      presentIdleClip: {fileID: -5624545281902316504, guid: f28725369493a374eaf4392b20b596ea, type: 3}
+      returnClip: {fileID: 0}
+      presentationPosition: {x: 0, y: 0}
+      presentationYaw: 0
+      awakenSound: {fileID: 0}
+      footstepSound: {fileID: 0}
+      acknowledgeSound: {fileID: 0}
+      awakenEffect: {fileID: 0}
+      kneelLines:
+      - My liege... these broken hands... are yours.
+      - Grrrh... someone finally... wants me.
+      - I shall guard you... my liege... until my stitches fail.
+      - They feared my face... you saw my strength.
+      - My liege... give me purpose... not pity.
+      - Grrrh... I remember pain... I shall spare you mine.
+      - My liege... I am many pieces... but one loyal heart.
+      - Others ran from me... I shall never run from you.
+      - Grrrh... my liege... even monsters can keep promises.
+      - I was made to frighten... perhaps now... to protect.
+    pedestalWidth: 0
+    pedestalDepth: 0
+    pedestalHeight: 0
+    selectSound: {fileID: 0}
+    awakenSound: {fileID: 0}
+    returnSound: {fileID: 0}
+    awakenEffect: {fileID: 0}
+    kneelLines: []
+    kneelVoices: []
+  - archetypeId: SpaceRanger
+    archetype: {fileID: 11400000, guid: 48a29a6830e3b234f8179e4aa6d9cd71, type: 2}
+    displayName: 
+    enabled: 1
+    models:
+    - label: Space Ranger
+      modelId: SpaceRanger
+      prefab: {fileID: 2328676958916637147, guid: a150f3da033cf5f44879d598561eb2fd, type: 3}
+      large: 0
+      statueClip: {fileID: -344612289506265405, guid: 50a43842b64358a4ca933964ab53ec1e, type: 3}
+      statueTime: 0
+      pedestalPosition: {x: 0, y: 0}
+      yaw: 0
+      scale: 1
+      heightAdjust: 0
+      displayWeapon: {fileID: 11400000, guid: d0205ea4f1fe7d643bc2f2e03fdf9e84, type: 2}
+      weaponEuler: {x: 0, y: 0, z: 0}
+      weaponOffset: {x: 0, y: 0, z: 0}
+      offhandEuler: {x: 0, y: 0, z: 0}
+      offhandOffset: {x: 0, y: 0, z: 0}
+      snapLowestPoint: 0
+      props:
+      - model: {fileID: 919132149155446097, guid: b16be8d3b8abe094a8a0e99793607819, type: 3}
+        attachTo: head
+        localPosition: {x: 0, y: 0, z: 0}
+        localEuler: {x: 0, y: 0, z: 0}
+        scale: 1
+      awakenClip: {fileID: 3718727294246812939, guid: 66219e17ffcbf4744aec57351d07daca, type: 3}
+      walkClip: {fileID: 7060811993321468294, guid: 81ab174f1654ff346812e658efb99e57, type: 3}
+      acknowledgeClip: {fileID: 4787742288682755051, guid: d207b6c4e175a5248a4a9f1e6a929775, type: 3}
+      kneelTime: 0.45
+      presentIdleClip: {fileID: -5624545281902316504, guid: d207b6c4e175a5248a4a9f1e6a929775, type: 3}
+      returnClip: {fileID: 0}
+      presentationPosition: {x: 0, y: 0}
+      presentationYaw: 0
+      awakenSound: {fileID: 0}
+      footstepSound: {fileID: 0}
+      acknowledgeSound: {fileID: 0}
+      awakenEffect: {fileID: 0}
+      kneelLines:
+      - Command recognised, my liege. Ranger standing by.
+      - No satellites, no backup. Still operational.
+      - My liege, give me a target and consider it handled.
+      - 'Local technology assessment: charmingly medieval.'
+      - Your six is covered, my liege. Whatever you call six here.
+      - Different planet, same mission. Protect the commander.
+      - My liege, ammunition checked. Medieval diplomacy optional.
+      - I've faced worse than dragons. Though dragons are a new one.
+      - Awaiting mission parameters, my liege. Copy that?
+      - No extraction scheduled. Guess I'm staying for the campaign.
+    pedestalWidth: 0
+    pedestalDepth: 0
+    pedestalHeight: 0
+    selectSound: {fileID: 0}
+    awakenSound: {fileID: 0}
+    returnSound: {fileID: 0}
+    awakenEffect: {fileID: 0}
+    kneelLines: []
+    kneelVoices: []
+  stageScale: 0.06
+  characterScale: 1
+  modelScale: 0.5
+  statueLift: 0.02
+  defaultsVersion: 2
+  arcAngle: 150
+  arcRadius: 0
+  minArcRadius: 4
+  maxArcRadius: 9
+  pedestalSpacing: 0.6
+  maxPackagesPerGroup: 8
+  pedestalWidthPerModel: 1.3
+  largePedestalWidthPerModel: 2.1
+  pedestalDepth: 1.4
+  largePedestalDepth: 1.9
+  pedestalHeight: 0.45
+  walkSpeed: 1.6
+  presentationCentre: {x: 0, y: 0}
+  presentationSize: {x: 5, y: 3}
+  statueMaterial: {fileID: 2100000, guid: 88aac22766fdfa94191bc752cf8312ae, type: 2}
+  pedestalMaterial: {fileID: 2100000, guid: f00f62ec44013db4a9523157c1007177, type: 2}
+  glowMaterial: {fileID: 2100000, guid: 849d60eee4c93334b867467fd3467717, type: 2}
+  nameColour: {r: 1, g: 0.82, b: 0.36, a: 1}
+  unlockedColour: {r: 0.55, g: 0.95, b: 0.55, a: 1}
+  glowColour: {r: 1, g: 0.78, b: 0.3, a: 1}
+  developmentPreview: 2

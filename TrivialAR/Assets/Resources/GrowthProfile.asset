@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0bd3862eacee2e840888af0e17e33998, type: 3}
+  m_Name: GrowthProfile
+  m_EditorClassIdentifier: Assembly-CSharp::Fighters.GrowthProfile
+  version: 1
+  hpBase: 20
+  hpPerMight: 2
+  physicalBase: 2
+  physicalPerMight: 0.4
+  magicalBase: 2
+  magicalPerEducation: 0.4
+  healingBase: 2
+  healingPerEducation: 0.4
+  armourBase: 1
+  armourPerEgo: 0.3
+  resistanceBase: 1
+  resistancePerInsight: 0.3
+  growthHpInCombat: 0
+  immediateHpPerMight: 16
+  legacyBaseHp: 120
+  migrationStartAttribute: 7

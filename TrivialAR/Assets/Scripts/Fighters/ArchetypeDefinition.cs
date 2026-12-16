@@ -34,6 +34,32 @@ namespace Fighters
         public ArchetypeModifier(ArchetypeModifierKind kind, int points) { this.kind = kind; this.points = points; }
     }
 
+    /// <summary>
+    /// An archetype's base stats (stats overhaul, layer A) and its growth multipliers (1 = the GrowthProfile numbers as they are).
+    /// Nothing is used until "Has Base Stats" is ticked: until then the archetype keeps the old universal 120 HP and its Health modifier.
+    /// Filled by Tools > Kaiju > Stats > Set Archetype Base Stats.
+    /// </summary>
+    [Serializable]
+    public sealed class ArchetypeBaseStats
+    {
+        [Tooltip("Ticked = these base stats are used, and the archetype's Health modifier no longer is (the base HP replaces it).")]
+        public bool hasBaseStats = false;
+        [Min(1)] public float maxHealth = 120f;
+        [Min(0)] public float physicalPower = 10f;
+        [Min(0)] public float magicalPower = 2f;
+        [Min(0)] public float healingPower = 2f;
+        [Min(0)] public float armour = 5f;
+        [Min(0)] public float resistance = 5f;
+
+        [Header("Growth multipliers (1 = as GrowthProfile says)")]
+        [Min(0)] public float hpGrowth = 1f;
+        [Min(0)] public float physicalGrowth = 1f;
+        [Min(0)] public float magicalGrowth = 1f;
+        [Min(0)] public float healingGrowth = 1f;
+        [Min(0)] public float armourGrowth = 1f;
+        [Min(0)] public float resistanceGrowth = 1f;
+    }
+
     /// <summary>How a value in a character's profile table is coloured.</summary>
     public enum ProfileTone { Plain, Faint, Good, Bad, Gold }
 
@@ -82,11 +108,28 @@ namespace Fighters
         [Tooltip("Bonuses and penalties. Leave empty and the fighter fights exactly as before.")]
         public List<ArchetypeModifier> modifiers = new List<ArchetypeModifier>();
 
+        [Tooltip("Base stats and growth multipliers (stats overhaul). Cosmetic variants (variantModelIds) share them.")]
+        public ArchetypeBaseStats baseStats = new ArchetypeBaseStats();
+
         [Tooltip("Reserved for unique abilities (not used yet).")]
         public List<ArchetypeAbility> abilities = new List<ArchetypeAbility>();
 
         [Tooltip("The skills of this archetype (Skill assets). Innate ones the fighter has from the start; the rest are learned with talent points. Made by Tools > Kaiju > Skills > Create Skills.")]
         public List<ArchetypeSkill> skills = new List<ArchetypeSkill>();
+
+        [Header("What kind of creature (skill conditions: 'against undead', 'against constructs')")]
+        [Tooltip("Any combination. Nothing ticked = not classified yet: the old model-name rules are used (Skeleton = undead, Robot/Clanker/Golem = construct).")]
+        public CreatureTag creatureTags = CreatureTag.None;
+
+        [Header("Alternative looks and forms (never rolled or sold on their own)")]
+        [Tooltip("Catalog model ids that are temporary forms or ability looks of this archetype (4GTN_Forgotten, SpaceRanger_FlightMode). They are never recruited or met as fighters.")]
+        public List<string> variantModelIds = new List<string>();
+
+        [Header("Expansion Arena only (never used in the Standard Arena)")]
+        [Tooltip("The loadout this archetype enters the Expansion Arena with. Ignored in the Standard Arena, where everyone picks up what lies on the floor.")]
+        public Weaponary.WeaponDefinition signatureLoadout;
+        [Tooltip("What powers this archetype's Expansion class skills (Physical, Magical, Mechanical, Undead). Not a creature tag: the Engineer is Mechanical but alive. Unassigned = not decided yet.")]
+        public CombatNature combatNature = CombatNature.Unassigned;
 
         [Header("Character entry (a person, not a fighter class: Murray the merchant)")]
         [Tooltip("Tick for a story character. The page shows the whole lore (nothing hidden), a profile table instead of modifiers and a 'known weaknesses' line. Leave Model Ids empty so no fight ever uses it.")]
@@ -117,6 +160,9 @@ namespace Fighters
         }
 #endif
 
+        /// <summary>True when the archetype's base stats are set (stats overhaul).</summary>
+        public bool HasBaseStats { get { return baseStats != null && baseStats.hasBaseStats; } }
+
         public bool HasModifiers
         {
             get
@@ -129,7 +175,9 @@ namespace Fighters
 
         public bool AppliesTo(string modelId)
         {
-            return !string.IsNullOrEmpty(modelId) && modelIds != null && modelIds.Contains(modelId);
+            if (string.IsNullOrEmpty(modelId)) return false;
+            if (modelIds != null && modelIds.Contains(modelId)) return true;
+            return variantModelIds != null && variantModelIds.Contains(modelId);   // a form of the same archetype (4GTN Forgotten): a hero can be played in it
         }
     }
 }

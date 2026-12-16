@@ -60,9 +60,53 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7485234258179102978, guid: 919c9cdbd47bc034abc6ef11644d4402, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: e8cc1574e78cb264f96cc27d2c05bd92, type: 2}
+    - target: {fileID: -6167356214878268295, guid: 919c9cdbd47bc034abc6ef11644d4402, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: e8cc1574e78cb264f96cc27d2c05bd92, type: 2}
+    - target: {fileID: -5908051173379920575, guid: 919c9cdbd47bc034abc6ef11644d4402, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: e8cc1574e78cb264f96cc27d2c05bd92, type: 2}
+    - target: {fileID: -4245387990567403992, guid: 919c9cdbd47bc034abc6ef11644d4402, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: e8cc1574e78cb264f96cc27d2c05bd92, type: 2}
+    - target: {fileID: -3792354278255156224, guid: 919c9cdbd47bc034abc6ef11644d4402, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: e8cc1574e78cb264f96cc27d2c05bd92, type: 2}
+    - target: {fileID: -382435253678360969, guid: 919c9cdbd47bc034abc6ef11644d4402, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: e8cc1574e78cb264f96cc27d2c05bd92, type: 2}
     - target: {fileID: 919132149155446097, guid: 919c9cdbd47bc034abc6ef11644d4402, type: 3}
       propertyPath: m_Name
       value: Monstrosity
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 919c9cdbd47bc034abc6ef11644d4402, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 919c9cdbd47bc034abc6ef11644d4402, type: 3}
+      propertyPath: m_TagString
+      value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 919c9cdbd47bc034abc6ef11644d4402, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 27f03e384ee8e134c988a8bd9d4e8490, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 919c9cdbd47bc034abc6ef11644d4402, type: 3}
+      propertyPath: m_CullingMode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 919c9cdbd47bc034abc6ef11644d4402, type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -144,8 +188,8 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
-  m_IsKinematic: 0
+  m_UseGravity: 0
+  m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
@@ -186,12 +230,12 @@ SphereCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.5
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Radius: 2
+  m_Center: {x: 0, y: 2, z: 0}
 --- !u!114 &5557983704301009879
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -203,7 +247,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 481f8ea1769827248b12c611fb1903ba, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Core.Health
+  m_EditorClassIdentifier: 
   maxHP: 200
   onDeath:
     m_PersistentCalls:
@@ -221,7 +265,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1dd5b028300d54546930a2f7dfec9fee, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Combat.MeleeAnimator
+  m_EditorClassIdentifier: 
   speedParam: Speed
   attackTrigger: Attack
   heavyBool: Heavy
@@ -256,9 +300,9 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e410fdefc0b22554aa5b5a548b525421, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Combat.MeleeMotor
-  moveStepMeters: 0.05
-  attackRange: 0.1
+  m_EditorClassIdentifier: 
+  moveStepMeters: 0.2
+  attackRange: 0.095
   moveSpeedMetersPerSec: 0.6
   sightRadius: 20
 --- !u!114 &1184267714818009954
@@ -272,7 +316,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 95fe1d52cc9c8ab46bb88b219181c9b3, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Combat.MeleeAI
+  m_EditorClassIdentifier: 
   team: 0
   freeForAll: 0
 --- !u!114 &1445255825345361876
@@ -286,8 +330,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e722adc262512ba48a1bb3e26752c461, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Combat.PersonalSpace
-  sourceCollider: {fileID: 0}
+  m_EditorClassIdentifier: 
+  sourceCollider: {fileID: 348515733598456125}
   padding: 0.01
 --- !u!114 &-3765241074738608023
 MonoBehaviour:
@@ -300,7 +344,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2dbae34eed1c428469ee201b55388c1d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Combat.MeleeCombat
+  m_EditorClassIdentifier: 
   dodgeProbabilityInRange: 0
   damage: 25
   knockbackStrength: 0.02
@@ -315,7 +359,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6a64b049aa3b74844b00de96948a5ab3, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Animation.WeaponAnimationLibrary
+  m_EditorClassIdentifier: 
   sets: []
   fallbackClass: 1
 --- !u!114 &-1087090511246106849
@@ -329,8 +373,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ccf9e09393e63c34381994a4ccc620ab, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Animation.WeaponAnimatorBinder
-  baseController: {fileID: 0}
+  m_EditorClassIdentifier: 
+  baseController: {fileID: 9100000, guid: 27f03e384ee8e134c988a8bd9d4e8490, type: 2}
 --- !u!114 &-4469696056109284979
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -342,7 +386,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2a898437fe9caf849a65a03b421e1fd5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Weaponary.WeaponEquipResolver
+  m_EditorClassIdentifier: 
   binder: {fileID: -1087090511246106849}
   mainHand: {fileID: 0}
   offHand: {fileID: 0}
@@ -357,10 +401,10 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dadf5ea0497a8324794f6fb62380347d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Core.KaijuBody
+  m_EditorClassIdentifier: 
   knockbackMultiplier: 1
   maxStep: 0.6
-  optionalRb: {fileID: 0}
+  optionalRb: {fileID: 9164361449021713748}
 --- !u!114 &-1216752735045061434
 MonoBehaviour:
   m_ObjectHideFlags: 0

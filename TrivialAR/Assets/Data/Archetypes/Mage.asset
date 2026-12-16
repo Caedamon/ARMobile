@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb6a05155c6dfc9438082102e82b62d9, type: 3}
+  m_Name: Mage
+  m_EditorClassIdentifier: Assembly-CSharp::Fighters.ArchetypeDefinition
+  archetypeId: Mage
+  displayName: Mage
+  classification: 0
+  modelIds:
+  - Mage
+  description: Years of studying the arcane arts have granted Mages command over
+    destructive energies. Their greatest weapon is knowledge, although knowledge
+    offers little comfort when an axe is descending upon one's head.
+  modifiers:
+  - kind: 1
+    points: 1
+  - kind: 2
+    points: 1
+  - kind: 0
+    points: -1
+  baseStats:
+    hasBaseStats: 1
+    maxHealth: 80
+    physicalPower: 3
+    magicalPower: 22
+    healingPower: 6
+    armour: 2
+    resistance: 14
+    hpGrowth: 0.6
+    physicalGrowth: 0.4
+    magicalGrowth: 1.7
+    healingGrowth: 0.8
+    armourGrowth: 0.5
+    resistanceGrowth: 1.4
+  abilities: []
+  skills: []
+  creatureTags: 1
+  variantModelIds: []
+  signatureLoadout: {fileID: 0}
+  combatNature: 2
+  isCharacter: 0
+  portraitModelId: 
+  classLabel: 
+  unlockCounterKey: 
+  undiscoveredHint: 
+  profile: []
+  weaknessLabel: Known weaknesses
+  weakness: 
+  footerLeft: 
+  footerRight: 

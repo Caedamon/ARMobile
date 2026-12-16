@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb6a05155c6dfc9438082102e82b62d9, type: 3}
+  m_Name: SpaceRanger
+  m_EditorClassIdentifier: Assembly-CSharp::Fighters.ArchetypeDefinition
+  archetypeId: SpaceRanger
+  displayName: Space Ranger
+  classification: 0
+  modelIds:
+  - SpaceRanger
+  description: Clad in equipment of a design no Imperial workshop can explain, Space
+    Rangers claim to come from somewhere far beyond the known world. Their armour
+    projects shields of pure energy, and their jetpacks carry them out of harm's
+    way in an instant. Whatever their true origin, they adapt quickly to the arenas
+    of the Empire, favouring ranged weapons while remaining capable at close quarters.
+  modifiers:
+  - kind: 3
+    points: 1
+  - kind: 2
+    points: 1
+  - kind: 0
+    points: -1
+  baseStats:
+    hasBaseStats: 1
+    maxHealth: 110
+    physicalPower: 14
+    magicalPower: 4
+    healingPower: 4
+    armour: 8
+    resistance: 8
+    hpGrowth: 0.9
+    physicalGrowth: 1.2
+    magicalGrowth: 0.8
+    healingGrowth: 0.6
+    armourGrowth: 1
+    resistanceGrowth: 1
+  abilities: []
+  skills:
+  - skill: {fileID: 11400000, guid: c9c45c9e755e3ca45a09b604088983f8, type: 2}
+    innate: 1
+  - skill: {fileID: 11400000, guid: 2b179024cebdd7c4dbe47c22ef1dec2a, type: 2}
+    innate: 1
+  - skill: {fileID: 11400000, guid: b71a2fea3d239f445a3013907c55797b, type: 2}
+    innate: 0
+  - skill: {fileID: 11400000, guid: ce5e6b1d536f3dd48a36d1c47355d043, type: 2}
+    innate: 0
+  - skill: {fileID: 11400000, guid: 654b600ee1f04504ea72173a7c8be4c7, type: 2}
+    innate: 0
+  creatureTags: 1
+  variantModelIds:
+  - SpaceRanger_FlightMode
+  signatureLoadout: {fileID: 11400000, guid: d0205ea4f1fe7d643bc2f2e03fdf9e84, type: 2}
+  combatNature: 3
+  isCharacter: 0
+  portraitModelId: 
+  classLabel: 
+  unlockCounterKey: 
+  undiscoveredHint: 
+  profile: []
+  weaknessLabel: Known weaknesses
+  weakness: 
+  footerLeft: 
+  footerRight: 

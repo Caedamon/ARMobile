@@ -725,6 +725,80 @@ namespace Game
             if (anim != null) anim.applyRootMotion = false;   // sitting down or lying down must not walk them off their spot
         }
 
+        // ------------------------------------------------------------------ the Expansion camp (Camp1)
+        public const int ExpansionCampSpotCount = 6;
+        // round the edge of the floor, no one in the middle: the three roster-camp spots at the back, three more nearer the sides
+        static readonly Vector3[] ExpansionCampSpots =
+        {
+            new Vector3(-0.95f, PuppetY, 0.70f), new Vector3(0f, PuppetY, 0.90f), new Vector3(0.95f, PuppetY, 0.70f),
+            new Vector3(-0.62f, PuppetY, 0.22f), new Vector3(0.62f, PuppetY, 0.22f), new Vector3(0f, PuppetY, 0.48f)
+        };
+        static readonly float[] ExpansionCampYaw = { -25f, 0f, 25f, -45f, 45f, 0f };
+
+        readonly List<KeyValuePair<FighterData, List<GameObject>>> _expCamp = new List<KeyValuePair<FighterData, List<GameObject>>>();
+
+        /// <summary>
+        /// Camp1: the Expansion company (at most six) idling at six spots round the edge, nobody front and centre. Activities that would put a
+        /// showcase weapon in their hands are left out (what they hold in the Expansion is their Armoury gear, shown in the Armoury preview).
+        /// </summary>
+        public void ShowExpansionCamp(List<FighterData> heroes)
+        {
+            ClearPuppets();
+            _expCamp.Clear();
+
+            var acts = new List<CampActivity>();
+            if (campActivities != null)
+                foreach (var a in campActivities)
+                    if (a != null && a.clip != null && !a.ownWeapon) acts.Add(a);
+            for (int i = acts.Count - 1; i > 0; i--) { int j = _rng.Next(i + 1); var t = acts[i]; acts[i] = acts[j]; acts[j] = t; }
+
+            int n = 0;
+            if (heroes != null)
+                foreach (var h in heroes)
+                {
+                    if (h == null || n >= ExpansionCampSpotCount) continue;
+                    int before = _camp.Count;
+                    SpawnCampHero(h, ExpansionCampSpots[n], ExpansionCampYaw[n], acts.Count > 0 ? acts[n % acts.Count] : null);
+                    var group = new List<GameObject>();
+                    for (int k = before; k < _camp.Count; k++) group.Add(_camp[k]);
+                    _expCamp.Add(new KeyValuePair<FighterData, List<GameObject>>(h, group));
+                    n++;
+                }
+            _selected = -1;
+            Probe("expansion camp");
+        }
+
+        /// <summary>
+        /// Camp1 Armoury preview: this hero leaves their camp spot and stands front and centre holding 'loadout' (null = bare hands), with the
+        /// quality of each piece (its aura). Called again on every change: the puppet is made afresh, so the pose always fits the gear.
+        /// </summary>
+        public void ShowFrontHero(FighterData d, WeaponDefinition loadout, WeaponRoll mainRoll, WeaponRoll offRoll)
+        {
+            foreach (var s in _slots) if (s.puppet != null) Destroy(s.puppet);
+            _slots.Clear();
+            foreach (var kv in _expCamp)
+                foreach (var go in kv.Value) if (go != null) go.SetActive(kv.Key != d);
+            if (d == null) return;
+
+            var pos = hubSlot != null ? hubSlot.localPosition : new Vector3(0f, PuppetY, -0.04f);
+            var puppet = SpawnPuppet(d, pos, false, true);
+            if (puppet == null) return;
+            var holder = puppet.GetComponent<WeaponHolder>();
+            if (loadout != null && holder != null) { holder.Equip(loadout, mainRoll, offRoll); ApplyStance(puppet, loadout); }
+            var slot = new Slot { data = d, puppet = puppet, homePos = pos, baseScale = puppet.transform.localScale.x, homeScaleMul = SelectedScaleMul };
+            puppet.transform.localScale = Vector3.one * (slot.baseScale * SelectedScaleMul);
+            _slots.Add(slot);
+        }
+
+        /// <summary>Camp1: the Armoury closed: the front hero goes and the camp is whole again.</summary>
+        public void ClearFrontHero()
+        {
+            foreach (var s in _slots) if (s.puppet != null) Destroy(s.puppet);
+            _slots.Clear();
+            foreach (var kv in _expCamp)
+                foreach (var go in kv.Value) if (go != null) go.SetActive(true);
+        }
+
         public void ShowSingle(FighterData d)
         {
             ClearPuppets();
@@ -763,7 +837,7 @@ namespace Game
         // atEase: a roster hero called into the circle (a relaxed pose, empty-handed unless rosterHoldWeapons).
         int _atEaseNext;
 
-        GameObject SpawnPuppet(FighterData d, Vector3 localPos, bool atEase = false)
+        GameObject SpawnPuppet(FighterData d, Vector3 localPos, bool atEase = false, bool noShowcase = false)
         {
             var model = _catalog != null ? _catalog.Find(d.modelId) : null;
             var prefab = model != null ? model.playerPrefab : null;
@@ -784,7 +858,8 @@ namespace Game
             Puppetize(go);
 
             var holder = go.GetComponent<WeaponHolder>();
-            if (!atEase)
+            if (noShowcase) { }   // Camp1: the caller equips the hero's own gear (Armoury preview)
+            else if (!atEase)
             {
                 var def = PickShowcaseWeapon(d);
                 if (def != null && holder != null) { holder.Equip(def); ApplyStance(go, def); }
